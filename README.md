@@ -45,7 +45,8 @@ git clone https://github.com/jcdigital45/montageflow .claude/skills/montageflow
 ```
 
 ### Claude (application)
-Télécharge `montageflow.skill` dans les *Releases* et ajoute-le dans tes skills.
+1. Télécharge le fichier : **[montageflow.skill](https://github.com/jcdigital45/montageflow/raw/main/telecharger/montageflow.skill)**
+2. Dans Claude, ajoute-le dans tes skills (Paramètres → Capacités → Skills).
 
 ## Ton premier montage
 1. Ouvre ton dossier de travail dans l'agent et dis : **« crée mon design system »**.
