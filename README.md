@@ -1,6 +1,6 @@
 # MontageFlow
 
-**Donne ta voix off. Récupère un montage YouTube terminé, dans ton propre style.**
+**Donne ta voix off ou ta vidéo face caméra. Récupère un montage terminé, pour YouTube ou en reel, dans ton propre style.**
 
 MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code, Codex…) qui monte tes vidéos en code : écrans de mots, vrais écrans de sites et d'applis, b-roll, GIF, comparatifs, graphiques, schémas, chats et terminaux recréés, bruitages. Chaque visuel tombe pile sur le mot que tu prononces.
 
@@ -8,10 +8,15 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 | | Étape | Ce qui se passe |
 |:-:|---|---|
 | **1** | **Ton style** | Dis *« crée mon design system »*. Il te pose quelques questions (couleurs, polices, sous-titres, sons, rythme) et enregistre tes réponses. Toutes tes vidéos suivantes les respectent. |
-| **2** | **Ta voix off** | Dépose ta voix off, tes captures et tes clips, puis dis *« monte cette vidéo »*. Il cale chaque mot. |
+| **2** | **Ta voix off ou ta vidéo** | Dépose ta voix off ou ta vidéo face caméra, tes captures et tes clips, puis dis *« monte cette vidéo »* (ou *« fais-en un reel »*). Il cale chaque mot. |
 | **3** | **Storyboard d'abord** | Tu reçois une image par plan avant tout rendu. Tu changes ce qui ne te plaît pas. |
 | **4** | **Rendu + vérification** | Il fait le rendu avec HyperFrames, regarde ses propres images et réécoute le résultat avant de te le livrer. |
 | **5** | **Il apprend** | Chaque remarque (*« pas de texte sur le b-roll »*) devient une règle datée : le montage suivant l'applique déjà. |
+
+## Trois types de montage
+- **Voix off** : les visuels se suivent sur ta voix.
+- **Face caméra** : ta vidéo est coupée exactement comme ta voix (silences retirés, synchro image par image), puis ton visage alterne avec les écrans, textes et schémas : bandeau nom, gros texte, zoom sur le mot, bulle ronde sur les écrans.
+- **Reels 9:16** (TikTok, Shorts, Reels) : même chose en vertical ; avec face caméra, les écrans se posent en haut et ton visage reste en bas.
 
 ## Prérequis
 - **Python 3.10+** et **FFmpeg** (Windows : `winget install Gyan.FFmpeg` · Mac : `brew install ffmpeg`)
@@ -64,3 +69,6 @@ La transcription est en français par défaut. Pour une autre langue, définis `
 
 ---
 Licence MIT, voir [LICENSE](LICENSE).
+
+## Auteur
+Créé par **Jean-Claude, JC DIGITAL**. Retrouve les tutos sur la chaîne YouTube : **[youtube.com/@JCTECH2](https://www.youtube.com/@JCTECH2)**

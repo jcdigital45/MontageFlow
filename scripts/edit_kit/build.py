@@ -11,6 +11,16 @@ ROOT = find_root()
 sys.path.insert(0, str(V))
 S = importlib.import_module("shots"); sys.modules["shots"] = S
 SHOTS = S.SHOTS
+# Format : "16:9" (YouTube, défaut) ou "9:16" (reels, TikTok, Shorts)
+FORMAT = getattr(S, "FORMAT", "16:9").replace(" ", "")
+VERT = FORMAT == "9:16"
+CW, CH = (1080, 1920) if VERT else (1920, 1080)
+# Face caméra : vidéo de base déjà coupée comme la voix (scripts/facecam.py), chemin dans assets/
+FACECAM = getattr(S, "FACECAM", None)
+PIP = getattr(S, "PIP", False)          # bulle face caméra sur les plans graphiques (16:9)
+SPLIT = getattr(S, "SPLIT", True)       # reel avec face caméra : graphique en haut, visage en bas
+CADRAGE = getattr(S, "CADRAGE", "50% 35%")   # où se trouve le visage dans la vidéo (object-position)
+STAGE_K = CW / 1920                     # échelle des plans 16:9 posés dans un reel
 from theme import Theme
 TH = Theme(ROOT)
 if not TH.found:
@@ -290,6 +300,17 @@ CSS += r'''
 .mstamp { position: absolute; padding: 14px 34px; border: 6px solid #E5484D; border-radius: 14px; color: #E5484D; font: 900 64px "Montserrat"; text-transform: uppercase; transform: rotate(-8deg); background: rgba(255,255,255,.92); }
 '''
 CSS += KIT_CSS
+CSS += r'''
+.stage { position: absolute; left: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
+.facesplit { position: absolute; left: 0; width: 100%; overflow: hidden; border-top: 6px solid #F2C200; background: #000; }
+.pip { position: absolute; right: 60px; bottom: 60px; width: 300px; height: 300px; border-radius: 50%; overflow: hidden; border: 6px solid #F2C200; box-shadow: 0 20px 60px rgba(0,0,0,.6); background: #000; }
+.lth { position: absolute; display: flex; align-items: stretch; gap: 22px; padding: 22px 40px 22px 22px; background: rgba(22,23,27,.88); border-radius: 16px; }
+.lth i { width: 10px; border-radius: 5px; background: #F2C200; display: block; }
+.lth b { display: block; font: 900 58px/1.05 "Montserrat"; color: #F4F4F2; text-transform: uppercase; letter-spacing: -.02em; }
+.lth span { display: block; margin-top: 8px; font: 600 34px "Montserrat"; color: #F2C200; }
+.ftxt .goldg { background: none; color: #F2C200; -webkit-text-fill-color: #F2C200; }
+.ftxt { position: absolute; left: 60px; right: 60px; text-align: center; font-family: "Montserrat"; font-weight: 900; text-transform: uppercase; line-height: 1.02; letter-spacing: -.02em; color: #F4F4F2; text-shadow: 0 8px 40px rgba(0,0,0,.75); }
+'''
 
 # framed GIFs/memes: name -> (file under assets/, width, height, seconds), set in shots.py
 GIFS = getattr(S, "GIFS", {})   # name -> (file under assets/, w, h, seconds)
@@ -461,7 +482,7 @@ def build(s, k, t0):
             at = W(cue, t + .6 + q * .8); js.append(f'gsap.set("#{I(f"c{q}")}",{{opacity:0}});tl.fromTo("#{I(f"c{q}")}",{{opacity:0,y:24,scale:.9}},{{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(1.7)"}},{P(at - .05)});'); fx(at, "pop")
         if chips: h += f'<div class="skchips">{chips}</div>'
     elif kind == "words":
-        size = s.get("size", 150); gold = s.get("gold", set()); n = 0; lines = ""; cands = list(s["w"]); ci = 0
+        size = s.get("size", 110 if VERT else 150); gold = s.get("gold", set()); n = 0; lines = ""; cands = list(s["w"]); ci = 0
         for ln in s["lines"]:
             sp = ""
             for wd in ln:
@@ -561,10 +582,46 @@ def build(s, k, t0):
         la, ra = W(lc, t + .2), W(rc, t + 1.6)
         js.append(f'gsap.set(["#{I("l")}","#{I("r")}"],{{opacity:0}});tl.fromTo("#{I("l")}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.35,ease:"expo.out"}},{P(la - .1)});tl.fromTo("#{I("r")}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.35,ease:"expo.out"}},{P(ra - .1)});')
         fx(ra, "pop")
+    elif kind == "face":
+        if not FACECAM: raise SystemExit(f"plan face {s['at']!r} : ajoute FACECAM = \"facecam.mp4\" dans shots.py (voir scripts/facecam.py)")
+        cad = s.get("cadrage", CADRAGE); z = float(s.get("zoom", 1.0))
+        h = (f'<div class="facev" id="{I("c")}" style="position:absolute;inset:0;overflow:hidden;background:#000">'
+             + vid(I("v"), FACECAM, t0, t, d, t, f' style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{cad};transform-origin:{cad}"') + '</div>')
+        if s.get("zoom_at"):   # punch-in sur le mot
+            za = W(s["zoom_at"], t + .5)
+            js.append(f'gsap.set("#{I("v")}",{{scale:1}});tl.to("#{I("v")}",{{scale:{max(z, 1.15):.3f},duration:.35,ease:"expo.out"}},{P(za)});')
+        elif z != 1.0:
+            js.append(f'gsap.set("#{I("v")}",{{scale:{z:.3f}}});')
+        if s.get("titre"):     # bandeau nom / titre (lower third)
+            nm, sb = (s["titre"] + ("",))[:2] if isinstance(s["titre"], tuple) else (s["titre"], "")
+            tx, ty = (60, 1180) if VERT else (90, 600)
+            h += (f'<div class="lth" id="{I("lt")}" style="left:{tx}px;top:{ty}px"><i></i><div><b>{H.escape(nm)}</b>'
+                  + (f'<span>{H.escape(sb)}</span>' if sb else '') + '</div></div>')
+            ta = W(s.get("titre_at", ""), t + .3)
+            js.append(f'gsap.set("#{I("lt")}",{{opacity:0}});tl.fromTo("#{I("lt")}",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.4,ease:"expo.out"}},{P(ta)});'); fx(ta, "whoosh")
+        if s.get("texte"):     # gros texte sur la face caméra, avec les mots exacts du script
+            gold = s.get("gold", set()); ws_ = s["texte"].split()
+            inner = " ".join(f'<span class="{"goldg" if w in gold else ""}">{H.escape(w)}</span>' for w in ws_)
+            ty = 260 if VERT else 90
+            h += f'<div class="ftxt" id="{I("tx")}" style="top:{ty}px;font-size:{s.get("size", 110 if VERT else 120)}px">{inner}</div>'
+            xa = W(s.get("texte_at", ws_[0]), t + .1)
+            js.append(f'gsap.set("#{I("tx")}",{{opacity:0}});tl.fromTo("#{I("tx")}",{{opacity:0,y:30,scale:.92}},{{opacity:1,y:0,scale:1,duration:.35,ease:"back.out(1.8)"}},{P(xa - .05)});'); fx(xa, "pop")
     elif kind in NEW:
         h, more = NEW[kind](s, t, e, d, I, W, P, R, fx, t0); js += more
     else:
         raise SystemExit("unknown kind " + kind)
+    graph = kind not in ("face", "full") and not (VERT and kind == "words")   # en reel, les gros mots sont posés en natif
+    if VERT and graph:
+        # plan 16:9 posé dans le reel ; avec face caméra, le visage occupe le bas
+        sh = round(1080 * STAGE_K)
+        top = 140 if (FACECAM and SPLIT and not s.get("seul")) else round((CH - sh) / 2) - 60
+        h = f'<div class="stage" style="top:{top}px;transform:scale({STAGE_K:.4f})">{h}</div>'
+        if FACECAM and SPLIT and not s.get("seul"):
+            fy = top + sh + 20
+            h += (f'<div class="facesplit" style="top:{fy}px;height:{CH - fy}px">'
+                  + vid(I("fv"), FACECAM, t0, t, d, t, f' style="width:100%;height:100%;object-fit:cover;object-position:{CADRAGE}"') + '</div>')
+    elif FACECAM and graph and not VERT and (s.get("pip", PIP)):
+        h += ('<div class="pip">' + vid(I("pv"), FACECAM, t0, t, d, t, f' style="width:100%;height:100%;object-fit:cover;object-position:{CADRAGE}"') + '</div>')
     # the shot wrapper is untimed (a timed wrapper around a timed <video> breaks frame extraction): show/hide it on the timeline
     js.insert(0, f'gsap.set("#{I("")}",{{opacity:0}});tl.set("#{I("")}",{{opacity:1}},{R(t):.3f});tl.set("#{I("")}",{{opacity:0}},{R(e):.3f});')
     return f'<div id="{I("")}" class="shot">{h}</div>', js
@@ -592,7 +649,7 @@ for si, (ph, name) in enumerate(SECTIONS):
     for k, s in items:
         b, j = build(s, k, t0); html_.append(b); js += j
     doc = f'''<template id="{name}-template">
-<div id="root" data-composition-id="{name}" data-width="1920" data-height="1080" data-start="0" data-duration="{t1 - t0:.3f}">
+<div id="root" data-composition-id="{name}" data-width="{CW}" data-height="{CH}" data-start="0" data-duration="{t1 - t0:.3f}">
 <style>{CSS}</style>
 <div class="glow"></div>
 {chr(10).join(html_)}
@@ -630,19 +687,19 @@ if ONLY:
     a_, b_ = SEC_T[[n for _, n in SECTIONS].index(ONLY)], SEC_T[[n for _, n in SECTIONS].index(ONLY) + 1]
     hosts = [(n, 0.0, d) for n, a, d in hosts]; sfx = [(x - a_, f, v, d) for x, f, v, d in sfx if a_ <= x < b_]; END = b_ - a_
 root = f'''<!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width={CW}, height={CH}" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     {TH.font_css(P)}
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F5F4EE; }}
+      html, body {{ margin: 0; width: {CW}px; height: {CH}px; overflow: hidden; background: #F5F4EE; }}
     </style>
   </head>
   <body>
-    <div id="main" data-composition-id="main" data-start="0" data-duration="{END:.3f}" data-width="1920" data-height="1080">
+    <div id="main" data-composition-id="main" data-start="0" data-duration="{END:.3f}" data-width="{CW}" data-height="{CH}">
 ''' + "\n".join(f'      <div id="{n}-host" class="clip" data-composition-src="compositions/{n}.html" data-composition-id="{n}" data-start="{a}" data-duration="{d}" data-track-index="1" data-track-kind="graphics"></div>' for n, a, d in hosts) + f'''
       <audio id="vo" class="clip" src="assets/{VOICE}" data-start="0" data-duration="{(END if ONLY else VOICE_END + .3):.3f}" data-media-start="{(a_ if ONLY else 0):.3f}" data-track-index="20" data-volume="1"></audio>
 ''' + "\n".join(f'      <audio id="sfx{q}" class="clip" src="assets/sfx/{f}" data-start="{a:.3f}" data-duration="{d}" data-track-index="21" data-volume="{v}" data-fade-out="0.05"></audio>' for q, (a, f, v, d) in enumerate(sfx)) + '''

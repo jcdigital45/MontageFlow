@@ -1,11 +1,11 @@
 ---
 name: montageflow
-description: Monte une vidéo YouTube (ou un reel) en code à partir de la voix off française du créateur, dans son propre design system, rendue avec HyperFrames. Couvre aussi le design system, le profil du créateur et la préparation du script et de l'audio. À utiliser pour « monte cette vidéo », « fais le montage », « crée mon design system », « prépare mon script / ma voix off ».
+description: Monte en code une vidéo YouTube 16:9 ou un reel 9:16 (TikTok, Shorts) à partir d'une voix off ou d'une vidéo face caméra, dans le style du créateur, rendue avec HyperFrames. Couvre aussi le design system, le profil du créateur et la préparation du script et de l'audio. À utiliser pour « monte cette vidéo », « fais le montage », « crée mon design system », « prépare mon script / ma voix off ».
 ---
 
 # MontageFlow
 
-Le créateur donne sa voix off et ses fichiers, et récupère un montage terminé : écrans de mots, vrais écrans de sites et d'applis avec repères, b-roll, GIF, cartes « versus », barres, jauges, schémas, cartes, chats et terminaux recréés, bruitages calés sur chaque mot.
+Le créateur donne sa voix off **ou sa vidéo face caméra** et ses fichiers, et récupère un montage terminé, en **16:9** pour YouTube ou en **9:16** pour les reels : écrans de mots, vrais écrans de sites et d'applis avec repères, b-roll, GIF, cartes « versus », barres, jauges, schémas, cartes, chats et terminaux recréés, bruitages calés sur chaque mot.
 
 ## Quatre volets, un seul skill
 | Demande | Lire |
@@ -53,11 +53,27 @@ Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur
 2. Lire le script et demander ce qui n'est pas clair (quel écran une phrase désigne, quel fichier, quel texte). Toujours avec des options.
 3. **GIF et b-roll :** demander explicitement si le créateur veut des GIF ou du b-roll sur les chutes et les ambiances. Soit il dépose ses fichiers dans `assets/`, soit tu proposes de chercher des clips libres de droits (seulement avec son accord). Rassembler le reste : captures, enregistrements d'écran, logos.
 
+### Trois types de vidéos
+| Le créateur a… | Base du montage | Format |
+|---|---|---|
+| une **voix off** seule | les visuels se suivent sur sa voix | `FORMAT = "16:9"` ou `"9:16"` |
+| une **vidéo face caméra** (ou toute vidéo où il parle) | son visage, coupé comme la voix, alterne avec les visuels (et peut rester en bulle sur les écrans) | `FACECAM = "facecam.mp4"` |
+| un **reel** | même chose en vertical ; avec face caméra, les écrans se posent en haut et le visage reste en bas | `FORMAT = "9:16"` |
+Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie avec quelqu'un qui parle = face caméra).
+
 ### Étapes
 1. `python <skill>/scripts/edit_kit/new_video.py videos/<nom>` → voix off dans `videos/<nom>/audio/voice.mp3`, fichiers dans `assets/`, script dans `videos/<nom>/script.txt`.
 2. Timings mot à mot (voir `references/script-et-audio.md`) :
    `cd videos/<nom>/audio && python <skill>/scripts/transcribe.py voice.mp3 ../script.txt && python <skill>/scripts/tighten.py`
-3. Écrire `videos/<nom>/shots.py` : un plan par changement visuel. Types et options : `references/types-de-plans.md`. Le champ `at` reprend les premiers mots du plan **tels qu'ils sont dans `audio/words_tight.json`** (les accents et la casse ne comptent pas, « trois » et « 3 » sont équivalents).
+   **Face caméra :** mettre la vidéo dans `videos/<nom>/source.mp4`, puis dans `audio/` :
+   ```
+   python <skill>/scripts/facecam.py extraire ../source.mp4
+   python <skill>/scripts/transcribe.py voice.mp3 ../script.txt
+   python <skill>/scripts/tighten.py
+   python <skill>/scripts/facecam.py couper ../source.mp4
+   ```
+   `couper` applique à l'image exactement les mêmes coupes que `tighten.py` a faites sur le son (calé image par image, sans dérive) et écrit `assets/facecam.mp4`. Puis `FACECAM = "facecam.mp4"` en haut de `shots.py`. Pas de transcription fournie (pas de `script.txt`) ? Lancer `transcribe.py voice.mp3` seul.
+3. Écrire `videos/<nom>/shots.py` : un plan par changement visuel. En face caméra, alterner plans `face` (le visage, avec bandeau nom, gros texte ou zoom sur le mot) et plans visuels : jamais plus de ~6 s de visage sans changement (un zoom ou un texte compte), et chaque écran, chiffre ou outil cité reçoit son visuel. Types et options : `references/types-de-plans.md`. Le champ `at` reprend les premiers mots du plan **tels qu'ils sont dans `audio/words_tight.json`** (les accents et la casse ne comptent pas, « trois » et « 3 » sont équivalents).
 4. `python <skill>/scripts/edit_kit/build.py videos/<nom>` (depuis le dossier de travail) : lire ses avertissements et les corriger.
 5. **Storyboard d'abord :** `python <skill>/scripts/edit_kit/storyboard.py videos/<nom>`, puis montrer `storyboard/storyboard.jpg` (une image par plan avec ses mots). Attendre le feu vert. Modifier les plans signalés, reconstruire, remontrer.
 6. Rendu : `cd videos/<nom>/project && npx hyperframes check && npx hyperframes render . -o ../renders/<nom>_v01.mp4`. Ne jamais écraser un rendu : v02, v03…
@@ -77,6 +93,11 @@ Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur
 - Visuels littéraux : montrer exactement ce que dit la phrase (la vraie page, la vraie appli, le vrai chiffre). Uniquement de vrais noms, dates et chiffres.
 - Écrans de gros mots rares (3-4 par vidéo).
 - L'accroche montre le résultat ou le problème dès les premières secondes. Pas de carton d'intro.
+
+**Reels (9:16)**
+- Garder le texte hors des 250 px du bas et des 120 px de droite (boutons TikTok, Reels, Shorts) et sous les 140 px du haut.
+- Accroche visuelle dans la toute première seconde. Plans plus courts qu'en 16:9 (1,5 à 2,5 s).
+- Pour les sous-titres mot à mot à ajouter dans CapCut : `captions.py … --size 1080x1920 --max 24`.
 
 **Mise en page**
 - Rien ne se chevauche : aucun texte, label ou icône sur ou sous un autre élément. De l'espace autour de chaque label.
@@ -118,3 +139,9 @@ Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur
 
 ## Optionnel : lui donner des oreilles
 Claude n'entend pas l'audio tout seul. [earshot](https://github.com/Leonxlnx/earshot) (MIT) peut choisir les bruitages, vérifier le mix et caler les sons sur les coupes. S'il est installé, l'utiliser.
+
+---
+
+## Auteur
+MontageFlow est créé par **Jean-Claude, JC DIGITAL**.
+Chaîne YouTube : [youtube.com/@JCTECH2](https://www.youtube.com/@JCTECH2)

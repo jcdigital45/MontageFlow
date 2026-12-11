@@ -10,6 +10,25 @@ Les options en `..._at`, et le dernier élément d'un tuple, sont des mots-repè
 
 Les noms des options (`kind`, `lines`, `gold`, `items`…) restent en anglais : c'est le moteur qui les lit. Seuls les textes et les mots-repères sont en français.
 
+## Réglages en haut de shots.py
+```python
+FORMAT = "16:9"          # ou "9:16" pour un reel (TikTok, Shorts, Reels)
+FACECAM = "facecam.mp4"  # vidéo face caméra préparée par scripts/facecam.py (sinon : ne pas mettre la ligne)
+PIP = True               # 16:9 : bulle ronde du visage en bas à droite sur les plans graphiques
+SPLIT = True             # 9:16 : écran en haut, visage en bas (défaut) ; False = écran seul au centre
+CADRAGE = "50% 35%"      # position du visage dans la vidéo (horizontal vertical), pour bien le cadrer
+```
+En 9:16, les plans graphiques (écrans, schémas, cartes…) sont posés en 16:9 réduit ; `full` et `face` remplissent tout l'écran, `words` s'affiche en natif. Un plan précis peut prendre `pip=False` (pas de bulle) ou `seul=True` (reel : pas de visage en bas).
+
+## Face caméra
+- **face** : le visage du créateur, parfaitement synchronisé avec sa voix. Options :
+  - `titre=("Jean-Claude", "JC DIGITAL")`, `titre_at="Jean-Claude"` : bandeau nom en bas à gauche, qui glisse sur le mot ;
+  - `texte="monter une vidéo face caméra"`, `gold={"face"}`, `texte_at="monter"` : gros texte en haut, avec les mots exacts du script ;
+  - `zoom_at="incroyable"` : zoom rapide (punch-in) sur le mot ; `zoom=1.1` : léger zoom fixe ;
+  - `cadrage="50% 30%"` : recadrage pour ce plan seulement.
+  `dict(at="bonjour je suis", kind="face", titre=("Jean-Claude", "JC DIGITAL"), titre_at="Jean-Claude")`
+  `dict(at="et aujourd'hui", kind="face", texte="monter une vidéo face caméra", gold={"face", "caméra"}, zoom_at="monter")`
+
 ## Texte et punch
 - **words** : gros mots qui montent sur la voix. Les mots listés dans `gold` prennent l'accent.
   `dict(at="voici 10 outils", kind="words", lines=[["10", "OUTILS"]], gold={"10"}, size=230)`
@@ -101,4 +120,4 @@ Les noms des options (`kind`, `lines`, `gold`, `items`…) restent en anglais : 
   - `dict(at="si ça t'aide", kind="subscribe", hint="si ça t'aide…", sub_at="abonne")`
 
 ## Vertical (reels)
-Les mises en page sont faites pour le 16:9 (1920×1080). Pour les reels, vérifier le storyboard et déplacer ce qui doit l'être.
+Avec `FORMAT = "9:16"`, le kit construit en 1080×1920 (voir « Réglages » en haut). Toujours vérifier le storyboard : un plan graphique très chargé peut être trop petit en vertical ; dans ce cas, le découper en deux plans plus simples.

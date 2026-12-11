@@ -53,7 +53,10 @@ for i,p in enumerate(pieces):
     labels.append(f"[p{i}]")
 f.append(''.join(labels)+f"concat=n={len(pieces)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[o]")
 open('tighten_filter.txt','w').write(';\n'.join(f))
-subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-/filter_complex','tighten_filter.txt','-map','[o]','-ar','48000','voice_tight.wav'],check=True)
+_args=['-map','[o]','-ar','48000','voice_tight.wav']
+# FFmpeg 7+ : -/filter_complex ; versions plus anciennes : -filter_complex_script
+if subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-/filter_complex','tighten_filter.txt']+_args,capture_output=True).returncode:
+    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-filter_complex_script','tighten_filter.txt']+_args,check=True)
 d=json.load(open(words_in,encoding='utf8'))
 for s in d:
     for w in s['words']: w['s']=remap(w['s']); w['e']=remap(w['e'])

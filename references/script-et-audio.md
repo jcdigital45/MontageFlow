@@ -22,6 +22,7 @@ Lire `brand/a_propos/` d'abord pour que la voix, l'audience et les exemples coll
 
 ## Partie 2 · Montage audio
 Lancer depuis `videos/<nom>/audio/` avec `voice.mp3` en place.
+Face caméra : `python <skill>/scripts/facecam.py extraire ../source.mp4` crée d'abord `voice.mp3` à partir du son de la vidéo ; après `tighten.py`, `python <skill>/scripts/facecam.py couper ../source.mp4` coupe la vidéo pareil.
 
 ### 1. Transcrire et repérer les passages sautés
 ```bash
