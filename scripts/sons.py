@@ -6,9 +6,9 @@
 #        <fichier> : chemin donné par « liste » ou « page », ex. bibliotheque/transition/fs-786514-swoosh-v2.ogg
 import collections, html, json, os, pathlib, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _root import find_root
+from _root import find_root, sons_dir
 
-SONS = pathlib.Path(__file__).resolve().parent.parent / "sons"
+SONS = sons_dir()
 MAN = json.loads((SONS / "sons.json").read_text(encoding="utf8"))["sons"]
 NOMS = ["whoosh", "pop", "click", "ding", "typing", "error", "hit", "boom", "riser", "swoosh", "success", "scratch"]
 cmd = sys.argv[1] if len(sys.argv) > 1 else "liste"

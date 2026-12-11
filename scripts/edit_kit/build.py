@@ -675,7 +675,8 @@ ALIAS = {"click": "click_toggle", "ding": "ding_sparkle", "typing": "typing_shor
 # Sons : 1) les fichiers du créateur dans sfx/  2) l'ambiance sonore choisie (design.json "sfx_theme")
 #        3) un son précis choisi dans la bibliothèque (design.json "sons": {"whoosh": "bibliotheque/transition/xxx.ogg"})
 #        4) le kit par défaut livré avec MontageFlow. Tous les sons livrés sont CC0.
-SONS = KIT.parent.parent / "sons"
+from _root import sons_dir
+SONS = sons_dir()
 KIT_DEFAUT = {"whoosh": "bibliotheque/kit/whoosh.ogg", "pop": "bibliotheque/kit/pop.ogg", "click": "bibliotheque/kit/click.ogg",
               "ding": "bibliotheque/ding/fs-571513-soft-notifications-bell-ding-d.ogg", "typing": "bibliotheque/typing/fs-79388-keyboard-typing-wav.ogg",
               "error": "ui/minimal/error.mp3", "hit": "bibliotheque/kit/impact.ogg", "boom": "bibliotheque/impact/fs-177242-cinematic-impact.ogg",
