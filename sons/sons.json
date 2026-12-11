@@ -1,0 +1,3997 @@
+{
+ "licence": "Tous les sons de ce dossier sont CC0 1.0 (domaine public) : utilisables gratuitement, y compris dans des vidéos monétisées, sans obligation de créditer.",
+ "sons": [
+  {
+   "fichier": "bibliotheque/whoosh/fs-264777-swoosh.ogg",
+   "categorie": "whoosh",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/Shinplaster/sounds/264777/",
+   "licence": "CC0 1.0",
+   "credit": "Shinplaster via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/whoosh/fs-169867-swoosh.ogg",
+   "categorie": "whoosh",
+   "duree": 2.21,
+   "source": "https://freesound.org/people/Halgrimm/sounds/169867/",
+   "licence": "CC0 1.0",
+   "credit": "Halgrimm via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/whoosh/fs-127197-fast-simple-chop-5-aif.ogg",
+   "categorie": "whoosh",
+   "duree": 0.48,
+   "source": "https://freesound.org/people/dave.des/sounds/127197/",
+   "licence": "CC0 1.0",
+   "credit": "dave.des via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/whoosh/fs-683101-quick-woosh.ogg",
+   "categorie": "whoosh",
+   "duree": 1.86,
+   "source": "https://freesound.org/people/florianreichelt/sounds/683101/",
+   "licence": "CC0 1.0",
+   "credit": "florianreichelt via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs-447910-plop.ogg",
+   "categorie": "pop",
+   "duree": 0.24,
+   "source": "https://freesound.org/people/Breviceps/sounds/447910/",
+   "licence": "CC0 1.0",
+   "credit": "Breviceps via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs-467951-ui-button-click.ogg",
+   "categorie": "pop",
+   "duree": 0.12,
+   "source": "https://freesound.org/people/benzix2/sounds/467951/",
+   "licence": "CC0 1.0",
+   "credit": "benzix2 via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs-258269-mouth-pop.ogg",
+   "categorie": "pop",
+   "duree": 0.32,
+   "source": "https://freesound.org/people/jcallison/sounds/258269/",
+   "licence": "CC0 1.0",
+   "credit": "jcallison via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs-514833-user-interface-menu-sounds-wav.ogg",
+   "categorie": "pop",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/oussamaben/sounds/514833/",
+   "licence": "CC0 1.0",
+   "credit": "oussamaben via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs-824189-pop-in-sfx.ogg",
+   "categorie": "pop",
+   "duree": 0.45,
+   "source": "https://freesound.org/people/Sadiquecat/sounds/824189/",
+   "licence": "CC0 1.0",
+   "credit": "Sadiquecat via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/typing/fs-323432-typing.ogg",
+   "categorie": "typing",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/Alivvie/sounds/323432/",
+   "licence": "CC0 1.0",
+   "credit": "Alivvie via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/typing/fs-79388-keyboard-typing-wav.ogg",
+   "categorie": "typing",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/j1987/sounds/79388/",
+   "licence": "CC0 1.0",
+   "credit": "j1987 via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/typing/fs-416777-digital-typing-wav.ogg",
+   "categorie": "typing",
+   "duree": 1.0,
+   "source": "https://freesound.org/people/Sky_Motion/sounds/416777/",
+   "licence": "CC0 1.0",
+   "credit": "Sky_Motion via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/typing/fs-511418-data-reveal-sound.ogg",
+   "categorie": "typing",
+   "duree": 2.03,
+   "source": "https://freesound.org/people/Sky_Motion/sounds/511418/",
+   "licence": "CC0 1.0",
+   "credit": "Sky_Motion via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/typing/fs-447909-keyboard-typing.ogg",
+   "categorie": "typing",
+   "duree": 3.8,
+   "source": "https://freesound.org/people/Breviceps/sounds/447909/",
+   "licence": "CC0 1.0",
+   "credit": "Breviceps via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/riser/fs-685256-riser-sound-effect-short-wav.ogg",
+   "categorie": "riser",
+   "duree": 2.46,
+   "source": "https://freesound.org/people/syntheffects/sounds/685256/",
+   "licence": "CC0 1.0",
+   "credit": "syntheffects via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/riser/fs-396161-scary-hits-risers-001.ogg",
+   "categorie": "riser",
+   "duree": 6.0,
+   "source": "https://freesound.org/people/Xinematix/sounds/396161/",
+   "licence": "CC0 1.0",
+   "credit": "Xinematix via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/riser/fs-396160-scary-hits-risers-002.ogg",
+   "categorie": "riser",
+   "duree": 6.0,
+   "source": "https://freesound.org/people/Xinematix/sounds/396160/",
+   "licence": "CC0 1.0",
+   "credit": "Xinematix via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/riser/fs-174363-rewind.ogg",
+   "categorie": "riser",
+   "duree": 6.0,
+   "source": "https://freesound.org/people/kasa90/sounds/174363/",
+   "licence": "CC0 1.0",
+   "credit": "kasa90 via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/riser/fs-464250-echo-chromatic-riser-wav.ogg",
+   "categorie": "riser",
+   "duree": 6.0,
+   "source": "https://freesound.org/people/DylanTheFish/sounds/464250/",
+   "licence": "CC0 1.0",
+   "credit": "DylanTheFish via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/impact/fs-177242-cinematic-impact.ogg",
+   "categorie": "impact",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/deleted_user_3277771/sounds/177242/",
+   "licence": "CC0 1.0",
+   "credit": "deleted_user_3277771 via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/impact/fs-222517-dramatic-hit.ogg",
+   "categorie": "impact",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/qubodup/sounds/222517/",
+   "licence": "CC0 1.0",
+   "credit": "qubodup via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/impact/fs-347561-micheal-bay-hit.ogg",
+   "categorie": "impact",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/Kinoton/sounds/347561/",
+   "licence": "CC0 1.0",
+   "credit": "Kinoton via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/ding/fs-349504-triangle-open-04.ogg",
+   "categorie": "ding",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/cabled_mess/sounds/349504/",
+   "licence": "CC0 1.0",
+   "credit": "cabled_mess via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/ding/fs-634690-lil-pip.ogg",
+   "categorie": "ding",
+   "duree": 0.07,
+   "source": "https://freesound.org/people/adh.dreaming/sounds/634690/",
+   "licence": "CC0 1.0",
+   "credit": "adh.dreaming via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "categorie": "ding",
+   "duree": 0.76,
+   "source": "https://freesound.org/people/LegitCheese/sounds/571513/",
+   "licence": "CC0 1.0",
+   "credit": "LegitCheese via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/transition/fs-702773-swipe-wav.ogg",
+   "categorie": "transition",
+   "duree": 0.84,
+   "source": "https://freesound.org/people/LilMati/sounds/702773/",
+   "licence": "CC0 1.0",
+   "credit": "LilMati via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/transition/fs-786514-swoosh-v2.ogg",
+   "categorie": "transition",
+   "duree": 0.3,
+   "source": "https://freesound.org/people/migoreng1/sounds/786514/",
+   "licence": "CC0 1.0",
+   "credit": "migoreng1 via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/transition/fs-856168-cyberpunk-glitch-hologram-tran.ogg",
+   "categorie": "transition",
+   "duree": 2.99,
+   "source": "https://freesound.org/people/brktkrgll/sounds/856168/",
+   "licence": "CC0 1.0",
+   "credit": "brktkrgll via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg",
+   "categorie": "transition",
+   "duree": 0.41,
+   "source": "https://freesound.org/people/Sadiquecat/sounds/816262/",
+   "licence": "CC0 1.0",
+   "credit": "Sadiquecat via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/transition/fs-850347-swipe-various.ogg",
+   "categorie": "transition",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/Gravy42/sounds/850347/",
+   "licence": "CC0 1.0",
+   "credit": "Gravy42 via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/transition/fs-683096-woosh.ogg",
+   "categorie": "transition",
+   "duree": 1.59,
+   "source": "https://freesound.org/people/florianreichelt/sounds/683096/",
+   "licence": "CC0 1.0",
+   "credit": "florianreichelt via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/glitch/fs-402451-fast-forward.ogg",
+   "categorie": "glitch",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/plasterbrain/sounds/402451/",
+   "licence": "CC0 1.0",
+   "credit": "plasterbrain via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/glitch/fs-339521-vhs-rewind-forward-and-eject.ogg",
+   "categorie": "glitch",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/lucaslima/sounds/339521/",
+   "licence": "CC0 1.0",
+   "credit": "lucaslima via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/glitch/fs-144546-touchs-wav.ogg",
+   "categorie": "glitch",
+   "duree": 4.0,
+   "source": "https://freesound.org/people/garogourou/sounds/144546/",
+   "licence": "CC0 1.0",
+   "credit": "garogourou via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/ambience/fs-329533-room-tone-in-an-apartment-livi.ogg",
+   "categorie": "ambience",
+   "duree": 17.31,
+   "source": "https://freesound.org/people/leonelmail/sounds/329533/",
+   "licence": "CC0 1.0",
+   "credit": "leonelmail via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/ambience/fs-426767-apartment-room-tone-wav.ogg",
+   "categorie": "ambience",
+   "duree": 20.0,
+   "source": "https://freesound.org/people/cMilan/sounds/426767/",
+   "licence": "CC0 1.0",
+   "credit": "cMilan via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/ambience/fs-329569-roomtone-bedroom-yew.ogg",
+   "categorie": "ambience",
+   "duree": 20.0,
+   "source": "https://freesound.org/people/leonelmail/sounds/329569/",
+   "licence": "CC0 1.0",
+   "credit": "leonelmail via Freesound (CC0; credit optional)"
+  },
+  {
+   "fichier": "bibliotheque/click/kenney-interface-click-001.ogg",
+   "categorie": "click",
+   "duree": 0.1,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/click/kenney-interface-select-001.ogg",
+   "categorie": "click",
+   "duree": 0.04,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/click/kenney-interface-select-002.ogg",
+   "categorie": "click",
+   "duree": 0.04,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/click/kenney-interface-select-003.ogg",
+   "categorie": "click",
+   "duree": 0.37,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/click/kenney-interface-tick-001.ogg",
+   "categorie": "click",
+   "duree": 0.04,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/click/kenney-interface-toggle-001.ogg",
+   "categorie": "click",
+   "duree": 0.14,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/click/kenney-interface-toggle-002.ogg",
+   "categorie": "click",
+   "duree": 0.14,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-ui-rollover1.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.22,
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-ui-rollover2.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.05,
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-ui-rollover3.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.07,
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-ui-rollover4.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.07,
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-digital-twotone1.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.61,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-digital-twotone2.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.63,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-digital-threetone1.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.76,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-digital-threetone2.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.76,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-digital-pepsound1.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.4,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-digital-pepsound2.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.45,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ui-blip/kenney-digital-pepsound3.ogg",
+   "categorie": "ui-blip",
+   "duree": 0.36,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/glitch/kenney-interface-glitch-002.ogg",
+   "categorie": "glitch",
+   "duree": 0.03,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/glitch/kenney-sci-computernoise-000.ogg",
+   "categorie": "glitch",
+   "duree": 4.0,
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/glitch/kenney-sci-computernoise-001.ogg",
+   "categorie": "glitch",
+   "duree": 4.0,
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/glitch/kenney-sci-computernoise-002.ogg",
+   "categorie": "glitch",
+   "duree": 4.0,
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/impact/kenney-impact-impactpunch-heavy-000.ogg",
+   "categorie": "impact",
+   "duree": 0.65,
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/impact/kenney-impact-impactpunch-heavy-001.ogg",
+   "categorie": "impact",
+   "duree": 0.54,
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/impact/kenney-impact-impactsoft-heavy-000.ogg",
+   "categorie": "impact",
+   "duree": 0.53,
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/impact/kenney-impact-impactsoft-heavy-001.ogg",
+   "categorie": "impact",
+   "duree": 0.57,
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/impact/kenney-sci-lowfrequency-explosion-000.ogg",
+   "categorie": "impact",
+   "duree": 1.99,
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/impact/kenney-sci-lowfrequency-explosion-001.ogg",
+   "categorie": "impact",
+   "duree": 0.99,
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ding/kenney-interface-confirmation-001.ogg",
+   "categorie": "ding",
+   "duree": 0.29,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ding/kenney-interface-confirmation-002.ogg",
+   "categorie": "ding",
+   "duree": 0.54,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ding/kenney-interface-confirmation-003.ogg",
+   "categorie": "ding",
+   "duree": 0.32,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ding/kenney-interface-bong-001.ogg",
+   "categorie": "ding",
+   "duree": 0.12,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ding/kenney-interface-glass-001.ogg",
+   "categorie": "ding",
+   "duree": 0.28,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/ding/kenney-interface-glass-002.ogg",
+   "categorie": "ding",
+   "duree": 0.12,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/pop/kenney-interface-drop-001.ogg",
+   "categorie": "pop",
+   "duree": 0.13,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/pop/kenney-interface-drop-002.ogg",
+   "categorie": "pop",
+   "duree": 0.19,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/pop/kenney-interface-drop-003.ogg",
+   "categorie": "pop",
+   "duree": 0.19,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/pop/kenney-interface-pluck-001.ogg",
+   "categorie": "pop",
+   "duree": 0.1,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/pop/kenney-interface-pluck-002.ogg",
+   "categorie": "pop",
+   "duree": 0.16,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/pop/kenney-interface-maximize-001.ogg",
+   "categorie": "pop",
+   "duree": 0.25,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/pop/kenney-interface-maximize-002.ogg",
+   "categorie": "pop",
+   "duree": 0.25,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/transition/kenney-interface-maximize-005.ogg",
+   "categorie": "transition",
+   "duree": 0.5,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/transition/kenney-interface-maximize-006.ogg",
+   "categorie": "transition",
+   "duree": 0.38,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/transition/kenney-interface-minimize-001.ogg",
+   "categorie": "transition",
+   "duree": 0.26,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/transition/kenney-interface-minimize-002.ogg",
+   "categorie": "transition",
+   "duree": 0.26,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/transition/kenney-interface-scroll-001.ogg",
+   "categorie": "transition",
+   "duree": 1.0,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/transition/kenney-interface-scroll-002.ogg",
+   "categorie": "transition",
+   "duree": 1.0,
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/riser/kenney-digital-phaserup1.ogg",
+   "categorie": "riser",
+   "duree": 0.42,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/riser/kenney-digital-phaserup2.ogg",
+   "categorie": "riser",
+   "duree": 0.33,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/riser/kenney-digital-phaserup3.ogg",
+   "categorie": "riser",
+   "duree": 0.46,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/riser/kenney-digital-powerup1.ogg",
+   "categorie": "riser",
+   "duree": 1.11,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/riser/kenney-digital-powerup2.ogg",
+   "categorie": "riser",
+   "duree": 0.35,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/riser/kenney-digital-powerup3.ogg",
+   "categorie": "riser",
+   "duree": 1.01,
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0 1.0",
+   "credit": "Kenney (kenney.nl), CC0; credit optional"
+  },
+  {
+   "fichier": "bibliotheque/whoosh/fs830856.ogg",
+   "categorie": "whoosh",
+   "duree": 0.35,
+   "source": "https://freesound.org/people/MeanRaccoon/sounds/830856/",
+   "licence": "CC0 1.0",
+   "credit": "MeanRaccoon via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/whoosh/fs810485.ogg",
+   "categorie": "whoosh",
+   "duree": 0.58,
+   "source": "https://freesound.org/people/CVLTIV8R/sounds/810485/",
+   "licence": "CC0 1.0",
+   "credit": "CVLTIV8R via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/whoosh/fs393811.ogg",
+   "categorie": "whoosh",
+   "duree": 0.2,
+   "source": "https://freesound.org/people/deleted_user_6479820/sounds/393811/",
+   "licence": "CC0 1.0",
+   "credit": "deleted_user_6479820 via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/click/fs788933.ogg",
+   "categorie": "click",
+   "duree": 0.13,
+   "source": "https://freesound.org/people/Mediasaur/sounds/788933/",
+   "licence": "CC0 1.0",
+   "credit": "Mediasaur via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs527522.ogg",
+   "categorie": "pop",
+   "duree": 0.08,
+   "source": "https://freesound.org/people/Narjara/sounds/527522/",
+   "licence": "CC0 1.0",
+   "credit": "Narjara via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs323738.ogg",
+   "categorie": "pop",
+   "duree": 0.08,
+   "source": "https://freesound.org/people/Reitanna/sounds/323738/",
+   "licence": "CC0 1.0",
+   "credit": "Reitanna via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/pop/fs202230.ogg",
+   "categorie": "pop",
+   "duree": 0.22,
+   "source": "https://freesound.org/people/deraj/sounds/202230/",
+   "licence": "CC0 1.0",
+   "credit": "deraj via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/riser/fs867126.ogg",
+   "categorie": "riser",
+   "duree": 2.01,
+   "source": "https://freesound.org/people/Diim_1/sounds/867126/",
+   "licence": "CC0 1.0",
+   "credit": "Diim_1 via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/impact/fs524817.ogg",
+   "categorie": "impact",
+   "duree": 0.66,
+   "source": "https://freesound.org/people/DeVern/sounds/524817/",
+   "licence": "CC0 1.0",
+   "credit": "DeVern via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/impact/fs745291.ogg",
+   "categorie": "impact",
+   "duree": 0.29,
+   "source": "https://freesound.org/people/SamsterBirdies/sounds/745291/",
+   "licence": "CC0 1.0",
+   "credit": "SamsterBirdies via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/tick/fs528561.ogg",
+   "categorie": "tick",
+   "duree": 0.11,
+   "source": "https://freesound.org/people/Jummit/sounds/528561/",
+   "licence": "CC0 1.0",
+   "credit": "Jummit via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/tick/fs384187.ogg",
+   "categorie": "tick",
+   "duree": 0.13,
+   "source": "https://freesound.org/people/malle99/sounds/384187/",
+   "licence": "CC0 1.0",
+   "credit": "malle99 via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/tick/fs721514.ogg",
+   "categorie": "tick",
+   "duree": 0.04,
+   "source": "https://freesound.org/people/BaggoNotes/sounds/721514/",
+   "licence": "CC0 1.0",
+   "credit": "BaggoNotes via Freesound (CC0; credit given voluntarily)"
+  },
+  {
+   "fichier": "bibliotheque/kit/whoosh.ogg",
+   "categorie": "kit",
+   "duree": 0.43,
+   "source": "https://freesound.org/people/qubodup/sounds/60013/",
+   "licence": "CC0 1.0",
+   "credit": "\"Whoosh\" by qubodup (https://freesound.org/people/qubodup/sounds/60013/), CC0"
+  },
+  {
+   "fichier": "bibliotheque/kit/click.ogg",
+   "categorie": "kit",
+   "duree": 0.09,
+   "source": "https://freesound.org/people/adh.dreaming/sounds/671105/",
+   "licence": "CC0 1.0",
+   "credit": "\"Classic Click\" by adh.dreaming (https://freesound.org/people/adh.dreaming/sounds/671105/), CC0"
+  },
+  {
+   "fichier": "bibliotheque/kit/pop.ogg",
+   "categorie": "kit",
+   "duree": 0.12,
+   "source": "https://freesound.org/people/ethernel0/sounds/776016/",
+   "licence": "CC0 1.0",
+   "credit": "\"POP SFX Neutral\" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0"
+  },
+  {
+   "fichier": "bibliotheque/kit/riser.ogg",
+   "categorie": "kit",
+   "duree": 2.01,
+   "source": "https://freesound.org/people/BeaconStudio/sounds/859482/",
+   "licence": "CC0 1.0",
+   "credit": "\"Cinematic Riser #3 subtle\" by BeaconStudio (https://freesound.org/people/BeaconStudio/sounds/859482/), CC0"
+  },
+  {
+   "fichier": "bibliotheque/kit/impact.ogg",
+   "categorie": "kit",
+   "duree": 0.27,
+   "source": "https://freesound.org/people/peoplearehappy/sounds/841274/",
+   "licence": "CC0 1.0",
+   "credit": "\"soft_impact3\" by peoplearehappy (https://freesound.org/people/peoplearehappy/sounds/841274/), CC0"
+  },
+  {
+   "fichier": "bibliotheque/kit/tick.ogg",
+   "categorie": "kit",
+   "duree": 0.02,
+   "source": "https://freesound.org/people/Squirrel_404/sounds/683048/",
+   "licence": "CC0 1.0",
+   "credit": "\"Click / Tick\" by Squirrel_404 (https://freesound.org/people/Squirrel_404/sounds/683048/), CC0"
+  },
+  {
+   "fichier": "ui/cinematic/achievement.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.54,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / achievement » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/add-to-cart.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.86,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / add-to-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/back.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / back » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/badge.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.25,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / badge » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/blocked.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.78,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / blocked » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/bonus.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.33,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / bonus » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/cancel.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / cancel » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/check.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / check » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/checkout.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.07,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / checkout » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/checkpoint.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.89,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / checkpoint » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/close.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / close » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/collapse.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / collapse » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/complete.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.25,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / complete » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/connect.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / connect » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/connecting.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.54,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / connecting » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/copy.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / copy » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/coupon.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.91,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / coupon » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/delete.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.86,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / delete » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/deselect.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / deselect » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/disconnect.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.99,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / disconnect » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/double-click.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / double-click » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/drag-start.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / drag-start » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/drop.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / drop » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/error.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / error » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/expand.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / expand » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/focus.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / focus » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/forward.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / forward » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/hover.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / hover » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/info.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / info » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/invalid-drop.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / invalid-drop » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/level-up.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.41,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / level-up » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/loading.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / loading » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/lock.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / lock » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/long-press.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.84,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / long-press » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/mention.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.07,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / mention » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/notification.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.99,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / notification » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/open.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / open » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/paste.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / paste » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/pause.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / pause » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/play.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / play » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/press.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / press » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/processing.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / processing » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/progress-step.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / progress-step » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/purchase.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.12,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / purchase » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/queued.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / queued » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/reaction.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / reaction » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/receive.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.84,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / receive » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/recording.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / recording » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/redo.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / redo » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/refund.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.12,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / refund » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/release.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / release » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/remove-from-cart.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / remove-from-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/reorder.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / reorder » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/retry.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.78,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / retry » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/reward.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.07,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / reward » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/scanning.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / scanning » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/seek.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / seek » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/select.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / select » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/send.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.78,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / send » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/skip-next.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / skip-next » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/skip-previous.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / skip-previous » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/sleep.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.86,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / sleep » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/snap.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / snap » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/start.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.84,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / start » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/stop.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / stop » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/streak.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.15,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / streak » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/streaming.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / streaming » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/success.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.18,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / success » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/swipe.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / swipe » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/toggle-off.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / toggle-off » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/toggle-on.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / toggle-on » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/typing.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.16,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / typing » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/uncheck.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / uncheck » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/undo.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / undo » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/unlock.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / unlock » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/volume-change.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / volume-change » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/wake.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 0.84,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / wake » (CC0)"
+  },
+  {
+   "fichier": "ui/cinematic/warning.mp3",
+   "categorie": "ui-cinematic",
+   "duree": 1.1,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « cinematic / warning » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/achievement.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.54,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / achievement » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/add-to-cart.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.78,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / add-to-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/back.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / back » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/badge.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.1,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / badge » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/blocked.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / blocked » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/bonus.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.2,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / bonus » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/cancel.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / cancel » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/check.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / check » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/checkout.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.99,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / checkout » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/checkpoint.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / checkpoint » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/close.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / close » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/collapse.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / collapse » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/complete.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.15,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / complete » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/connect.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.94,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / connect » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/connecting.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.54,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / connecting » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/copy.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / copy » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/coupon.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.84,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / coupon » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/delete.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / delete » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/deselect.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / deselect » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/disconnect.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.91,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / disconnect » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/double-click.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / double-click » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/drag-start.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / drag-start » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/drop.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / drop » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/error.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.91,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / error » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/expand.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / expand » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/focus.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / focus » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/forward.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / forward » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/hover.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / hover » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/info.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / info » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/invalid-drop.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / invalid-drop » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/level-up.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.28,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / level-up » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/loading.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / loading » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/lock.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / lock » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/long-press.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / long-press » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/mention.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.97,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / mention » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/notification.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.86,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / notification » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/open.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / open » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/paste.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / paste » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/pause.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / pause » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/play.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / play » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/press.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / press » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/processing.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / processing » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/progress-step.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / progress-step » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/purchase.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.99,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / purchase » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/queued.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / queued » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/reaction.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / reaction » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/receive.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.78,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / receive » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/recording.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / recording » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/redo.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / redo » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/refund.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.02,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / refund » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/release.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / release » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/remove-from-cart.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / remove-from-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/reorder.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / reorder » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/retry.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / retry » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/reward.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.94,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / reward » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/scanning.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / scanning » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/seek.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / seek » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/select.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / select » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/send.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / send » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/skip-next.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / skip-next » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/skip-previous.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / skip-previous » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/sleep.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / sleep » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/snap.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / snap » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/start.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / start » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/stop.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / stop » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/streak.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / streak » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/streaming.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / streaming » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/success.mp3",
+   "categorie": "ui-glass",
+   "duree": 1.07,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / success » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/swipe.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / swipe » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/toggle-off.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / toggle-off » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/toggle-on.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / toggle-on » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/typing.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.16,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / typing » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/uncheck.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / uncheck » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/undo.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / undo » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/unlock.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / unlock » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/volume-change.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / volume-change » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/wake.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / wake » (CC0)"
+  },
+  {
+   "fichier": "ui/glass/warning.mp3",
+   "categorie": "ui-glass",
+   "duree": 0.97,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « glass / warning » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/achievement.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.84,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / achievement » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/add-to-cart.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / add-to-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/back.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / back » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/badge.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / badge » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/blocked.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / blocked » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/bonus.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / bonus » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/cancel.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / cancel » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/check.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / check » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/checkout.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / checkout » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/checkpoint.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / checkpoint » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/close.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / close » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/collapse.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / collapse » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/complete.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / complete » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/connect.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / connect » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/connecting.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 1.54,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / connecting » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/copy.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / copy » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/coupon.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / coupon » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/delete.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / delete » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/deselect.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / deselect » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/disconnect.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / disconnect » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/double-click.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / double-click » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/drag-start.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.24,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / drag-start » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/drop.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / drop » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/error.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / error » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/expand.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / expand » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/focus.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.24,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / focus » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/forward.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / forward » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/hover.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.18,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / hover » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/info.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / info » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/invalid-drop.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / invalid-drop » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/level-up.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / level-up » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/loading.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / loading » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/lock.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / lock » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/long-press.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / long-press » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/mention.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / mention » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/notification.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / notification » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/open.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / open » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/paste.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / paste » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/pause.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / pause » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/play.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / play » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/press.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.21,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / press » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/processing.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 1.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / processing » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/progress-step.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / progress-step » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/purchase.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / purchase » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/queued.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / queued » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/reaction.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / reaction » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/receive.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / receive » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/recording.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / recording » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/redo.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / redo » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/refund.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / refund » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/release.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.21,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / release » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/remove-from-cart.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / remove-from-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/reorder.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / reorder » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/retry.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / retry » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/reward.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / reward » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/scanning.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 1.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / scanning » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/seek.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / seek » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/select.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / select » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/send.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / send » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/skip-next.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / skip-next » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/skip-previous.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / skip-previous » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/sleep.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / sleep » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/snap.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.21,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / snap » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/start.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / start » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/stop.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / stop » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/streak.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / streak » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/streaming.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / streaming » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/success.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / success » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/swipe.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / swipe » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/toggle-off.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / toggle-off » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/toggle-on.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / toggle-on » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/typing.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.13,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / typing » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/uncheck.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / uncheck » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/undo.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / undo » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/unlock.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / unlock » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/volume-change.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / volume-change » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/wake.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / wake » (CC0)"
+  },
+  {
+   "fichier": "ui/mechanical/warning.mp3",
+   "categorie": "ui-mechanical",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « mechanical / warning » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/achievement.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.97,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / achievement » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/add-to-cart.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / add-to-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/back.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / back » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/badge.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / badge » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/blocked.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / blocked » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/bonus.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.73,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / bonus » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/cancel.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / cancel » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/check.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / check » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/checkout.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / checkout » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/checkpoint.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / checkpoint » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/close.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / close » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/collapse.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / collapse » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/complete.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / complete » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/connect.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / connect » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/connecting.mp3",
+   "categorie": "ui-minimal",
+   "duree": 1.54,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / connecting » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/copy.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / copy » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/coupon.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / coupon » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/delete.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / delete » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/deselect.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / deselect » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/disconnect.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / disconnect » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/double-click.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / double-click » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/drag-start.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / drag-start » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/drop.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / drop » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/error.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / error » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/expand.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / expand » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/focus.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.24,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / focus » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/forward.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / forward » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/hover.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.16,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / hover » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/info.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / info » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/invalid-drop.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / invalid-drop » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/level-up.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / level-up » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/loading.mp3",
+   "categorie": "ui-minimal",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / loading » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/lock.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / lock » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/long-press.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / long-press » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/mention.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / mention » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/notification.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / notification » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/open.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / open » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/paste.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / paste » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/pause.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / pause » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/play.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / play » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/press.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.18,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / press » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/processing.mp3",
+   "categorie": "ui-minimal",
+   "duree": 1.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / processing » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/progress-step.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.24,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / progress-step » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/purchase.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / purchase » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/queued.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / queued » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/reaction.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / reaction » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/receive.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / receive » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/recording.mp3",
+   "categorie": "ui-minimal",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / recording » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/redo.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / redo » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/refund.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / refund » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/release.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.21,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / release » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/remove-from-cart.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / remove-from-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/reorder.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / reorder » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/retry.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / retry » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/reward.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / reward » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/scanning.mp3",
+   "categorie": "ui-minimal",
+   "duree": 1.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / scanning » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/seek.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / seek » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/select.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / select » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/send.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / send » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/skip-next.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / skip-next » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/skip-previous.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / skip-previous » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/sleep.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / sleep » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/snap.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.18,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / snap » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/start.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / start » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/stop.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / stop » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/streak.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / streak » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/streaming.mp3",
+   "categorie": "ui-minimal",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / streaming » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/success.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / success » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/swipe.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / swipe » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/toggle-off.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / toggle-off » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/toggle-on.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.29,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / toggle-on » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/typing.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.13,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / typing » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/uncheck.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / uncheck » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/undo.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / undo » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/unlock.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / unlock » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/volume-change.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / volume-change » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/wake.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / wake » (CC0)"
+  },
+  {
+   "fichier": "ui/minimal/warning.mp3",
+   "categorie": "ui-minimal",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « minimal / warning » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/achievement.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.46,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / achievement » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/add-to-cart.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / add-to-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/back.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / back » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/badge.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.99,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / badge » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/blocked.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / blocked » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/bonus.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.07,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / bonus » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/cancel.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / cancel » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/check.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / check » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/checkout.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.86,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / checkout » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/checkpoint.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.68,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / checkpoint » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/close.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / close » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/collapse.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / collapse » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/complete.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.02,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / complete » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/connect.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / connect » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/connecting.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.54,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / connecting » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/copy.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / copy » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/coupon.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.71,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / coupon » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/delete.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / delete » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/deselect.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / deselect » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/disconnect.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / disconnect » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/double-click.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / double-click » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/drag-start.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / drag-start » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/drop.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / drop » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/error.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / error » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/expand.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / expand » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/focus.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / focus » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/forward.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / forward » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/hover.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.26,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / hover » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/info.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / info » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/invalid-drop.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / invalid-drop » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/level-up.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.15,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / level-up » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/loading.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / loading » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/lock.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / lock » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/long-press.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / long-press » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/mention.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.84,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / mention » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/notification.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.76,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / notification » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/open.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / open » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/paste.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / paste » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/pause.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / pause » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/play.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.5,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / play » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/press.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / press » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/processing.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / processing » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/progress-step.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.37,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / progress-step » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/purchase.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.91,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / purchase » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/queued.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / queued » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/reaction.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / reaction » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/receive.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / receive » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/recording.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.04,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / recording » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/redo.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / redo » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/refund.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.89,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / refund » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/release.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.34,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / release » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/remove-from-cart.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / remove-from-cart » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/reorder.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.52,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / reorder » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/retry.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.6,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / retry » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/reward.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.81,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / reward » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/scanning.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / scanning » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/seek.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / seek » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/select.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / select » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/send.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / send » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/skip-next.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / skip-next » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/skip-previous.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / skip-previous » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/sleep.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / sleep » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/snap.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.31,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / snap » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/start.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.65,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / start » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/stop.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.57,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / stop » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/streak.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.91,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / streak » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/streaming.mp3",
+   "categorie": "ui-soft",
+   "duree": 1.23,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / streaming » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/success.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.94,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / success » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/swipe.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.55,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / swipe » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/toggle-off.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.44,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / toggle-off » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/toggle-on.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.47,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / toggle-on » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/typing.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.13,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / typing » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/uncheck.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.42,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / uncheck » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/undo.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / undo » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/unlock.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / unlock » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/volume-change.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.39,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / volume-change » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/wake.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.63,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / wake » (CC0)"
+  },
+  {
+   "fichier": "ui/soft/warning.mp3",
+   "categorie": "ui-soft",
+   "duree": 0.86,
+   "source": "https://github.com/romainsimon/uisfx",
+   "licence": "CC0 1.0",
+   "credit": "uisfx « soft / warning » (CC0)"
+  }
+ ]
+}

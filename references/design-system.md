@@ -29,10 +29,11 @@ Dans l'ordre, sans passer à la suite tant que la branche n'est pas réglée :
 6. **Style des gros textes :** aplat, dégradé, contour, lueur ou ombre. Montrer chacun.
 7. **Miniatures :** avec ou sans visage, combien de mots (3-5 max), mêmes polices ou police dédiée.
 8. **Sous-titres :** oui ou non, une ou deux lignes, mot surligné ou statique, position (au-dessus de ~70 % de la hauteur pour que la barre de progression YouTube ne les cache jamais).
-9. **Son :** musique oui ou non, quels bruitages (click, whoosh, pop, ding, typing ; en option error, hit, boom, scratch) et la règle de volume (la voix toujours au-dessus, un effet à la fois). Puis mettre les fichiers en place :
-   - Lui demander de déposer ses fichiers dans `sfx/`, nommés d'après chaque son (`sfx/whoosh.wav`, `sfx/pop.mp3`…). Uniquement des sons dont il a les droits (packs gratuits Pixabay, Mixkit, ou les siens). Ne jamais télécharger de sons sans lui demander.
-   - Si earshot est installé, proposer d'écouter les candidats et de garder le plus propre par son.
-   - Lister `sfx/` et dire quels sons choisis manquent encore. Ne pas continuer tant que chacun n'est pas là ou que le créateur ne dit pas de l'ignorer (alors le retirer de `sfx` dans design.json).
+9. **Son :** musique oui ou non, puis les bruitages. MontageFlow a déjà sa bibliothèque de ~500 sons CC0 (voir `references/sfx.md`), donc rien n'est obligatoire :
+   - Proposer de choisir une **ambiance sonore** (`sfx_theme`) : `minimal` (discret, défaut conseillé pour les tutos), `soft` (doux, rond), `mechanical` (clics nets, tech), `cinematic` (plus ample), `glass` (cristallin). Ou aucune : le kit par défaut.
+   - Lancer `python <skill>/scripts/sons.py page` et lui faire écouter `sons_apercu.html` s'il veut choisir lui-même ; chaque son retenu va dans `sfx/` avec `sons.py choisir <nom> <fichier>`.
+   - S'il a ses propres sons (achetés, enregistrés, Pixabay, Mixkit), les déposer dans `sfx/` nommés d'après chaque son (`sfx/whoosh.wav`, `sfx/pop.mp3`…) : ils passent avant la bibliothèque. Jamais de pack « mèmes » ou « no copyright » sans licence vérifiable.
+   - Règle de volume : la voix toujours au-dessus, un effet à la fois. Enregistrer les bruitages voulus dans `sfx` de design.json (les autres ne seront pas utilisés).
 10. **Rythme :** à quelle fréquence quelque chose de nouveau apparaît (par exemple toutes les 2-3 s en tuto, plus lent en histoire). Enregistrer la tenue maximale en secondes dans `max_hold`.
 11. **Liste « Jamais » :** ce qu'il ne veut jamais (flashs, transitions glitch, caméra tremblée, gens de banque d'images, plus d'une chose qui bouge à la fois…).
 12. **Formats :** quels types de vidéos il fait (tuto, essai, liste, face caméra, reels) et si un type a son propre look.
@@ -54,12 +55,13 @@ Réponse floue → reposer la question avec des options plus nettes. Deux répon
   "caption_size": 56,
   "caption_position": "bottom",
   "sfx": ["click", "whoosh", "pop", "ding"],
+  "sfx_theme": "minimal",
   "music": false,
   "max_hold": 4.5
 }
 ```
 Les valeurs ci-dessus sont des exemples : écrire celles du créateur.
-3. Vérifier que chaque son de `design.json` → `sfx` a son fichier dans `sfx/` ; nommer ceux qui manquent.
+3. Dire d'où viendra chaque son de `design.json` → `sfx` : fichier du créateur dans `sfx/`, ambiance sonore ou kit par défaut.
 4. Montrer un guide de style d'une page (page HTML) : nuanciers, polices, une miniature exemple, une image de sous-titre exemple et la liste « Jamais ».
 
 ## Changements ultérieurs

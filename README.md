@@ -18,6 +18,9 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 - **Face caméra** : ta vidéo est coupée exactement comme ta voix (silences retirés, synchro image par image), puis ton visage alterne avec les écrans, textes et schémas : bandeau nom, gros texte, zoom sur le mot, bulle ronde sur les écrans.
 - **Reels 9:16** (TikTok, Shorts, Reels) : même chose en vertical ; avec face caméra, les écrans se posent en haut et ton visage reste en bas.
 
+## Bibliothèque de sons intégrée
+Près de **500 effets sonores CC0** (domaine public, gratuits même pour des vidéos monétisées) : whoosh, transitions, pops, clics, clavier, dings, impacts, risers, glitchs, ambiances, et **5 ambiances sonores** d'interface au choix (minimal, soft, mechanical, cinematic, glass). Chaque montage écrit un fichier `CREDITS_SONS.txt` avec la source de chaque son, utile contre les réclamations Content ID. Tu peux aussi utiliser tes propres sons : ils passent toujours en premier.
+
 ## Prérequis
 - **Python 3.10+** et **FFmpeg** (Windows : `winget install Gyan.FFmpeg` · Mac : `brew install ffmpeg`)
 - **Node.js**
@@ -55,7 +58,7 @@ git clone https://github.com/jcdigital45/montageflow .claude/skills/montageflow
 
 ## Ton premier montage
 1. Ouvre ton dossier de travail dans l'agent et dis : **« crée mon design system »**.
-2. Mets tes propres bruitages dans `sfx/` (`click`, `whoosh`, `pop`, `ding`, `typing`…).
+2. (Optionnel) Choisis tes sons : `python scripts/sons.py page` pour tous les écouter. Sans rien faire, MontageFlow utilise sa bibliothèque intégrée.
 3. Dis **« monte cette vidéo »** et donne ta voix off et tes fichiers.
 4. Valide le storyboard, donne tes remarques, récupère ton MP4.
 
@@ -68,7 +71,7 @@ La transcription est en français par défaut. Pour une autre langue, définis `
 - **Uniquement des médias dont tu as les droits** : tes enregistrements, tes captures, du stock libre, tes propres bruitages.
 
 ---
-Licence MIT, voir [LICENSE](LICENSE).
+Code : licence MIT, voir [LICENSE](LICENSE). Sons : CC0, voir [sons/LICENCES.md](sons/LICENCES.md).
 
 ## Auteur
 Créé par **Jean-Claude, JC DIGITAL**. Retrouve les tutos sur la chaîne YouTube : **[youtube.com/@JCTECH2](https://www.youtube.com/@JCTECH2)**

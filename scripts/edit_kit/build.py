@@ -24,8 +24,8 @@ STAGE_K = CW / 1920                     # échelle des plans 16:9 posés dans un
 from theme import Theme
 TH = Theme(ROOT)
 if not TH.found:
-    print("No brand/design.json yet: editing in the kit's neutral default look.\n"
-          "For your own colours, fonts and rules, say: build my design system (about 10 minutes).", file=sys.stderr)
+    print("Pas encore de brand/design.json : montage avec le look neutre du kit.\n"
+          "Pour tes propres couleurs, polices et règles, dis : crée mon design system (environ 10 minutes).", file=sys.stderr)
 REPOS = getattr(S, "REPOS", [])            # map items: [(no, name, sub), ...] for the blurred map ("hub") and topic cards ("card")
 SKILLS = getattr(S, "SKILLS", []); KEEP = getattr(S, "KEEP", []); LOADS = getattr(S, "LOADS", [])
 HUBLABEL = getattr(S, "HUBLABEL", "")
@@ -669,19 +669,48 @@ for si, (ph, name) in enumerate(SECTIONS):
 
 VOL = {"whoosh": ("whoosh", .14, .4), "pop": ("pop", .1, .3), "typing_short": ("typing", .07, .8), "ding_sparkle": ("ding", .1, .7),
        "click_toggle": ("click", .14, .3), "error_buzz": ("error", .08, .8), "bass_hit": ("hit", .09, .5),
-       "record_scratch": ("scratch", .1, .6), "vine_boom": ("boom", .09, .9), "impact_boom": ("boom", .09, .9)}
-ALIAS = {"click": "click_toggle", "ding": "ding_sparkle", "typing": "typing_short"}
-(P / "assets" / "sfx").mkdir(parents=True, exist_ok=True); HAVE = {}
+       "record_scratch": ("scratch", .1, .6), "vine_boom": ("boom", .09, .9), "impact_boom": ("boom", .09, .9),
+       "riser": ("riser", .09, 2.0), "swoosh": ("swoosh", .12, .4), "success": ("success", .1, .8)}
+ALIAS = {"click": "click_toggle", "ding": "ding_sparkle", "typing": "typing_short", "hit": "bass_hit", "boom": "impact_boom", "error": "error_buzz"}
+# Sons : 1) les fichiers du créateur dans sfx/  2) l'ambiance sonore choisie (design.json "sfx_theme")
+#        3) un son précis choisi dans la bibliothèque (design.json "sons": {"whoosh": "bibliotheque/transition/xxx.ogg"})
+#        4) le kit par défaut livré avec MontageFlow. Tous les sons livrés sont CC0.
+SONS = KIT.parent.parent / "sons"
+KIT_DEFAUT = {"whoosh": "bibliotheque/kit/whoosh.ogg", "pop": "bibliotheque/kit/pop.ogg", "click": "bibliotheque/kit/click.ogg",
+              "ding": "bibliotheque/ding/fs-571513-soft-notifications-bell-ding-d.ogg", "typing": "bibliotheque/typing/fs-79388-keyboard-typing-wav.ogg",
+              "error": "ui/minimal/error.mp3", "hit": "bibliotheque/kit/impact.ogg", "boom": "bibliotheque/impact/fs-177242-cinematic-impact.ogg",
+              "riser": "bibliotheque/kit/riser.ogg", "swoosh": "bibliotheque/transition/fs-786514-swoosh-v2.ogg", "success": "ui/minimal/success.mp3"}
+THEME_UI = {"click": "press", "pop": "select", "ding": "notification", "error": "error", "typing": "typing", "success": "success"}
+try: _DJ = json.loads((ROOT / "brand" / "design.json").read_text(encoding="utf8"))
+except Exception: _DJ = {}
+_theme = _DJ.get("sfx_theme"); _choix = _DJ.get("sons", {}) or {}
+if _theme and not (SONS / "ui" / _theme).is_dir(): print(f"  ! ambiance sonore inconnue : {_theme!r} (choix : {', '.join(sorted(p.name for p in (SONS / 'ui').iterdir()))})"); _theme = None
+try: _MAN = {x["fichier"]: x for x in json.loads((SONS / "sons.json").read_text(encoding="utf8"))["sons"]}
+except Exception: _MAN = {}
+(P / "assets" / "sfx").mkdir(parents=True, exist_ok=True); HAVE = {}; ORIG = {}
 for key, (nm, _, _) in VOL.items():
     hit = next(iter(sorted((ROOT / "sfx").glob(nm + ".*"))), None) if (ROOT / "sfx").exists() else None
-    if hit and hit.suffix.lower() in (".wav", ".mp3", ".ogg", ".m4a"): _sh.copy2(hit, P / "assets" / "sfx" / hit.name); HAVE[key] = hit.name
+    if hit and hit.suffix.lower() in (".wav", ".mp3", ".ogg", ".m4a"):
+        _sh.copy2(hit, P / "assets" / "sfx" / hit.name); HAVE[key] = hit.name; ORIG[key] = ("perso", hit.name); continue
+    rel = _choix.get(nm) or (f"ui/{_theme}/{THEME_UI[nm]}.mp3" if _theme and nm in THEME_UI else None) or KIT_DEFAUT.get(nm)
+    if rel and (SONS / rel).exists():
+        dst = "kit_" + rel.replace("/", "_"); _sh.copy2(SONS / rel, P / "assets" / "sfx" / dst); HAVE[key] = dst; ORIG[key] = ("kit", rel)
 SFX = [(a, ALIAS.get(n, n)) for a, n in SFX]
 miss = sorted({n for _, n in SFX if n not in HAVE})
-if not HAVE: print("  ! sfx/ has no sound files: this edit will have no sound effects (see sfx/README.md)")
-if miss: print("  ! no sound file in sfx/ for: " + ", ".join(VOL[n][0] if n in VOL else n for n in miss) + " (skipped)")
+if miss: print("  ! aucun son pour : " + ", ".join(VOL[n][0] if n in VOL else n for n in miss) + " (skipped)")
 last, sfx = -1, []
 for at, nm in sorted(SFX):
     if nm in HAVE and at - last >= .35: _, v, d = VOL[nm]; sfx.append((at, HAVE[nm], v, d)); last = at
+# crédits des sons utilisés (à coller dans la description ; preuve d'origine en cas de réclamation Content ID)
+_used = sorted({f for _, f, _, _ in sfx}); _cred = []
+for key, (kind_, ref) in ORIG.items():
+    if HAVE.get(key) in _used:
+        if kind_ == "kit": x = _MAN.get(ref, {}); c_ = x.get('credit') or ref; s_ = x.get('source', ''); _cred.append(f"- {c_}" + (f" : {s_}" if s_ and s_ not in c_ else "") + ("" if "CC0" in c_ else " (CC0)"))
+        else: _cred.append(f"- {ref} : son personnel du créateur (sfx/)")
+if _cred:
+    (V / "CREDITS_SONS.txt").write_text("Effets sonores utilisés\n" + "\n".join(sorted(set(_cred))) + "\n", encoding="utf8")
+    _k = sum(1 for k, (o, _) in ORIG.items() if o == "kit" and HAVE.get(k) in _used)
+    if _k: print(f"  sons : {_k} pris dans la bibliothèque MontageFlow (CC0), crédits dans CREDITS_SONS.txt")
 END = SEC_T[-1]
 if ONLY:
     a_, b_ = SEC_T[[n for _, n in SECTIONS].index(ONLY)], SEC_T[[n for _, n in SECTIONS].index(ONLY) + 1]

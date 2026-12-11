@@ -19,7 +19,7 @@ Le créateur donne sa voix off **ou sa vidéo face caméra** et ses fichiers, et
 Tout se passe dans un **dossier de travail** choisi par le créateur (par exemple `Mes montages/`). Les scripts du skill le retrouvent tout seuls : ils remontent depuis le dossier courant jusqu'au premier dossier qui contient `brand/` ou `sfx/` (on peut aussi le forcer avec la variable `MF_ROOT`).
 ```
 brand/        a_propos/, design.md, design.json   (remplis par ce skill)
-sfx/          les bruitages du créateur : click, whoosh, pop, ding, typing… (voir references/sfx.md)
+sfx/          (optionnel) les bruitages perso du créateur ; sinon la bibliothèque CC0 intégrée (voir references/sfx.md)
 videos/       un dossier par vidéo
 ```
 Dans les commandes ci-dessous, `<skill>` est le dossier de ce skill (celui qui contient ce fichier).
@@ -49,7 +49,7 @@ Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur
    *« Tu n'as pas encore de design system, donc ce montage utiliserait le look neutre du kit (fond blanc cassé, texte noir, un accent bleu). Tu veux construire le tien d'abord ? Ça prend environ 10 minutes et toutes les vidéos suivantes l'utiliseront. »*
    - **Oui** → suivre `references/design-system.md`, puis revenir au montage.
    - **Non** → monter avec le look neutre (`build.py` le fait tout seul) et rappeler une fois à la fin que « crée mon design system » le rend personnel.
-   Vérifier que `sfx/` contient un fichier pour chaque bruitage utilisé ; sinon le dire avant de construire.
+   Sons : la bibliothèque CC0 intégrée sert par défaut (`references/sfx.md`) ; les fichiers du créateur dans `sfx/` passent avant.
 2. Lire le script et demander ce qui n'est pas clair (quel écran une phrase désigne, quel fichier, quel texte). Toujours avec des options.
 3. **GIF et b-roll :** demander explicitement si le créateur veut des GIF ou du b-roll sur les chutes et les ambiances. Soit il dépose ses fichiers dans `assets/`, soit tu proposes de chercher des clips libres de droits (seulement avec son accord). Rassembler le reste : captures, enregistrements d'écran, logos.
 
@@ -123,7 +123,7 @@ Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie 
 
 **Son**
 - Suivre la règle de musique de `brand/design.md`.
-- Un bruitage seulement quand quelque chose change visiblement, sous la voix, un à la fois (le kit impose 0,35 s d'écart). Uniquement les fichiers du créateur dans `sfx/`.
+- Un bruitage seulement quand quelque chose change visiblement, sous la voix, un à la fois (le kit impose 0,35 s d'écart). Sons du créateur (`sfx/`) ou de la bibliothèque CC0 du skill, jamais de son à la licence douteuse. Joindre `CREDITS_SONS.txt` à la livraison.
 
 **Jamais**
 - Transitions tape-à-l'œil (rotations, glitchs, volets en étoile), caméra tremblée, flashs, plus d'un élément animé qui entre en même temps.
