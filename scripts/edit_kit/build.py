@@ -24,8 +24,8 @@ STAGE_K = CW / 1920                     # échelle des plans 16:9 posés dans un
 from theme import Theme
 TH = Theme(ROOT)
 if not TH.found:
-    print("Pas encore de brand/design.json : montage avec le look neutre du kit.\n"
-          "Pour tes propres couleurs, polices et règles, dis : crée mon design system (environ 10 minutes).", file=sys.stderr)
+    print("Pas encore de brand/design.json : montage avec le style pro « nuit » de MontageFlow.\n"
+          "Pour ton propre look, dis : crée mon design system (ou choisis un style : nuit, neon, editorial, pop, afro, minimal).", file=sys.stderr)
 REPOS = getattr(S, "REPOS", [])            # map items: [(no, name, sub), ...] for the blurred map ("hub") and topic cards ("card")
 SKILLS = getattr(S, "SKILLS", []); KEEP = getattr(S, "KEEP", []); LOADS = getattr(S, "LOADS", [])
 HUBLABEL = getattr(S, "HUBLABEL", "")
@@ -59,6 +59,37 @@ VOICE_END = words[-1]["e"]
 for a, b in zip(SHOTS, SHOTS[1:] + [None]):
     a["e"] = b["t"] if b else VOICE_END + 1.2
     a["w"] = words[a["i"]:(b["i"] if b else len(words))]
+# ---------- direction artistique : le montage doit être varié, rythmé et sans temps mort
+def _direction():
+    import collections
+    try: mh = float(json.loads((ROOT / "brand" / "design.json").read_text(encoding="utf8")).get("max_hold", 4.5))
+    except Exception: mh = 4.5
+    pb, n = [], len(SHOTS)
+    if n == 0: return
+    dur = SHOTS[-1]["e"] - SHOTS[0]["t"]; kinds = [s["kind"] for s in SHOTS]; cnt = collections.Counter(kinds)
+    graph = [k for k in kinds if k != "face"]; gc = collections.Counter(graph)
+    if SHOTS[0]["t"] > 3: pb.append(f"le premier visuel arrive à {SHOTS[0]['t']:.1f} s : l'accroche doit montrer quelque chose dès la 1re seconde")
+    if kinds[0] == "chapter": pb.append("ne pas ouvrir sur un carton de chapitre : ouvrir sur le résultat ou le problème")
+    for a, b in zip(SHOTS, SHOTS[1:]):
+        if a["kind"] == b["kind"] and a["kind"] not in ("face", "screen", "full", "film", "path"):
+            pb.append(f"deux plans {a['kind']} de suite ({a['at']!r} puis {b['at']!r}) : varier")
+    for s in SHOTS:
+        d = s["e"] - s["t"]; lim = 6.5 if s["kind"] == "face" else (9.0 if s["kind"] in ("screen", "full", "film", "term", "chat") else mh)
+        if d > lim + .3 and s is not SHOTS[-1]: pb.append(f"plan {s['kind']} {s['at']!r} tient {d:.1f} s (max {lim:.1f} s) : le couper en deux ou ajouter un changement")
+    need = 4 if dur < 30 else (6 if dur < 90 else 9)
+    if len(gc) < need: pb.append(f"seulement {len(gc)} types de plans graphiques ({', '.join(sorted(gc))}) pour {dur:.0f} s : viser au moins {need} (voir references/direction-artistique.md)")
+    for k, c in gc.items():
+        if len(graph) >= 8 and c / len(graph) > .3: pb.append(f"{k} représente {c}/{len(graph)} plans graphiques : max 30 %")
+    if cnt.get("words", 0) > max(2, round(dur / 40)): pb.append(f"{cnt['words']} écrans de gros mots : c'est trop, les garder pour 3-4 moments forts")
+    if cnt.get("chips", 0) > max(2, round(dur / 45)): pb.append(f"{cnt['chips']} plans chips : remplacer une partie par cards, flow, compare, receipt…")
+    rate = n / max(dur, 1) * 60
+    if rate < 14: pb.append(f"{rate:.0f} plans par minute : trop lent pour YouTube, viser 18-30")
+    score = max(0, 100 - 9 * len(pb))
+    print(f"Direction artistique : {score}/100 ({n} plans, {len(cnt)} types, {rate:.0f} plans/min)")
+    for x in pb[:14]: print("  ✗ " + x)
+    if score < 75: print("  → À CORRIGER dans shots.py avant de montrer le storyboard.")
+_direction()
+
 # big words never wait on an empty screen: a words shot starts on its first displayed word, the previous shot holds until then
 for a, b in zip(SHOTS, SHOTS[1:]):
     if b["kind"] == "words":
@@ -301,6 +332,7 @@ CSS += r'''
 '''
 CSS += KIT_CSS
 CSS += r'''
+.trw, .camw { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .stage { position: absolute; left: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
 .facesplit { position: absolute; left: 0; width: 100%; overflow: hidden; border-top: 6px solid #F2C200; background: #000; }
 .pip { position: absolute; right: 60px; bottom: 60px; width: 300px; height: 300px; border-radius: 50%; overflow: hidden; border: 6px solid #F2C200; box-shadow: 0 20px 60px rgba(0,0,0,.6); background: #000; }
@@ -353,12 +385,62 @@ def vid(i, src, t0, start, dur, mstart=0.0, extra=""):
 
 LIVE = getattr(S, "LIVE", None)   # optional live clip used by "screen live=True", "mocksite", "ref3d"
 
+def _hx(c): return "#%02X%02X%02X" % tuple(int(round(x)) for x in c)
+def _rgba(c, a): return f"rgba({int(c[0])},{int(c[1])},{int(c[2])},{a})"
+import base64 as _b64
+GRAIN = "url(data:image/svg+xml;base64," + _b64.b64encode(
+    b"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' "
+    b"baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(#n)' opacity='.55'/></svg>").decode() + ")"
+def bg_fx(dur):
+    """fond animé du style (html, js) pour une section de durée dur"""
+    bg, ac, a2, light = _hx(TH.bg), TH.ac, TH.ac2, TH.light
+    f = TH.fond; h = f'<div class="bgfx" style="position:absolute;inset:0;overflow:hidden;background:{bg}">'; js = []
+    big = max(CW, CH)
+    def blob(i, c, a, x, y, sz, dx, dy):
+        nonlocal h
+        h += (f'<div id="bgb{i}" style="position:absolute;left:{x}px;top:{y}px;width:{sz}px;height:{sz}px;border-radius:50%;'
+              f'background:radial-gradient(circle,{_rgba(c, a)} 0%,{_rgba(c, a * .45)} 38%,{_rgba(c, 0)} 70%)"></div>')
+        js.append(f'tl.to("#bgb{i}",{{x:{dx},y:{dy},duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
+    if f in ("blobs", "papier", "motif", "grille", "formes"):
+        k = .55 if light else 1
+        blob(1, ac, .30 * k, CW - big * .45, -big * .25, big * .8, -big * .12, big * .08)
+        blob(2, a2, .18 * k, -big * .3, CH - big * .45, big * .75, big * .1, -big * .06)
+        if f == "blobs": blob(3, ac, .10 * k, CW * .3, CH * .25, big * .55, big * .08, big * .05)
+    if f == "grille":
+        h += (f'<div id="bggr" style="position:absolute;left:-50%;width:200%;top:{CH * .5:.0f}px;height:{CH * 1.2:.0f}px;'
+              f'transform:perspective(700px) rotateX(62deg);transform-origin:50% 0;'
+              f'background-image:linear-gradient({_rgba(ac, .28)} 2px,transparent 2px),linear-gradient(90deg,{_rgba(ac, .28)} 2px,transparent 2px);'
+              f'background-size:90px 90px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000)"></div>')
+        js.append(f'tl.fromTo("#bggr",{{backgroundPosition:"0px 0px"}},{{backgroundPosition:"0px {90 * max(1, round(dur / 2))}px",duration:{max(dur, 1):.2f},ease:"none"}},0);')
+    if f == "papier":
+        for i, y in enumerate((CH * .12, CH * .88)):
+            h += f'<div style="position:absolute;left:6%;right:6%;top:{y:.0f}px;height:2px;background:{_rgba(TH.ink, .12)}"></div>'
+    if f == "formes":
+        shapes = [("50%", ac, .16, .12, .2, 260), ("24px", a2, .16, .78, .15, 200), ("50%", a2, .12, .85, .72, 320),
+                  ("30px", ac, .12, .08, .75, 220), ("50%", ac, .10, .5, .9, 150)]
+        for i, (r, c, a, x, y, sz) in enumerate(shapes):
+            h += (f'<div id="bgf{i}" style="position:absolute;left:{CW * x - sz / 2:.0f}px;top:{CH * y - sz / 2:.0f}px;width:{sz}px;height:{sz}px;'
+                  f'border-radius:{r};background:{_rgba(c, a)}"></div>')
+            js.append(f'tl.to("#bgf{i}",{{rotation:{(-1) ** i * 40},y:{(-1) ** (i + 1) * 60},duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
+    if f == "motif":
+        h += (f'<div id="bgm" style="position:absolute;inset:-120px;opacity:.9;background-image:'
+              f'repeating-linear-gradient(45deg,{_rgba(ac, .07)} 0 14px,transparent 14px 60px),'
+              f'repeating-linear-gradient(-45deg,{_rgba(a2, .06)} 0 14px,transparent 14px 60px)"></div>')
+        js.append(f'tl.to("#bgm",{{x:-85,y:-85,duration:{max(dur, 1):.2f},ease:"none"}},0);')
+    if f != "aucun":
+        h += f'<div style="position:absolute;inset:0;background:{GRAIN};opacity:{.05 if light else .07};mix-blend-mode:{"multiply" if light else "screen"}"></div>'
+        h += f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,{_rgba((0, 0, 0), .10 if light else .45)} 100%)"></div>'
+    return h + "</div>", js
+
+TRANS_D = .3
+CUEMISS = []   # mots-repères introuvables dans la phrase du plan : l'animation tomberait au mauvais moment
 def build(s, k, t0):
     """returns (html, js) for one shot; times inside js are relative to the section start t0."""
     t, e = s["t"], s["e"]; d = e - t; R = lambda x: round(x - t0, 3); I = lambda n: f"s{k}{n}"; js = []; kind = s["kind"]
     clean = lambda w: norm(w)
     def W(word, fallback, nth=0):
         hits = [w["s"] for w in s["w"] if clean(w["w"]) == clean(word)] if word else []
+        if word and len(hits) <= nth: CUEMISS.append((s["at"], s["kind"], word))
         return hits[nth] if len(hits) > nth else fallback
     def P(x): return f"{R(max(x, t)):.3f}"
     def fx(at, name):  # a sound only where something visibly changes, so never outside this shot
@@ -437,7 +519,7 @@ def build(s, k, t0):
             if s.get("mark_line") == q:
                 js.append(f'tl.fromTo("#{lid}",{{boxShadow:"0 0 0 0px rgba(242,194,0,0)"}},{{boxShadow:"0 0 0 5px #F2C200",duration:.3}},{P(at + .35)});')
         h = (f'<div class="cc" id="{I("c")}"><div class="ctop"><span class="ic">&#9776; &#9634; &#8249; &#8250;</span><span class="ttl">{H.escape(s.get("title", "New session"))}</span><span class="wn">&#8212; &#9634; &#10005;</span></div>'
-             f'<div class="cmsgs">{msgs}</div><div class="cin"><span class="ph" id="{I("ph")}">Type / for commands</span>{ty}<span class="snd"></span></div>'
+             f'<div class="cmsgs">{msgs}</div><div class="cin"><span class="ph" id="{I("ph")}">Tape / pour les commandes</span>{ty}<span class="snd"></span></div>'
              f'<div class="cft"><b>Opus 5.5</b>&nbsp; Medium &nbsp; Auto</div></div>')
         js.append(f'tl.fromTo("#{I("c")}",{{y:50,opacity:0}},{{y:0,opacity:1,duration:.35,ease:"expo.out"}},{P(t)});tl.fromTo("#{I("c")}",{{scale:.97}},{{scale:1,duration:{d:.2f},ease:"none"}},{P(t)});')
         js.append(f'tl.to("#{I("c")} .st",{{rotation:{int(d * 120)},duration:{d:.2f},ease:"none"}},{P(t)});')
@@ -578,7 +660,7 @@ def build(s, k, t0):
     elif kind == "pick2":
         (ln, ls, lc), (rn, rs, rc) = s["left"], s["right"]
         h = (f'<div class="pk" id="{I("l")}" style="left:150px"><b>{H.escape(ln)}</b><span>{H.escape(ls)}</span></div>'
-             f'<div class="pk on" id="{I("r")}" style="left:990px"><b>{H.escape(rn)}</b><span>{H.escape(rs)}</span></div><div class="pkor">or</div>')
+             f'<div class="pk on" id="{I("r")}" style="left:990px"><b>{H.escape(rn)}</b><span>{H.escape(rs)}</span></div><div class="pkor">ou</div>')
         la, ra = W(lc, t + .2), W(rc, t + 1.6)
         js.append(f'gsap.set(["#{I("l")}","#{I("r")}"],{{opacity:0}});tl.fromTo("#{I("l")}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.35,ease:"expo.out"}},{P(la - .1)});tl.fromTo("#{I("r")}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.35,ease:"expo.out"}},{P(ra - .1)});')
         fx(ra, "pop")
@@ -623,8 +705,21 @@ def build(s, k, t0):
     elif FACECAM and graph and not VERT and (s.get("pip", PIP)):
         h += ('<div class="pip">' + vid(I("pv"), FACECAM, t0, t, d, t, f' style="width:100%;height:100%;object-fit:cover;object-position:{CADRAGE}"') + '</div>')
     # the shot wrapper is untimed (a timed wrapper around a timed <video> breaks frame extraction): show/hide it on the timeline
-    js.insert(0, f'gsap.set("#{I("")}",{{opacity:0}});tl.set("#{I("")}",{{opacity:1}},{R(t):.3f});tl.set("#{I("")}",{{opacity:0}},{R(e):.3f});')
-    return f'<div id="{I("")}" class="shot">{h}</div>', js
+    tr = s.get("trans", TH.trans if k > 0 else "coupe")
+    nxt_tr = SHOTS[k + 1].get("trans", TH.trans) if k + 1 < len(SHOTS) else "coupe"
+    OUT_D = .16
+    hold = e + (OUT_D + .02 if nxt_tr != "coupe" else 0)   # le plan sortant s'efface vite (flou + fondu) pendant que le suivant entre
+    js.insert(0, f'gsap.set("#{I("")}",{{opacity:0}});tl.set("#{I("")}",{{opacity:1}},{R(t):.3f});tl.set("#{I("")}",{{opacity:0}},{R(hold):.3f});')
+    FROM = {"zoom": "{scale:1.1,opacity:0,filter:'blur(10px)'}", "flou": "{opacity:0,filter:'blur(22px)'}",
+            "glisse": f"{{x:{round(CW * .07)},opacity:0}}"}.get(tr)
+    if FROM:
+        TO = "{scale:1,x:0,opacity:1,filter:'blur(0px)',duration:%.2f,ease:'power3.out'}" % TRANS_D
+        js.append(f'tl.fromTo("#{I("tr")}",{FROM},{TO},{R(t + .05):.3f});')
+    if nxt_tr != "coupe" and hold > e:
+        js.append(f'tl.to("#{I("tr")}",{{opacity:0,scale:.97,filter:"blur(8px)",duration:{OUT_D},ease:"power2.in"}},{R(e):.3f});')
+    if kind != "face" and s.get("camera", True):   # léger mouvement de caméra : rien n'est jamais figé
+        js.append(f'tl.fromTo("#{I("cam")}",{{scale:1}},{{scale:1.035,duration:{max(hold - t, .2):.2f},ease:"none"}},{R(t):.3f});')
+    return f'<div id="{I("")}" class="shot"><div id="{I("tr")}" class="trw"><div id="{I("cam")}" class="camw">{h}</div></div></div>', js
 
 import os
 ONLY = os.environ.get("ONLY")  # e.g. ONLY=hook renders just that section, voice and sfx included
@@ -646,12 +741,13 @@ for si, (ph, name) in enumerate(SECTIONS):
     if ONLY and name != ONLY: continue
     items = [(k, s) for k, s in enumerate(SHOTS) if t0 - .01 <= s["t"] < t1 - .01]
     html_, js = [], []
+    BGH, bgjs = bg_fx(t1 - t0); js += bgjs
     for k, s in items:
         b, j = build(s, k, t0); html_.append(b); js += j
     doc = f'''<template id="{name}-template">
 <div id="root" data-composition-id="{name}" data-width="{CW}" data-height="{CH}" data-start="0" data-duration="{t1 - t0:.3f}">
 <style>{CSS}</style>
-<div class="glow"></div>
+{BGH}
 {chr(10).join(html_)}
 <script>
 (function () {{
@@ -716,6 +812,85 @@ END = SEC_T[-1]
 if ONLY:
     a_, b_ = SEC_T[[n for _, n in SECTIONS].index(ONLY)], SEC_T[[n for _, n in SECTIONS].index(ONLY) + 1]
     hosts = [(n, 0.0, d) for n, a, d in hosts]; sfx = [(x - a_, f, v, d) for x, f, v, d in sfx if a_ <= x < b_]; END = b_ - a_
+# ---------- calque du dessus : sous-titres animés mot à mot, barre de progression, logo
+def overlay(off, end):
+    hh, jj = [], []
+    SUBS = getattr(S, "SOUS_TITRES", TH.subs)
+    if SUBS:
+        mx = getattr(S, "SOUS_TITRES_MAX", 20 if VERT else 30)
+        quiet = [(s["t"], s["e"]) for s in SHOTS if s["kind"] in ("words", "strike2", "chapter", "subscribe", "filmstrip", "webvideo") or s.get("texte")]
+        groups, cur = [], []
+        for i, w in enumerate(words):
+            txt = w["w"].strip()
+            if not txt: continue
+            if cur and (sum(len(x["w"]) + 1 for x in cur) + len(txt) > mx or w["s"] - cur[-1]["e"] > .45
+                        or cur[-1]["w"].rstrip()[-1:] in ".!?:;"):
+                groups.append(cur); cur = []
+            cur.append(w)
+        if cur: groups.append(cur)
+        size = getattr(S, "SOUS_TITRES_TAILLE", 74 if VERT else 58)
+        top = 1360 if VERT else CH - 150
+        stl = TH.cap_style
+        for g, grp in enumerate(groups):
+            a, b = grp[0]["s"], min(groups[g + 1][0]["s"] if g + 1 < len(groups) else grp[-1]["e"] + .8, grp[-1]["e"] + .7)
+            mid = (a + b) / 2
+            if any(x <= mid < y for x, y in quiet) or not (off <= a < off + end): continue
+            a, b = a - off, min(b - off, end)
+            sp = " ".join(f'<span class="cw" id="cg{g}w{i}">{H.escape(w["w"].strip())}</span>' for i, w in enumerate(grp))
+            hh.append(f'<div class="capl cap-{stl}{" light" if TH.light else ""}" id="cg{g}" style="top:{top}px;font-size:{size}px">{sp}</div>')
+            jj.append(f'gsap.set("#cg{g}",{{opacity:0}});tl.fromTo("#cg{g}",{{opacity:0,y:18,scale:.96}},{{opacity:1,y:0,scale:1,duration:.16,ease:"power2.out"}},{a:.3f});tl.set("#cg{g}",{{opacity:0}},{b:.3f});')
+            for i, w in enumerate(grp):
+                ws_, we_ = w["s"] - off, (grp[i + 1]["s"] - .02 if i + 1 < len(grp) else w["e"] + .25) - off
+                on = {"pop": "{color:'#F2C200',scale:1.07,y:-3,duration:.06}", "boite": "{backgroundColor:'#F2C200',color:'#0B0B0B',duration:.06}",
+                      "souligne": "{boxShadow:'inset 0 -0.2em 0 #F2C200',duration:.08}"}[stl]
+                base_c = "#1F1E1D" if TH.light else "#FEFEFE"
+                if TH.light and stl == "boite": on = "{backgroundColor:'#F2C200',color:'#FEFEFE',duration:.06}"
+                offx = {"pop": f"{{color:'{base_c}',scale:1,y:0,duration:.05}}", "boite": f"{{backgroundColor:'rgba(0,0,0,0)',color:'{base_c}',duration:.08}}",
+                        "souligne": "{boxShadow:'inset 0 0em 0 #F2C200',duration:.1}"}[stl]
+                jj.append(f'tl.to("#cg{g}w{i}",{on},{max(ws_, a):.3f});tl.to("#cg{g}w{i}",{offx},{max(we_, a + .05):.3f});')
+    if TH.progress and not VERT:
+        hh.append('<div class="prog"><i id="progb"></i></div>')
+        jj.append(f'gsap.set("#progb",{{scaleX:0}});tl.to("#progb",{{scaleX:1,duration:{end:.2f},ease:"none"}},0);')
+    logo = next((f for f in sorted((ROOT / "brand").glob("logo.*")) if f.suffix.lower() in (".png", ".svg", ".webp", ".jpg")), None) if (ROOT / "brand").exists() else None
+    if logo:
+        _sh.copy2(logo, P / "assets" / ("logo" + logo.suffix.lower()))
+        hh.append(f'<img class="logo" src="assets/logo{logo.suffix.lower()}" alt="" />')
+    LIGHTCAP = (".capl.light { color: #1F1E1D; -webkit-text-stroke: 0; text-shadow: 0 2px 18px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.9); }"
+                if TH.light else "")
+    css = f"""
+.capl {{ position: absolute; left: 50%; transform: translateX(-50%); width: max-content; max-width: {900 if VERT else 1200}px; text-align: center;
+  font-family: "Montserrat"; font-weight: 900; text-transform: uppercase; line-height: 1.12; letter-spacing: -.01em; color: #FEFEFE;
+  paint-order: stroke fill; -webkit-text-stroke: .14em rgba(0,0,0,.92); text-shadow: 0 .08em .35em rgba(0,0,0,.6); }}
+.capl .cw {{ display: inline-block; padding: 0 .06em; margin: 0 .07em; border-radius: .16em; transform-origin: 50% 60%; }}
+.cap-boite {{ -webkit-text-stroke: 0; text-shadow: 0 .06em .3em rgba(0,0,0,.7); }}
+{LIGHTCAP}
+.cap-boite .cw {{ padding: .02em .16em; }}
+.prog {{ position: absolute; left: 0; right: 0; top: 0; height: 7px; background: rgba(0,0,0,.25); }}
+.prog i {{ display: block; height: 100%; background: #F2C200; transform-origin: 0 50%; }}
+.logo {{ position: absolute; right: {40 if not VERT else 50}px; top: {40 if not VERT else 150}px; height: {70 if not VERT else 90}px; opacity: .9; }}
+"""
+    doc = f"""<template id="overlay-template">
+<div id="root" data-composition-id="overlay" data-width="{CW}" data-height="{CH}" data-start="0" data-duration="{end:.3f}">
+<style>{css}</style>
+{chr(10).join(hh)}
+<script>
+(function () {{
+  const tl = gsap.timeline({{ paused: true }});
+  {chr(10).join("  " + x for x in jj)}
+  window.__timelines = window.__timelines || {{}};
+  window.__timelines["overlay"] = tl;
+}})();
+</script>
+</div>
+</template>
+"""
+    (P / "compositions" / "overlay.html").write_text(TH.apply(doc), encoding="utf8")
+    return bool(hh)
+HAS_OVERLAY = overlay(a_ if ONLY else 0, END)
+if CUEMISS:
+    print(f"  ! {len(CUEMISS)} mot(s)-repère(s) introuvable(s) dans la phrase de leur plan (l'animation part trop tôt) :")
+    for at_, k_, w_ in list(dict.fromkeys(CUEMISS))[:12]: print(f"      plan {k_} {at_!r} : {w_!r} n'est pas prononcé pendant ce plan")
+
 root = f'''<!doctype html>
 <html lang="fr">
   <head>
@@ -730,7 +905,8 @@ root = f'''<!doctype html>
   </head>
   <body>
     <div id="main" data-composition-id="main" data-start="0" data-duration="{END:.3f}" data-width="{CW}" data-height="{CH}">
-''' + "\n".join(f'      <div id="{n}-host" class="clip" data-composition-src="compositions/{n}.html" data-composition-id="{n}" data-start="{a}" data-duration="{d}" data-track-index="1" data-track-kind="graphics"></div>' for n, a, d in hosts) + f'''
+''' + "\n".join(f'      <div id="{n}-host" class="clip" data-composition-src="compositions/{n}.html" data-composition-id="{n}" data-start="{a}" data-duration="{d}" data-track-index="1" data-track-kind="graphics"></div>' for n, a, d in hosts) + (f'''
+      <div id="overlay-host" class="clip" data-composition-src="compositions/overlay.html" data-composition-id="overlay" data-start="0" data-duration="{END:.3f}" data-track-index="5" data-track-kind="graphics"></div>''' if HAS_OVERLAY else "") + f'''
       <audio id="vo" class="clip" src="assets/{VOICE}" data-start="0" data-duration="{(END if ONLY else VOICE_END + .3):.3f}" data-media-start="{(a_ if ONLY else 0):.3f}" data-track-index="20" data-volume="1"></audio>
 ''' + "\n".join(f'      <audio id="sfx{q}" class="clip" src="assets/sfx/{f}" data-start="{a:.3f}" data-duration="{d}" data-track-index="21" data-volume="{v}" data-fade-out="0.05"></audio>' for q, (a, f, v, d) in enumerate(sfx)) + '''
     </div>

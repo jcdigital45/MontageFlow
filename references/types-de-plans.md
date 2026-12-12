@@ -4,7 +4,7 @@ Un `dict(...)` par plan dans le `shots.py` de la vidéo. Chaque plan a besoin de
 - `at` : les premiers mots sur lesquels il démarre, tels qu'ils sont dans la transcription (`audio/words_tight.json`) ;
 - `kind` : un des types ci-dessous.
 
-Tout plan peut aussi prendre `sfx="whoosh"` (ou `pop`) pour un son sur sa première image. Couleurs et polices viennent de `brand/design.json`. Dans les exemples, **gold** veut dire la couleur d'accent du créateur. Les fichiers sont des chemins dans le dossier `assets/` de la vidéo.
+Tout plan peut aussi prendre `sfx="whoosh"` (ou `pop`) pour un son sur sa première image. Et aussi `trans="zoom"|"flou"|"glisse"|"coupe"` (transition d'entrée, sinon celle du style) et `camera=False` (pas de léger mouvement de caméra). Couleurs et polices viennent de `brand/design.json`. Dans les exemples, **gold** veut dire la couleur d'accent du créateur. Les fichiers sont des chemins dans le dossier `assets/` de la vidéo.
 
 Les options en `..._at`, et le dernier élément d'un tuple, sont des mots-repères dans le plan : l'animation tombe sur ce mot.
 
@@ -17,6 +17,8 @@ FACECAM = "facecam.mp4"  # vidéo face caméra préparée par scripts/facecam.py
 PIP = True               # 16:9 : bulle ronde du visage en bas à droite sur les plans graphiques
 SPLIT = True             # 9:16 : écran en haut, visage en bas (défaut) ; False = écran seul au centre
 CADRAGE = "50% 35%"      # position du visage dans la vidéo (horizontal vertical), pour bien le cadrer
+SOUS_TITRES = True       # sous-titres animés incrustés (défaut : design.json "sous_titres_actifs", sinon oui)
+SOUS_TITRES_MAX = 30     # caractères max par ligne de sous-titres (défaut 30 en 16:9, 20 en 9:16)
 ```
 En 9:16, les plans graphiques (écrans, schémas, cartes…) sont posés en 16:9 réduit ; `full` et `face` remplissent tout l'écran, `words` s'affiche en natif. Un plan précis peut prendre `pip=False` (pas de bulle) ou `seul=True` (reel : pas de visage en bas).
 

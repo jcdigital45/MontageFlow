@@ -13,6 +13,13 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 | **4** | **Rendu + vérification** | Il fait le rendu avec HyperFrames, regarde ses propres images et réécoute le résultat avant de te le livrer. |
 | **5** | **Il apprend** | Chaque remarque (*« pas de texte sur le b-roll »*) devient une règle datée : le montage suivant l'applique déjà. |
 
+## Un rendu motion design pro, automatiquement
+- **6 styles prêts à l'emploi** : nuit, neon, editorial, pop, afro, minimal, avec fonds animés (lumières, grille néon, papier, formes, motif africain), grain et vignette.
+- **Sous-titres animés incrustés** mot à mot, le mot prononcé s'allume (3 styles : pop, boîte, souligné).
+- **Transitions** entre chaque plan (zoom, flou, glissé), léger mouvement de caméra, barre de progression, ton logo en filigrane.
+- **Plus de 35 types de plans animés** : jauges, barres, tickets, comparatifs, cartes, feuilles de route, schémas, chats, terminaux, faux écrans…
+- **Direction artistique contrôlée** : chaque montage reçoit une note sur 100 (rythme, variété, synchro des animations) et l'agent corrige tout seul avant de te montrer le storyboard.
+
 ## Trois types de montage
 - **Voix off** : les visuels se suivent sur ta voix.
 - **Face caméra** : ta vidéo est coupée exactement comme ta voix (silences retirés, synchro image par image), puis ton visage alterne avec les écrans, textes et schémas : bandeau nom, gros texte, zoom sur le mot, bulle ronde sur les écrans.

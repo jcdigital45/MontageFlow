@@ -13,7 +13,7 @@ Le créateur donne sa voix off **ou sa vidéo face caméra** et ses fichiers, et
 | « Qui je suis », mes objectifs, ma façon de parler | `references/a-propos.md` |
 | Mes couleurs, polices, sous-titres, mon style | `references/design-system.md` |
 | Écrire ou resserrer un script, couper la voix off | `references/script-et-audio.md` |
-| Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/types-de-plans.md` |
+| Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/direction-artistique.md` + `references/exemple-shots.py` + `references/types-de-plans.md` |
 
 ## Dossier de travail
 Tout se passe dans un **dossier de travail** choisi par le créateur (par exemple `Mes montages/`). Les scripts du skill le retrouvent tout seuls : ils remontent depuis le dossier courant jusqu'au premier dossier qui contient `brand/` ou `sfx/` (on peut aussi le forcer avec la variable `MF_ROOT`).
@@ -38,7 +38,7 @@ Dans les commandes ci-dessous, `<skill>` est le dossier de ce skill (celui qui c
 - Uniquement des médias dont le créateur a les droits : ses enregistrements, ses captures, du stock libre, ses propres bruitages. Jamais d'extraits coupés dans la vidéo d'un autre créateur.
 
 ## Premier lancement
-Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur a déjà faite ailleurs dans le dossier et l'importer (voir `references/design-system.md`). Rien trouvé ? Proposer de construire le design system avant le premier montage (et `a-propos` d'abord si `brand/a_propos/` est vide). Si le créateur refuse, le montage utilise le look neutre du kit.
+Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur a déjà faite ailleurs dans le dossier et l'importer (voir `references/design-system.md`). Rien trouvé ? Proposer de construire le design system avant le premier montage (et `a-propos` d'abord si `brand/a_propos/` est vide). Si le créateur refuse, le montage utilise le style pro « nuit » (ou un autre style prêt à l'emploi, voir « Styles »).
 
 ---
 
@@ -46,9 +46,10 @@ Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur
 
 ### Avant tout
 1. **Design system.** Si `brand/design.json` n'existe pas, chercher une charte existante dans le dossier (étapes « Trouver une charte existante » de `references/design-system.md`) et l'importer sans refaire l'interrogatoire. Sinon proposer :
-   *« Tu n'as pas encore de design system, donc ce montage utiliserait le look neutre du kit (fond blanc cassé, texte noir, un accent bleu). Tu veux construire le tien d'abord ? Ça prend environ 10 minutes et toutes les vidéos suivantes l'utiliseront. »*
-   - **Oui** → suivre `references/design-system.md`, puis revenir au montage.
-   - **Non** → monter avec le look neutre (`build.py` le fait tout seul) et rappeler une fois à la fin que « crée mon design system » le rend personnel.
+   *« Tu n'as pas encore de design system. Je peux partir d'un style prêt à l'emploi (nuit, neon, editorial, pop, afro, minimal) ou construire le tien en 10 minutes. »* (question à choix, « nuit » en premier)
+   - **Un style** → écrire `brand/design.json` avec `{"style": "<nom>"}` (plus le logo s'il en a un : `brand/logo.png`), puis monter.
+   - **Le sien** → suivre `references/design-system.md`, puis revenir au montage.
+   - **Pas de réponse** → style « nuit » (`build.py` le fait tout seul).
    Sons : la bibliothèque CC0 intégrée sert par défaut (`references/sfx.md`) ; les fichiers du créateur dans `sfx/` passent avant.
 2. Lire le script et demander ce qui n'est pas clair (quel écran une phrase désigne, quel fichier, quel texte). Toujours avec des options.
 3. **GIF et b-roll :** demander explicitement si le créateur veut des GIF ou du b-roll sur les chutes et les ambiances. Soit il dépose ses fichiers dans `assets/`, soit tu proposes de chercher des clips libres de droits (seulement avec son accord). Rassembler le reste : captures, enregistrements d'écran, logos.
@@ -73,8 +74,8 @@ Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie 
    python <skill>/scripts/facecam.py couper ../source.mp4
    ```
    `couper` applique à l'image exactement les mêmes coupes que `tighten.py` a faites sur le son (calé image par image, sans dérive) et écrit `assets/facecam.mp4`. Puis `FACECAM = "facecam.mp4"` en haut de `shots.py`. Pas de transcription fournie (pas de `script.txt`) ? Lancer `transcribe.py voice.mp3` seul.
-3. Écrire `videos/<nom>/shots.py` : un plan par changement visuel. En face caméra, alterner plans `face` (le visage, avec bandeau nom, gros texte ou zoom sur le mot) et plans visuels : jamais plus de ~6 s de visage sans changement (un zoom ou un texte compte), et chaque écran, chiffre ou outil cité reçoit son visuel. Types et options : `references/types-de-plans.md`. Le champ `at` reprend les premiers mots du plan **tels qu'ils sont dans `audio/words_tight.json`** (les accents et la casse ne comptent pas, « trois » et « 3 » sont équivalents).
-4. `python <skill>/scripts/edit_kit/build.py videos/<nom>` (depuis le dossier de travail) : lire ses avertissements et les corriger.
+3. **Lire `references/direction-artistique.md` et `references/exemple-shots.py`**, puis écrire `videos/<nom>/shots.py` : un plan par changement visuel, au niveau de l'exemple (18-30 plans/min, beaucoup de types différents, un mot-repère réel pour chaque apparition). En face caméra, alterner plans `face` (le visage, avec bandeau nom, gros texte ou zoom sur le mot) et plans visuels : jamais plus de ~6 s de visage sans changement (un zoom ou un texte compte), et chaque écran, chiffre ou outil cité reçoit son visuel. Types et options : `references/types-de-plans.md`. Le champ `at` reprend les premiers mots du plan **tels qu'ils sont dans `audio/words_tight.json`** (les accents et la casse ne comptent pas, « trois » et « 3 » sont équivalents).
+4. `python <skill>/scripts/edit_kit/build.py videos/<nom>` (depuis le dossier de travail). Il affiche une note **« Direction artistique : X/100 »** et les mots-repères introuvables. **Corriger `shots.py` et reconstruire jusqu'à 90/100 ou plus et zéro mot-repère introuvable**, avant toute autre étape. C'est ce qui sépare un montage pro d'un montage basique.
 5. **Storyboard d'abord :** `python <skill>/scripts/edit_kit/storyboard.py videos/<nom>`, puis montrer `storyboard/storyboard.jpg` (une image par plan avec ses mots). Attendre le feu vert. Modifier les plans signalés, reconstruire, remontrer.
 6. Rendu : `cd videos/<nom>/project && npx hyperframes check && npx hyperframes render . -o ../renders/<nom>_v01.mp4`. Ne jamais écraser un rendu : v02, v03…
    Pour ne rendre qu'une section : variable `ONLY=<nom_de_section>` au moment du `build.py`.
@@ -83,6 +84,13 @@ Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie 
    - Extraire des images à ±0,06 s de **chaque** coupe et de chaque bord de clip source pour repérer pop-ups OBS, barres des tâches, interface du navigateur ou images blanches.
    - Extraire une image sur **chaque** texte encadré, schéma légendé et repère : rien ne se chevauche, le texte tient centré dans sa boîte, chaque repère tombe pile sur sa cible.
    - `python <skill>/scripts/edit_kit/final_check.py videos/<nom> videos/<nom>/renders/<nom>_v01.mp4` (retranscrit le rendu : aucun son ne doit masquer un mot ; affiche la loudness). Corriger, refaire le rendu, puis livrer en disant ce qui a changé.
+
+### Styles, sous-titres, transitions (automatiques)
+- **Styles prêts à l'emploi** (`design.json` → `"style"`) : `nuit` (sombre premium, or ; défaut), `neon` (tech, grille néon cyan/violet), `editorial` (clair, magazine, rouge), `pop` (créateur coloré, formes), `afro` (chaud, motif géométrique, or/vert), `minimal` (clair, épuré, bleu). Chaque valeur écrite dans design.json (couleurs, polices, `fond`, `transition`, `sous_titres`) remplace celle du style.
+- **Fond animé** : `fond` = `blobs`, `grille`, `papier`, `formes`, `motif` ou `aucun`.
+- **Transitions** entre plans : `transition` = `zoom`, `flou`, `glisse` ou `coupe` ; un plan peut prendre `trans="coupe"` (ou autre). Léger mouvement de caméra sur chaque plan graphique (`camera=False` pour l'enlever sur un plan).
+- **Sous-titres animés incrustés**, mot à mot : `sous_titres` = `pop` (le mot grossit et prend l'accent), `boite` (le mot dans une boîte d'accent) ou `souligne`. Désactiver : `"sous_titres_actifs": false` dans design.json ou `SOUS_TITRES = False` dans shots.py. Réglages : `SOUS_TITRES_MAX` (caractères par ligne), `SOUS_TITRES_TAILLE` (px).
+- **Barre de progression** en haut en 16:9 (`"barre_progression": false` pour l'enlever) et **logo** en haut à droite si `brand/logo.png` (ou .svg, .webp) existe.
 
 ### Règles par défaut (le créateur peut toutes les changer dans `brand/design.md`)
 **Rythme et structure**
@@ -126,7 +134,7 @@ Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie 
 - Un bruitage seulement quand quelque chose change visiblement, sous la voix, un à la fois (le kit impose 0,35 s d'écart). Sons du créateur (`sfx/`) ou de la bibliothèque CC0 du skill, jamais de son à la licence douteuse. Joindre `CREDITS_SONS.txt` à la livraison.
 
 **Jamais**
-- Transitions tape-à-l'œil (rotations, glitchs, volets en étoile), caméra tremblée, flashs, plus d'un élément animé qui entre en même temps.
+- Transitions tape-à-l'œil en plus de celle du style (rotations, glitchs, volets en étoile), caméra tremblée, flashs, plus d'un élément animé qui entre en même temps.
 
 ### Après les remarques du créateur
 Écrire chaque remarque comme une règle datée dans `brand/design.md` (le prochain montage la suivra), puis ne reconstruire que ce qui a changé.
