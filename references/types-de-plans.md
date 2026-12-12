@@ -18,11 +18,15 @@ PIP = True               # 16:9 : bulle ronde du visage en bas à droite sur les
 SPLIT = True             # 9:16 : écran en haut, visage en bas (défaut) ; False = écran seul au centre
 CADRAGE = "50% 35%"      # position du visage dans la vidéo (horizontal vertical), pour bien le cadrer
 SOUS_TITRES = True       # sous-titres animés incrustés (défaut : design.json "sous_titres_actifs", sinon oui)
-SOUS_TITRES_MAX = 30     # caractères max par ligne de sous-titres (défaut 30 en 16:9, 20 en 9:16)
+SOUS_TITRES_MAX = 30     # caractères max par ligne de sous-titres (défaut 28 en 16:9, 20 en 9:16)
+MUSIQUE = "fond.mp3"     # musique de fond (dans musique/ ou assets/) : tempo, coupes calées, ducking sous la voix
+MUSIQUE_VOLUME = 0.28    # volume de la musique (0 à 1) ; MUSIQUE_SYNC = False pour ne pas caler les coupes
+ECRAN_FIN = 10           # écran de fin YouTube de 10 s (5 à 20, 16:9 seulement) ; CHAINE = "JC DIGITAL" ; ECRAN_FIN_TEXTE = "..."
 ```
 En 9:16, les plans graphiques (écrans, schémas, cartes…) sont posés en 16:9 réduit ; `full` et `face` remplissent tout l'écran, `words` s'affiche en natif. Un plan précis peut prendre `pip=False` (pas de bulle) ou `seul=True` (reel : pas de visage en bas).
 
 ## Face caméra
+Trois traitements (voir `references/rythme-et-montage.md`) : visage seul, infos par-dessus, plein écran graphique.
 - **face** : le visage du créateur, parfaitement synchronisé avec sa voix. Options :
   - `titre=("Jean-Claude", "JC DIGITAL")`, `titre_at="Jean-Claude"` : bandeau nom en bas à gauche, qui glisse sur le mot ;
   - `texte="monter une vidéo face caméra"`, `gold={"face"}`, `texte_at="monter"` : gros texte en haut, avec les mots exacts du script ;
@@ -30,6 +34,17 @@ En 9:16, les plans graphiques (écrans, schémas, cartes…) sont posés en 16:9
   - `cadrage="50% 30%"` : recadrage pour ce plan seulement.
   `dict(at="bonjour je suis", kind="face", titre=("Jean-Claude", "JC DIGITAL"), titre_at="Jean-Claude")`
   `dict(at="et aujourd'hui", kind="face", texte="monter une vidéo face caméra", gold={"face", "caméra"}, zoom_at="monter")`
+  - `infos=[...]` : infos sur le côté du visage (`cote="droite"` ou `"gauche"`), une à la fois, chacune sur son mot :
+    `("mot", "GRATUIT", "gratuit")`, `("chiffre", 12500, " abonnés", "en 30 jours", "abonnés")` (valeur, suffixe, légende, mot où la valeur se pose),
+    `("liste", [("ton style", "style"), ("ta voix", "voix")])`, `("logo", "logos/claude.png", "Claude")`.
+  `dict(at="j'ai gagné", kind="face", infos=[("chiffre", 12500, "", "abonnés en 30 jours", "abonnés")])`
+
+## Graphiques animés (la valeur finale se pose pile sur `at_word`)
+- **compteur** : gros chiffre qui compte. `dict(at="j'ai gagné", kind="compteur", valeur=12500, suffixe=" abonnés", label="en 30 jours", at_word="abonnés")` (options : `prefixe`, `decimales`, `depart`).
+- **donut** : anneau de pourcentage. `dict(at="la plupart des vues", kind="donut", pourcent=73, label="des vues viennent des Shorts", at_word="Shorts")`
+- **courbe** : courbe qui se trace, dernier point mis en avant. `dict(at="mes abonnés sont passés", kind="courbe", titre="abonnés", points=[("jan", 120), ("fév", 340), ("mars", 900)], at_word="900")`
+- **classement** : barres horizontales classées, le gagnant s'allume. `dict(at="mes vues viennent", kind="classement", titre="d'où viennent mes vues", items=[("YouTube", 62), ("TikTok", 25), ("Facebook", 13)], suffixe=" %", at_word="YouTube")` (options : `gagnant=0`, `trier=False`).
+Uniquement de vrais chiffres, dits dans la voix ou donnés par le créateur.
 
 ## Texte et punch
 - **words** : gros mots qui montent sur la voix. Les mots listés dans `gold` prennent l'accent.

@@ -18,7 +18,12 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 - **Sous-titres animés incrustés** mot à mot, le mot prononcé s'allume (3 styles : pop, boîte, souligné).
 - **Transitions** entre chaque plan (zoom, flou, glissé), léger mouvement de caméra, barre de progression, ton logo en filigrane.
 - **Plus de 35 types de plans animés** : jauges, barres, tickets, comparatifs, cartes, feuilles de route, schémas, chats, terminaux, faux écrans…
-- **Direction artistique contrôlée** : chaque montage reçoit une note sur 100 (rythme, variété, synchro des animations) et l'agent corrige tout seul avant de te montrer le storyboard.
+- **Direction artistique contrôlée** : chaque montage reçoit une note sur 100 (rythme, variété, synchro des animations, règles du face caméra) et l'agent corrige tout seul avant de te montrer le storyboard.
+- **Graphiques animés** : compteurs, donuts, courbes, classements ; la valeur finale tombe pile sur le mot prononcé.
+- **Face caméra pro** : visage seul, infos à côté du visage (mot-clé, chiffre, liste, logo) ou plein écran graphique, avec les règles de rythme des monteurs.
+- **Musique** : tempo détecté, coupes calées sur le rythme, musique baissée automatiquement sous ta voix.
+- **Écran de fin YouTube** : ton logo animé, le nom de ta chaîne et les zones pour les vidéos suggérées.
+- **Le savoir-faire d'un animateur** intégré : durées, courbes, chorégraphie, raccords, contrôle qualité (inspiré de LottieFiles et iart-ai).
 
 ## Trois types de montage
 - **Voix off** : les visuels se suivent sur ta voix.
@@ -78,7 +83,7 @@ La transcription est en français par défaut. Pour une autre langue, définis `
 - **Uniquement des médias dont tu as les droits** : tes enregistrements, tes captures, du stock libre, tes propres bruitages.
 
 ---
-Code : licence MIT, voir [LICENSE](LICENSE). Sons : CC0, voir [sons/LICENCES.md](sons/LICENCES.md).
+Code : licence MIT, voir [LICENSE](LICENSE). Travaux tiers intégrés : [LICENCES-TIERS.md](LICENCES-TIERS.md). Sons : CC0, voir [sons/LICENCES.md](sons/LICENCES.md).
 
 ## Auteur
 Créé par **Jean-Claude, JC DIGITAL**. Retrouve les tutos sur la chaîne YouTube : **[youtube.com/@JCTECH2](https://www.youtube.com/@JCTECH2)**

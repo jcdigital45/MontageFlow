@@ -14,6 +14,8 @@ Le créateur donne sa voix off **ou sa vidéo face caméra** et ses fichiers, et
 | Mes couleurs, polices, sous-titres, mon style | `references/design-system.md` |
 | Écrire ou resserrer un script, couper la voix off | `references/script-et-audio.md` |
 | Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/direction-artistique.md` + `references/exemple-shots.py` + `references/types-de-plans.md` |
+| Rythme, raccords, musique, face caméra | `references/rythme-et-montage.md` |
+| Un plan qui « fait cheap », robotique, trop lent ; écrire un nouveau type de plan | `references/principes-animation.md` |
 
 ## Dossier de travail
 Tout se passe dans un **dossier de travail** choisi par le créateur (par exemple `Mes montages/`). Les scripts du skill le retrouvent tout seuls : ils remontent depuis le dossier courant jusqu'au premier dossier qui contient `brand/` ou `sfx/` (on peut aussi le forcer avec la variable `MF_ROOT`).
@@ -87,10 +89,13 @@ Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie 
 
 ### Styles, sous-titres, transitions (automatiques)
 - **Styles prêts à l'emploi** (`design.json` → `"style"`) : `nuit` (sombre premium, or ; défaut), `neon` (tech, grille néon cyan/violet), `editorial` (clair, magazine, rouge), `pop` (créateur coloré, formes), `afro` (chaud, motif géométrique, or/vert), `minimal` (clair, épuré, bleu). Chaque valeur écrite dans design.json (couleurs, polices, `fond`, `transition`, `sous_titres`) remplace celle du style.
-- **Fond animé** : `fond` = `blobs`, `grille`, `papier`, `formes`, `motif` ou `aucun`.
-- **Transitions** entre plans : `transition` = `zoom`, `flou`, `glisse` ou `coupe` ; un plan peut prendre `trans="coupe"` (ou autre). Léger mouvement de caméra sur chaque plan graphique (`camera=False` pour l'enlever sur un plan).
+- **Fond animé** : `fond` = `blobs`, `aurore`, `particules`, `grille`, `papier`, `formes`, `motif` ou `aucun`.
+- **Transitions** : `transition` = `auto` (défaut : coupe franche entre graphiques, transition du style — `transition_forte` = zoom, flou ou glisse — quand on change de famille d'image, sur un chapitre ou au début d'une partie, comme en montage pro), ou `zoom`, `flou`, `glisse`, `coupe` partout. Un plan peut forcer `trans="..."`. Léger mouvement de caméra sur chaque plan graphique (`camera=False` pour l'enlever).
 - **Sous-titres animés incrustés**, mot à mot : `sous_titres` = `pop` (le mot grossit et prend l'accent), `boite` (le mot dans une boîte d'accent) ou `souligne`. Désactiver : `"sous_titres_actifs": false` dans design.json ou `SOUS_TITRES = False` dans shots.py. Réglages : `SOUS_TITRES_MAX` (caractères par ligne), `SOUS_TITRES_TAILLE` (px).
 - **Barre de progression** en haut en 16:9 (`"barre_progression": false` pour l'enlever) et **logo** en haut à droite si `brand/logo.png` (ou .svg, .webp) existe.
+- **Musique de fond** : `MUSIQUE = "fichier.mp3"` dans shots.py (ou `"musique"` dans design.json) : tempo détecté, coupes calées sur les temps, musique baissée automatiquement sous la voix. Voir `references/rythme-et-montage.md`. Uniquement une musique dont le créateur a les droits.
+- **Écran de fin YouTube** (16:9) : `ECRAN_FIN = 10` (5 à 20 s) ou `"ecran_fin": 10` dans design.json : logo animé, nom de la chaîne (`"chaine"`), slogan (`"slogan"`), deux zones pour les vidéos suggérées. Le dire au créateur : il place ensuite les éléments d'écran de fin dans YouTube Studio sur ces zones.
+- **Graphiques animés** : `compteur`, `donut`, `courbe`, `classement` (valeur finale posée sur le mot). **Face caméra** : `infos=[…]` affiche mot-clé, chiffre, liste ou logo à côté du visage.
 
 ### Règles par défaut (le créateur peut toutes les changer dans `brand/design.md`)
 **Rythme et structure**

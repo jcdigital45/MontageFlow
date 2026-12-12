@@ -66,7 +66,12 @@ Réponse floue → reposer la question avec des options plus nettes. Deux répon
   "transition": "zoom",
   "sous_titres": "pop",
   "sous_titres_actifs": true,
-  "barre_progression": true
+  "barre_progression": true,
+  "chaine": "NOM DE LA CHAÎNE",
+  "slogan": "Merci d'avoir regardé !",
+  "ecran_fin": 10,
+  "musique": "fond.mp3",
+  "musique_volume": 0.28
 }
 ```
 Les valeurs ci-dessus sont des exemples : écrire celles du créateur. `style` est optionnel ; s'il est là, les autres clés le personnalisent. Logo : `brand/logo.png` (fond transparent).

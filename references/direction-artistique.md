@@ -22,7 +22,10 @@ Lire `references/exemple-shots.py` : 55 s de voix, 18 plans, 16 types différent
 | Ce que dit la phrase | Plans à utiliser |
 |---|---|
 | Une accroche, une question choc | `words` (2 lignes, mot-clé en `gold`), `strike2` |
-| Un chiffre, une durée, un prix | `gauge`, `bars2`, `receipt`, `meter` |
+| Un chiffre, une durée, un prix | `compteur`, `gauge`, `bars2`, `receipt`, `meter` |
+| Un pourcentage, une part | `donut`, `classement` |
+| Une évolution dans le temps | `courbe` |
+| Un classement, une répartition | `classement` |
 | Avant / après, ceci ou cela | `pick2`, `split`, `compare`, `strike2` |
 | Un outil, un site, une appli | `screen` (vraie capture), `cards` avec logos `img:`, `card`, `webvideo` |
 | Une méthode, un processus | `flow`, `workflow`, `hfskill`, `filmstrip`, `tracks` |
@@ -33,14 +36,17 @@ Lire `references/exemple-shots.py` : 55 s de voix, 18 plans, 16 types différent
 | Une émotion, une blague, une réaction | `gif` (mème), `full` (b-roll) |
 | Une idée abstraite | `nodes`, `sketch`, `flow` |
 | L'appel à l'action | `subscribe` |
-| Le créateur parle face caméra | `face` avec `titre` (1re apparition), `texte` (phrase clé), `zoom_at` (mot fort) ; au plus ~6 s de visage sans changement |
+| Le créateur parle face caméra | `face` avec `titre` (1re apparition), `texte` (phrase clé), `infos` (mot-clé, chiffre, liste, logo à côté du visage), `zoom_at` (mot fort) ; ouvrir et finir sur le visage, au plus ~8 s de visage seul, blocs graphiques de 3 à 8 s |
 
 ## Ce que le skill ajoute tout seul (ne pas le refaire à la main)
 - **Fond animé** du style (taches de lumière, grille néon, papier, formes, motif) avec grain et vignette.
-- **Transition** à chaque changement de plan (zoom, flou ou glissé selon le style) et **léger mouvement de caméra** sur chaque plan graphique.
+- **Raccords pro** : coupe franche entre graphiques, transition du style quand l'image change de famille ; **léger mouvement de caméra** sur chaque plan graphique.
+- **Musique** (si `MUSIQUE`) calée sur le rythme et baissée sous la voix ; **écran de fin** (si `ECRAN_FIN`).
 - **Sous-titres animés** mot à mot (le mot prononcé s'allume). Ils se masquent tout seuls pendant les plans qui affichent déjà la phrase en grand (`words`, `strike2`, `chapter`, `face` avec `texte`…).
 - **Barre de progression** en haut (16:9) et **logo** si `brand/logo.png` existe.
 - **Sons** sur chaque apparition, depuis la bibliothèque CC0.
+
+Pour la finesse du mouvement (durées, courbes, cascades, dépannage) : `references/principes-animation.md`. Pour le rythme, les raccords, la musique et le face caméra : `references/rythme-et-montage.md`.
 
 ## Liste de contrôle avant le storyboard
 - [ ] `build.py` affiche 90/100 ou plus, et aucun mot-repère introuvable.

@@ -23,26 +23,28 @@ def _lum(c): return (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255
 # design.json -> "style": "<nom>" ; chaque valeur écrite dans design.json remplace celle du style.
 #   fond : blobs (taches de lumière qui dérivent), grille (grille néon en perspective), papier (grain + filets),
 #          formes (formes colorées qui flottent), motif (motif géométrique africain), aucun
-#   transition : zoom, glisse, flou, coupe          sous_titres : pop, boite, souligne
+#   fond aussi : aurore (bandes de lumière), particules (constellation)
+#   transition : auto (coupe franche entre graphiques, transition_forte aux changements d'image), zoom, glisse, flou, coupe
+#   sous_titres : pop, boite, souligne
 STYLES = {
     "nuit":      {"background": "#0E0F14", "text": "#F5F5F7", "accent": "#F5B700", "accent_2": "#FF6B3D",
                   "font_title": "Montserrat Black", "font_body": "Montserrat Bold", "font_mono": "JetBrains Mono",
-                  "fond": "blobs", "transition": "zoom", "sous_titres": "pop"},
+                  "fond": "blobs", "transition": "auto", "transition_forte": "zoom", "sous_titres": "pop"},
     "neon":      {"background": "#070B16", "text": "#EAF2FF", "accent": "#22D3EE", "accent_2": "#A855F7",
                   "font_title": "Space Grotesk Bold", "font_body": "Space Grotesk Medium", "font_mono": "JetBrains Mono",
-                  "fond": "grille", "transition": "flou", "sous_titres": "boite"},
+                  "fond": "grille", "transition": "auto", "transition_forte": "flou", "sous_titres": "boite"},
     "editorial": {"background": "#F3EFE6", "text": "#141414", "accent": "#FF4D2E", "accent_2": "#1E3A8A",
                   "font_title": "Archivo Black", "font_body": "Archivo SemiBold", "font_mono": "IBM Plex Mono",
-                  "fond": "papier", "transition": "glisse", "sous_titres": "souligne"},
+                  "fond": "papier", "transition": "auto", "transition_forte": "glisse", "sous_titres": "souligne"},
     "pop":       {"background": "#FFF4E0", "text": "#1B1530", "accent": "#7C3AED", "accent_2": "#FF4FA3",
                   "font_title": "Poppins Black", "font_body": "Poppins Bold", "font_mono": "JetBrains Mono",
-                  "fond": "formes", "transition": "zoom", "sous_titres": "boite"},
+                  "fond": "formes", "transition": "auto", "transition_forte": "zoom", "sous_titres": "boite"},
     "afro":      {"background": "#150D07", "text": "#FFF3E3", "accent": "#F59E0B", "accent_2": "#16A34A",
                   "font_title": "Montserrat Black", "font_body": "Montserrat Bold", "font_mono": "JetBrains Mono",
-                  "fond": "motif", "transition": "glisse", "sous_titres": "pop"},
+                  "fond": "motif", "transition": "auto", "transition_forte": "glisse", "sous_titres": "pop"},
     "minimal":   {"background": "#F6F6F4", "text": "#141414", "accent": "#2563EB", "accent_2": "#0EA5E9",
                   "font_title": "Inter Black", "font_body": "Inter Bold", "font_mono": "JetBrains Mono",
-                  "fond": "blobs", "transition": "glisse", "sous_titres": "souligne"},
+                  "fond": "blobs", "transition": "auto", "transition_forte": "glisse", "sous_titres": "souligne"},
 }
 DEFAULT_STYLE = "nuit"   # sans design.json : un look pro sombre plutôt qu'un look neutre
 NEUTRAL = STYLES["minimal"]
@@ -55,9 +57,10 @@ class Theme:
         self.style = d.get("style") or (None if d else DEFAULT_STYLE)
         if self.style and self.style not in STYLES:
             print(f"  ! style inconnu {self.style!r} (choix : {', '.join(STYLES)}) : style nuit utilisé"); self.style = DEFAULT_STYLE
-        base = dict(STYLES[self.style]) if self.style else {"fond": "blobs", "transition": "zoom", "sous_titres": "pop"}
+        base = dict(STYLES[self.style]) if self.style else {"fond": "blobs", "transition": "auto", "transition_forte": "zoom", "sous_titres": "pop"}
         base.update({k: v for k, v in d.items() if v is not None}); d = base
-        self.fond, self.trans, self.cap_style = d.get("fond", "blobs"), d.get("transition", "zoom"), d.get("sous_titres", "pop")
+        self.fond, self.trans, self.cap_style = d.get("fond", "blobs"), d.get("transition", "auto"), d.get("sous_titres", "pop")
+        self.trans_forte = d.get("transition_forte", "zoom") if d.get("transition", "auto") == "auto" else d.get("transition", "zoom")
         self.subs = d.get("sous_titres_actifs", True)
         self.progress = d.get("barre_progression", True)
         self.ac2 = _rgb(d.get("accent_2") or "#FF6B3D")
