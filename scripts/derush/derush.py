@@ -11,8 +11,8 @@
 #   - BÉGAIEMENT : « je vais je vais cliquer » -> le premier « je vais » ;
 #   - HÉSITATION : « euh », « heu », « bah »… isolés ;
 #   - SILENCE    : pause de plus de 0,6 s réduite à 0,3 s ;
-#   - TEMPS MORT : pause de plus de 3 s : si l'écran bouge (chargement, installation), il est ACCÉLÉRÉ (x4, sans voix),
-#                  sinon il est coupé. Rien n'est inventé : seules des coupes et des accélérations.
+#   - TEMPS MORT : pause de plus de 3 s : si l'écran bouge (chargement, texte qui s'écrit), il est ACCÉLÉRÉ (x4 ou plus,
+#                  3 s à l'écran au plus, sans voix), s'il est figé il est coupé. Rien n'est inventé : seules des coupes et des accélérations.
 import difflib, json, os, re, subprocess, sys, unicodedata
 import numpy as np
 
@@ -20,7 +20,8 @@ if len(sys.argv) < 3 or sys.argv[1] not in ("plan", "appliquer"): sys.exit("usag
 CMD, SRC = sys.argv[1], sys.argv[2]
 os.makedirs("derush", exist_ok=True)
 FILLERS = {"euh", "heu", "hum", "hmm", "bah", "ben", "euhh", "euuh", "eh", "hein", "mmh", "uh", "um"}
-P = dict(silence_min=.6, silence_garde=.3, temps_mort=3.0, acceleration=4.0, reprise_fenetre=25.0, reprise_mots=3, garder=[])
+P = dict(silence_min=.6, silence_garde=.3, temps_mort=3.0, acceleration=4.0, duree_max_acceleree=3.0, mouvement_min=.3,
+         reprise_fenetre=25.0, reprise_mots=3, garder=[])
 if os.path.exists("derush/reglages.json"): P.update(json.load(open("derush/reglages.json", encoding="utf8")))
 
 def plain(w):
@@ -40,8 +41,30 @@ def screen_activity(path, fps=2):
     return np.concatenate([[0], d]), fps
 
 # ----------------------------------------------------------------------------------------------------------- plan
+def voix_en_morceaux(path):
+    """sans transcription : chaque bouffée de parole devient un pseudo-mot (silences et temps morts seulement)"""
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                                     capture_output=True, check=True).stdout, np.float32)
+    db = 20 * np.log10(np.sqrt((x[: len(x) // 160 * 160].reshape(-1, 160) ** 2).mean(axis=1)) + 1e-9)
+    thr = np.percentile(db, 10) + max(12.0, (np.percentile(db, 95) - np.percentile(db, 10)) * .5)   # bruits de clavier/souris sous le seuil
+    on = np.convolve((db > thr).astype(float), np.ones(7) / 7, "same") > .3
+    ws, i = [], 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[j]: j += 1
+            if j - i >= 12: ws.append({"w": "…", "s": round(i / 100, 2), "e": round(j / 100, 2)})
+            i = j
+        else: i += 1
+    return [{"start": w["s"], "end": w["e"], "text": "…", "words": [w]} for w in ws]
+
 if CMD == "plan":
-    segs = json.load(open("audio/words.json", encoding="utf8"))
+    if os.path.exists("audio/words.json"):
+        segs = json.load(open("audio/words.json", encoding="utf8"))
+    else:
+        print("  pas de audio/words.json : dérushage SANS transcription (silences et temps morts seulement, pas de détection des reprises)")
+        segs = voix_en_morceaux("audio/voice.wav" if os.path.exists("audio/voice.wav") else SRC)
+        json.dump(segs, open("audio/words.json", "w", encoding="utf8"))
     words = [dict(w, seg=i) for i, s in enumerate(segs) for w in s["words"] if w["w"].strip()]
     for w in words: w["n"] = plain(w["w"]); w["drop"] = None
     removed = []
@@ -96,11 +119,21 @@ if CMD == "plan":
             if gap >= P["temps_mort"] and not erreur:
                 i0, i1 = int((a["e"] + g) * afps), int((b["s"] - g) * afps)
                 moving = act[i0:i1].mean() if i1 > i0 else 0
-                if moving > 1.5:   # l'écran bouge : on accélère au lieu de couper
-                    pieces.append([a["e"] + g, b["s"] - g, P["acceleration"]])
-                    removed.append({"type": "TEMPS MORT (accéléré x%g)" % P["acceleration"], "debut": a["e"], "fin": b["s"], "texte": ""})
+                if moving > P["mouvement_min"]:   # l'écran bouge (chargement, texte qui s'écrit) : accéléré, au plus « duree_max_acceleree » s
+                    span = (b["s"] - g) - (a["e"] + g)
+                    sp = min(30.0, max(P["acceleration"], span / P["duree_max_acceleree"]))
+                    pieces.append([a["e"] + g, b["s"] - g, round(sp, 2)])
+                    removed.append({"type": "TEMPS MORT (accéléré x%.0f, %.1f s à l'écran)" % (sp, span / sp), "debut": a["e"], "fin": b["s"], "texte": ""})
                 else:
-                    removed.append({"type": "TEMPS MORT (coupé)", "debut": a["e"], "fin": b["s"], "texte": ""})
+                    seg = act[i0:i1]; hits = np.nonzero(seg > 1.0)[0] if i1 > i0 else []
+                    if len(hits):   # écran figé, mais quelque chose apparaît (réponse, page chargée) : on garde ce moment, resserré
+                        t0 = max(a["e"] + g, (i0 + hits[0]) / afps - 1.0); t1 = min(b["s"] - g, (i0 + hits[-1]) / afps + 1.5)
+                        sp = max(1.0, (t1 - t0) / P["duree_max_acceleree"])
+                        pieces.append([t0, t1, round(sp, 2)])
+                        removed.append({"type": "TEMPS MORT (coupé, on garde l'apparition à %.0f:%04.1f, %.1f s)" % (t0 // 60, t0 % 60, (t1 - t0) / sp),
+                                        "debut": a["e"], "fin": b["s"], "texte": ""})
+                    else:
+                        removed.append({"type": "TEMPS MORT (coupé)", "debut": a["e"], "fin": b["s"], "texte": ""})
             elif not erreur:
                 removed.append({"type": "SILENCE", "debut": a["e"] + g, "fin": b["s"] - g, "texte": ""})
             cur = [b["s"] - g, b["e"]]

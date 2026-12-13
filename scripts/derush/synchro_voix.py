@@ -77,6 +77,55 @@ elif off < 0: filt.insert(0, f"atrim=start={-off:.3f},asetpts=PTS-STARTPTS")
 filt.append(f"apad,atrim=duration={dur_a:.3f}")
 os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voix, "-af", ",".join(filt), "-ac", "1", "-ar", "48000", out], check=True)
-json.dump({"decalage_s": round(off, 3), "glissement_ratio": ratio, "confiance": round(conf, 3)},
+# ---------- 2e passe : synchro PAR MORCEAUX. Une note vocale (WhatsApp…) ou un PC qui ralentit peut sauter ou
+# perdre un bout de son en cours de route : le décalage change alors d'un coup. On le mesure toutes les 15 s,
+# on repère les zones stables, et on recale chaque zone ; chaque raccord est placé dans un silence de la voix.
+y = pcm(out); ey = env(y, 40); ex = env(xa, 40)   # enveloppes à 200 Hz
+meas = []   # mesure fine : fenêtre de 12 s tous les 2 s, écart cherché jusqu'à ±4 s
+WS, STEP = 12 * 200, 2 * 200
+for c in range(0, len(ey) - WS, STEP):
+    A, B = ex[c:c + WS], ey[c:c + WS]
+    if B.std() < .08: continue
+    m = 800
+    f = np.fft.irfft(np.fft.rfft(A, 2 * WS) * np.conj(np.fft.rfft(B, 2 * WS)))
+    f = np.concatenate([f[-m:], f[: m + 1]]); k = int(np.argmax(f))
+    q = f[k] / (np.sqrt((A ** 2).sum() * (B ** 2).sum()) + 1e-9)
+    if q > .35: meas.append(((c + WS / 2) / 200.0, (k - m) / 200.0))
+zones = []   # [premiere_mesure, derniere_mesure, decalage]
+if len(meas) >= 5:
+    vals = np.array([v for _, v in meas]); med = np.array([np.median(vals[max(0, i - 2): i + 3]) for i in range(len(vals))])
+    for (tc, _), v in zip(meas, med):
+        if zones and abs(zones[-1][2] - v) <= .04: zones[-1][1] = tc
+        else: zones.append([tc, tc, float(v)])
+    # une zone de moins de 8 s entre deux zones identiques = bruit de mesure ; sinon c'est un vrai saut, même court
+    clean = []
+    for z in zones:
+        if z[1] - z[0] < 8 and clean: continue
+        if clean and abs(clean[-1][2] - z[2]) <= .04: clean[-1][1] = z[1]
+        else: clean.append(z)
+    zones = clean
+if len(zones) > 1:
+    ydb = 20 * np.log10(np.sqrt((y[: len(y) // 80 * 80].reshape(-1, 80) ** 2).mean(axis=1)) + 1e-9)   # 100 Hz
+    cuts = []
+    for z0, z1 in zip(zones, zones[1:]):
+        # le saut est entre la dernière mesure d'une zone et la première de la suivante (± la demi-fenêtre) :
+        # raccord au point le plus silencieux de la voix dans cet intervalle
+        lo, hi = int((z0[1] - 2) * 100), int((z1[0] + 2) * 100)
+        cuts.append((lo + int(np.argmin(ydb[lo:hi]))) / 100.0 if hi > lo + 10 else (lo + hi) / 200.0)
+    bounds = [0.0] + cuts + [dur_a]
+    parts = []
+    for (s, e), z in zip(zip(bounds, bounds[1:]), zones):
+        sh = z[2]   # y doit avancer de « sh » : prendre y[t - sh] pour t dans [s, e]
+        parts.append(f"[0:a]atrim=start={max(0, s - sh):.4f}:end={max(0, e - sh):.4f},asetpts=PTS-STARTPTS,"
+                     f"afade=t=in:d=0.02,afade=t=out:st={max(0, e - s - .02):.4f}:d=0.02,apad=whole_dur={e - s:.4f}[p{len(parts)}]")
+    graph = ";".join(parts) + ";" + "".join(f"[p{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[o]"
+    tmpo = out + ".tmp.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-filter_complex", graph, "-map", "[o]", "-ar", "48000", tmpo], check=True)
+    os.replace(tmpo, out)
+    def mmss(x): return f"{int(x // 60):02d}:{x % 60:04.1f}"
+    print(f"synchro par morceaux : {len(zones)} zones")
+    for (s, e), z in zip(zip(bounds, bounds[1:]), zones): print(f"   {mmss(s)} -> {mmss(e)} : recalée de {z[2] * 1000:+.0f} ms")
+json.dump({"decalage_s": round(off, 3), "glissement_ratio": ratio, "confiance": round(conf, 3),
+           "zones": [[round(a, 2), round(b, 2), round(c, 3)] for a, b, c in zones]},
           open(os.path.splitext(out)[0] + "_synchro.json", "w"), indent=1)
 print(f"{out} : voix calée sur l'écran ({dur_a:.1f} s)")
