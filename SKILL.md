@@ -30,6 +30,8 @@ Dans les commandes ci-dessous, `<skill>` est le dossier de ce skill (celui qui c
 - **Python 3.10+** et **FFmpeg** ; puis `pip install -r <skill>/requirements.txt` (faster-whisper, numpy, Pillow).
 - **Node.js** et **HyperFrames**, le moteur de rendu gratuit : [github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes). Ce skill ne l'installe jamais : si `npx hyperframes` manque, arrête-toi et envoie le créateur vers ce lien.
 - Sous Windows, lancer les scripts avec `python` (pas `python3`).
+- **Polices** : les polices des 6 styles sont livrées dans `polices/` (licence OFL) : rendu identique chez tout le monde, même hors ligne. Une autre police est téléchargée depuis Google Fonts.
+- **Sans Whisper** : si `transcribe.py` échoue (modèle introuvable, PC trop faible), utiliser `scripts/aligner.py voice.mp3 ../script.txt` avec le texte exact du script.
 - **Langue** : la transcription est en français par défaut (modèle Whisper multilingue `small`). Pour une voix off dans une autre langue : `MF_LANG=en` (ou `es`, `de`…). Pour plus de précision sur un PC puissant : `MF_WHISPER=medium`.
 
 ## Toujours

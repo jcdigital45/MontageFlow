@@ -34,7 +34,7 @@ STYLES = {
                   "font_title": "Space Grotesk Bold", "font_body": "Space Grotesk Medium", "font_mono": "JetBrains Mono",
                   "fond": "grille", "transition": "auto", "transition_forte": "flou", "sous_titres": "boite"},
     "editorial": {"background": "#F3EFE6", "text": "#141414", "accent": "#FF4D2E", "accent_2": "#1E3A8A",
-                  "font_title": "Archivo Black", "font_body": "Archivo SemiBold", "font_mono": "IBM Plex Mono",
+                  "font_title": "Archivo Black", "font_body": "Archivo SemiBold", "font_mono": "JetBrains Mono",
                   "fond": "papier", "transition": "auto", "transition_forte": "glisse", "sous_titres": "souligne"},
     "pop":       {"background": "#FFF4E0", "text": "#1B1530", "accent": "#7C3AED", "accent_2": "#FF4FA3",
                   "font_title": "Poppins Black", "font_body": "Poppins Bold", "font_mono": "JetBrains Mono",
@@ -46,6 +46,11 @@ STYLES = {
                   "font_title": "Inter Black", "font_body": "Inter Bold", "font_mono": "JetBrains Mono",
                   "fond": "blobs", "transition": "auto", "transition_forte": "glisse", "sous_titres": "souligne"},
 }
+# polices livrées avec le skill (dossier polices/, sous-ensemble latin) : famille -> [(fichier, graisses)]
+BUNDLED = {"Montserrat": [("montserrat-latin-wght-normal.woff2", "100 900")], "Inter": [("inter-latin-wght-normal.woff2", "100 900")],
+           "Space Grotesk": [("space-grotesk-latin-wght-normal.woff2", "300 700")], "Archivo": [("archivo-latin-wght-normal.woff2", "100 900")],
+           "JetBrains Mono": [("jetbrains-mono-latin-wght-normal.woff2", "100 800")],
+           "Poppins": [("poppins-latin-600-normal.woff2", "600"), ("poppins-latin-700-normal.woff2", "700"), ("poppins-latin-900-normal.woff2", "900")]}
 DEFAULT_STYLE = "nuit"   # sans design.json : un look pro sombre plutôt qu'un look neutre
 NEUTRAL = STYLES["minimal"]
 
@@ -101,11 +106,23 @@ class Theme:
         return "\n      ".join(f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={f.replace(" ", "+")}&display=block" />' for f in fams)
 
     def font_css(self, project_dir):
-        """Download Google Fonts .woff2 locally so HyperFrames renders deterministically and single-weight fonts never 400."""
-        import urllib.request
+        """Polices : d'abord celles livrées avec MontageFlow (polices/, OFL, rendu identique partout, même hors ligne),
+        sinon téléchargement Google Fonts en local pour un rendu déterministe."""
+        import urllib.request, shutil
         fams = list(dict.fromkeys([self.family(self.font_title), self.family(self.font_body), self.family(self.font_mono)]))
         fdir = pathlib.Path(project_dir) / "assets" / "fonts"
         fdir.mkdir(parents=True, exist_ok=True)
+        pol = pathlib.Path(__file__).resolve().parent.parent.parent / "polices"
+        local_blocks, rest = [], []
+        for fam in fams:
+            files = BUNDLED.get(fam)
+            if files and all((pol / f).exists() for f, _ in files):
+                for f, w in files:
+                    shutil.copy2(pol / f, fdir / f)
+                    local_blocks.append(f"@font-face {{ font-family: '{fam}'; font-style: normal; font-weight: {w}; font-display: block; "
+                                        f"src: url('assets/fonts/{f}') format('woff2'); }}")
+            else: rest.append(fam)
+        fams = rest
         ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36"
         css_blocks, fallback_links = [], []
         for fam in fams:
@@ -136,6 +153,7 @@ class Theme:
                 return f'url("assets/fonts/{name}")'
             css_blocks.append(re.sub(r"url\((https://[^)]+)\)", _save_font, css_text))
         out = "\n      ".join(fallback_links)
+        css_blocks = local_blocks + css_blocks
         if css_blocks:
             out += ("\n      " if out else "") + "<style>\n" + "\n".join(css_blocks) + "\n      </style>"
         return out

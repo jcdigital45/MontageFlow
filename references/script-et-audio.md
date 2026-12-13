@@ -30,6 +30,7 @@ python <skill>/scripts/transcribe.py voice.mp3 ../script.txt
 ```
 - Passer `../script.txt` pour que Whisper orthographie bien les noms d'outils et les termes.
 - Langue : français par défaut. Autre langue : `MF_LANG=en` (Windows PowerShell : `$env:MF_LANG="en"`).
+- **Sans Whisper** (PC trop faible, modèle qui ne se télécharge pas, pas d'internet) : `python <skill>/scripts/aligner.py voice.mp3 ../script.txt` cale le texte exact du script sur les pauses de la voix et écrit `words.json` (précision ~0,1 s, suffisante pour le montage). Le texte doit correspondre mot pour mot à la voix off (cas d'une voix ElevenLabs ou d'un script lu).
 - **Passages sautés :** `transcribe.py` avertit s'il y a un trou de plus de 4 s entre deux segments ou si la transcription s'arrête plus de 5 s avant la fin de l'audio. Whisper saute parfois 20 à 30 s de parole.
 - **Si un passage a sauté :** découper cette plage, la transcrire, décaler ses temps et la fusionner dans `words.json` avant de resserrer :
   ```bash

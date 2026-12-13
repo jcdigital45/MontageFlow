@@ -23,6 +23,8 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 - **Face caméra pro** : visage seul, infos à côté du visage (mot-clé, chiffre, liste, logo) ou plein écran graphique, avec les règles de rythme des monteurs.
 - **Musique** : tempo détecté, coupes calées sur le rythme, musique baissée automatiquement sous ta voix.
 - **Écran de fin YouTube** : ton logo animé, le nom de ta chaîne et les zones pour les vidéos suggérées.
+- **Polices pro intégrées** (Montserrat, Inter, Space Grotesk, Archivo, Poppins, JetBrains Mono) : rendu identique chez tout le monde, même hors connexion.
+- **Marche même sans Whisper** : ton script peut être calé directement sur ta voix off.
 - **Le savoir-faire d'un animateur** intégré : durées, courbes, chorégraphie, raccords, contrôle qualité (inspiré de LottieFiles et iart-ai).
 
 ## Trois types de montage
