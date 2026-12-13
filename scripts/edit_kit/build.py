@@ -699,8 +699,21 @@ def build(s, k, t0):
         h = f'<div class="words" style="font-size:{size}px">{lines}</div>'
     elif kind == "term":
         body = ""; last = t + .2
+        # fil rouge : les lignes déjà affichées par le terminal du plan précédent (même titre) sont là d'emblée
+        prev = SHOTS[k - 1] if k > 0 else {}
+        deja = s.get("deja")
+        if deja is None:
+            deja = 0
+            if prev.get("kind") == "term" and prev.get("title") == s.get("title"):
+                for a_, b_ in zip(prev["lines"], s["lines"]):
+                    if a_[:2] != b_[:2]: break
+                    deja += 1
         for q, (typ, text, cue) in enumerate(s["lines"]):
             at = max(W(cue, last) if cue else last, last); lid = I(f"l{q}")
+            if q < deja:
+                cls = "tl cmd" if typ == "cmd" else f"tl {typ}"
+                body += f'<div class="{cls}" id="{lid}">{H.escape(text)}</div>'; last = t + .1
+                continue
             if typ == "cmd":
                 chars = "".join(f"<span class=\"ch\">{H.escape(c)}</span>" for c in text); step = min(.045, 1.2 / max(len(text), 1))
                 js.append(f'document.querySelectorAll("#{lid} .ch").forEach((n,q)=>tl.set(n,{{opacity:1}},{R(at):.3f}+q*{step:.3f}));')
