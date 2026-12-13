@@ -21,7 +21,8 @@ def k_compteur(s, t, e, d, I, W, P, R, fx, t0):
     v = float(s["valeur"]); dec = s.get("decimales", 0 if v == int(v) else 1)
     pre, suf = s.get("prefixe", ""), s.get("suffixe", "")
     hit = max(W(s.get("at_word"), t + 1.0), t + .6); dur = min(3.2, max(.5, hit - t - .3))   # le chiffre roule jusqu'au mot
-    h = (f'<div class="cpt" id="{I("w")}"><div class="cptn" id="{I("n")}">{H.escape(pre)}0{H.escape(suf)}</div>'
+    sz = s.get("taille", 230)   # taille du chiffre en px (réduire pour un nombre long : « 10 milliards » -> 170)
+    h = (f'<div class="cpt" id="{I("w")}"><div class="cptn" id="{I("n")}" style="font-size:{sz}px">{H.escape(pre)}0{H.escape(suf)}</div>'
          f'<div class="cptl" id="{I("l")}">{H.escape(s.get("label", ""))}</div><div class="cptb" id="{I("b")}"></div></div>')
     js = [f'tl.fromTo("#{I("w")}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.35,ease:"expo.out"}},{P(t)});',
           _count_js(I, "n", s.get("depart", 0), v, R(hit), dur, dec, pre, suf),

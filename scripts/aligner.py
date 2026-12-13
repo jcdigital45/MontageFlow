@@ -35,9 +35,20 @@ gaps = [(a, b) for a, b in runs(voiced, False) if b - a >= .12 and a > t0 and b 
 
 text = open(script, encoding="utf8").read()
 words = re.findall(r"\S+", text)
+SYMB = {"%": "pour cent", "€": "euros", "$": "dollars", "&": "et", "+": "plus", "=": "égale", "@": "arobase"}
+def _say(tok):
+    """écrit en toutes lettres les nombres et symboles (num2words si installé), pour estimer leur durée parlée"""
+    out = []
+    for part in re.findall(r"\d+(?:[.,]\d+)?|[^\d]+", tok):
+        if re.fullmatch(r"\d+(?:[.,]\d+)?", part):
+            try:
+                from num2words import num2words
+                out.append(num2words(float(part.replace(",", ".")) if re.search(r"[.,]", part) else int(part), lang="fr"))
+            except Exception: out.append("ba" * min(4, 1 + len(part) // 2))   # sans num2words : ~1 syllabe par 2 chiffres
+        else: out.append(" ".join(SYMB.get(c, c) for c in part))
+    return " ".join(out)
 def syl(w):
-    w = re.sub(r"[^a-zàâäéèêëîïôöûùüÿœæ0-9]", "", w.lower())
-    if re.fullmatch(r"\d+", w or "x"): return 1.2 * len(w)
+    w = re.sub(r"[^a-zàâäéèêëîïôöûùüÿœæ ]", "", _say(w.lower()))
     n = len(re.findall(r"[aeiouyàâäéèêëîïôöûùüÿœæ]+", w))
     if w.endswith("e") and n > 1: n -= .6   # e muet final
     return max(.8, n)
@@ -63,12 +74,13 @@ for c in chunks[:-1]:
     exp = speech_to_real(sp_total * acc / W)
     best = None
     for k, (a, b) in enumerate(gaps):
-        if k in used or (bounds and a < bounds[-1][1]): continue
+        if k in used or (bounds and a < bounds[-1][1] + .1): continue
         dist = abs((a + b) / 2 - exp)
         score = dist - .25 * min(b - a, .8)   # les longues pauses attirent les fins de phrase
         if dist < 1.0 and (best is None or score < best[0]): best = (score, k, a, b)
+    prev_end = bounds[-1][1] if bounds else t0
     if best: used.add(best[1]); bounds.append((best[2], best[3]))
-    else: bounds.append((exp, exp))
+    else: e_ = max(exp, prev_end + .15); bounds.append((e_, e_))
 spans, s_ = [], t0
 for a, b in bounds: spans.append((s_, a)); s_ = b
 spans.append((s_, t1))

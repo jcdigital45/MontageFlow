@@ -481,10 +481,11 @@ def k_path(s, t, e, d, I, W, P, R, fx, t0):
     xs_ = [200 + q * (1520 / (N - 1)) for q in range(N)]
     pts = [(x, 560 + 150 * _math.sin((x - 200) / (1520 / (N - 1)) * _math.pi - _math.pi / 2)) for x in range(120, 1820, 20)]
     ys_ = [560 + 150 * _math.sin(q * _math.pi - _math.pi / 2) for q in range(N)]
-    h = f'<svg class="pth" width="1920" height="1080"><path d="{_rough(pts, 3, 2)}" fill="none" stroke="#CFCBC0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 18"/></svg>'
+    h = f'<svg class="pth" id="{I("pth")}" width="1920" height="1080"><path d="{_rough(pts, 3, 2)}" fill="none" stroke="#CFCBC0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 18"/></svg>'
     act = s.get("act"); mode = s.get("mode", "intro" if act is None else "cb")
     blur_last = s.get("blur_last", False)
-    if mode == "intro": h += f'<div class="pcover" id="{I("cv")}"></div>'
+    # MontageFlow : la route se dévoile par un masque (clip-path) et non plus par un panneau opaque,
+    # pour laisser voir les fonds animés des styles
     js = []
     for q in range(N):
         done = act is not None and q < act
@@ -494,7 +495,7 @@ def k_path(s, t, e, d, I, W, P, R, fx, t0):
         h += f'<div class="{cls}" id="{I(f"n{q}")}" style="left:{xs_[q]:.0f}px;top:{ys_[q]:.0f}px"><div class="pfg" id="{I(f"g{q}")}" style="opacity:{1 if done else 0}">&#10003;</div></div>'
         h += f'<div class="plab{" cur" if q == act else ""}" id="{I(f"l{q}")}" style="left:{xs_[q]:.0f}px;top:{ly:.0f}px"{blur}><b>{q + 1:02d}</b>{H.escape(items[q])}</div>'
     if mode == "intro":
-        js.append(f'tl.fromTo("#{I("cv")}",{{scaleX:1}},{{scaleX:0,duration:{max(d - .6, 1):.2f},ease:"none"}},{P(t)});')
+        js.append(f'tl.fromTo("#{I("pth")}",{{clipPath:"inset(0% 100% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 0%)",duration:{max(d - .6, 1):.2f},ease:"none"}},{P(t)});')
         last = t; ats = s.get("ats", [""] * N)
         for q, wd in enumerate(ats[:N]):
             at = max(W(wd, last + .4), last + .25) if q and wd else (t + .15 + q * .45); last = at

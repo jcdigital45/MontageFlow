@@ -40,7 +40,7 @@ Trois traitements (voir `references/rythme-et-montage.md`) : visage seul, infos 
   `dict(at="j'ai gagné", kind="face", infos=[("chiffre", 12500, "", "abonnés en 30 jours", "abonnés")])`
 
 ## Graphiques animés (la valeur finale se pose pile sur `at_word`)
-- **compteur** : gros chiffre qui compte. `dict(at="j'ai gagné", kind="compteur", valeur=12500, suffixe=" abonnés", label="en 30 jours", at_word="abonnés")` (options : `prefixe`, `decimales`, `depart`).
+- **compteur** : gros chiffre qui compte. `dict(at="j'ai gagné", kind="compteur", valeur=12500, suffixe=" abonnés", label="en 30 jours", at_word="abonnés")` (options : `prefixe`, `decimales`, `depart`, `taille` en px pour un nombre long).
 - **donut** : anneau de pourcentage. `dict(at="la plupart des vues", kind="donut", pourcent=73, label="des vues viennent des Shorts", at_word="Shorts")`
 - **courbe** : courbe qui se trace, dernier point mis en avant. `dict(at="mes abonnés sont passés", kind="courbe", titre="abonnés", points=[("jan", 120), ("fév", 340), ("mars", 900)], at_word="900")`
 - **classement** : barres horizontales classées, le gagnant s'allume. `dict(at="mes vues viennent", kind="classement", titre="d'où viennent mes vues", items=[("YouTube", 62), ("TikTok", 25), ("Facebook", 13)], suffixe=" %", at_word="YouTube")` (options : `gagnant=0`, `trier=False`).

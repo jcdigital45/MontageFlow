@@ -667,7 +667,10 @@ def build(s, k, t0):
                 last = at + .3
             if s.get("mark_line") == q:
                 js.append(f'tl.fromTo("#{lid}",{{boxShadow:"0 0 0 0 rgba(242,194,0,0)"}},{{boxShadow:"0 0 0 5px #F2C200",duration:.3}},{P(at + .4)});')
-        h = f'<div class="term{" light" if s.get("light") else ""}" id="{I("c")}"><div class="bar"><i></i><i></i><i></i><span class="lb">{H.escape(s["title"])}</span></div><div class="body">{body}</div></div>'
+        # la fenêtre s'adapte au contenu : jamais de grand vide, toujours au-dessus de la zone des sous-titres
+        nl = sum(5 if typ == "wall" else 1 for typ, _, _ in s["lines"])
+        th_ = s.get("h", max(420, min(820, 56 + 100 + nl * 84))); ty_ = max(60, round((900 - th_) / 2))
+        h = f'<div class="term{" light" if s.get("light") else ""}" id="{I("c")}" style="top:{ty_}px;height:{th_}px"><div class="bar"><i></i><i></i><i></i><span class="lb">{H.escape(s["title"])}</span></div><div class="body">{body}</div></div>'
         js.append(f'tl.fromTo("#{I("c")}",{{y:50,opacity:0}},{{y:0,opacity:1,duration:.35,ease:"expo.out"}},{P(t)});')
     elif kind == "card":
         no, nm, sub = REPOS[s["n"]]
@@ -941,6 +944,8 @@ def overlay(off, end):
             a, b = grp[0]["s"], min(groups[g + 1][0]["s"] if g + 1 < len(groups) else grp[-1]["e"] + .8, grp[-1]["e"] + .7)
             mid = (a + b) / 2
             if any(x <= mid < y for x, y in quiet) or not (off <= a < off + end): continue
+            cut = [x for x, y in quiet if a + .3 < x < b]   # un gros texte arrive : le sous-titre s'efface pour ne pas répéter
+            if cut: b = min(cut)
             a, b = a - off, min(b - off, end)
             sp = " ".join(f'<span class="cw" id="cg{g}w{i}">{H.escape(w["w"].strip())}</span>' for i, w in enumerate(grp))
             hh.append(f'<div class="capl cap-{stl}{" light" if TH.light else ""}" id="cg{g}" style="top:{top}px;font-size:{size}px">{sp}</div>')
