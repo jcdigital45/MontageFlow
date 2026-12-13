@@ -23,7 +23,8 @@ def _lum(c): return (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255
 # design.json -> "style": "<nom>" ; chaque valeur écrite dans design.json remplace celle du style.
 #   fond : blobs (taches de lumière qui dérivent), grille (grille néon en perspective), papier (grain + filets),
 #          formes (formes colorées qui flottent), motif (motif géométrique africain), aucun
-#   fond aussi : aurore (bandes de lumière), particules (constellation)
+#   fond aussi : aurore (bandes de lumière), particules (constellation), fleurs (fleurs en relief + anneaux, style creme)
+#   fenetres : creme (fenêtres claires arrondies, étiquette en pastille) ; sinon fenêtres sombres du kit
 #   transition : auto (coupe franche entre graphiques, transition_forte aux changements d'image), zoom, glisse, flou, coupe
 #   sous_titres : pop, boite, souligne
 STYLES = {
@@ -42,6 +43,9 @@ STYLES = {
     "afro":      {"background": "#150D07", "text": "#FFF3E3", "accent": "#F59E0B", "accent_2": "#16A34A",
                   "font_title": "Montserrat Black", "font_body": "Montserrat Bold", "font_mono": "JetBrains Mono",
                   "fond": "motif", "transition": "auto", "transition_forte": "glisse", "sous_titres": "pop"},
+    "creme":     {"background": "#FFF4E4", "text": "#3A2314", "accent": "#F28A1A", "accent_2": "#FBBF3C",
+                  "font_title": "Bricolage Grotesque ExtraBold", "font_body": "Bricolage Grotesque Bold", "font_mono": "JetBrains Mono",
+                  "fond": "fleurs", "transition": "auto", "transition_forte": "zoom", "sous_titres": "pop", "fenetres": "creme"},
     "minimal":   {"background": "#F6F6F4", "text": "#141414", "accent": "#2563EB", "accent_2": "#0EA5E9",
                   "font_title": "Inter Black", "font_body": "Inter Bold", "font_mono": "JetBrains Mono",
                   "fond": "blobs", "transition": "auto", "transition_forte": "glisse", "sous_titres": "souligne"},
@@ -50,6 +54,7 @@ STYLES = {
 BUNDLED = {"Montserrat": [("montserrat-latin-wght-normal.woff2", "100 900")], "Inter": [("inter-latin-wght-normal.woff2", "100 900")],
            "Space Grotesk": [("space-grotesk-latin-wght-normal.woff2", "300 700")], "Archivo": [("archivo-latin-wght-normal.woff2", "100 900")],
            "JetBrains Mono": [("jetbrains-mono-latin-wght-normal.woff2", "100 800")],
+           "Bricolage Grotesque": [("bricolage-grotesque-latin-wght-normal.woff2", "200 800")],
            "Poppins": [("poppins-latin-600-normal.woff2", "600"), ("poppins-latin-700-normal.woff2", "700"), ("poppins-latin-900-normal.woff2", "900")]}
 DEFAULT_STYLE = "nuit"   # sans design.json : un look pro sombre plutôt qu'un look neutre
 NEUTRAL = STYLES["minimal"]
@@ -67,6 +72,7 @@ class Theme:
         self.fond, self.trans, self.cap_style = d.get("fond", "blobs"), d.get("transition", "auto"), d.get("sous_titres", "pop")
         self.trans_forte = d.get("transition_forte", "zoom") if d.get("transition", "auto") == "auto" else d.get("transition", "zoom")
         self.subs = d.get("sous_titres_actifs", True)
+        self.fenetres = d.get("fenetres", "")
         self.progress = d.get("barre_progression", True)
         self.ac2 = _rgb(d.get("accent_2") or "#FF6B3D")
         self.bg, self.ink, self.ac = _rgb(d.get("background", "#F5F4EE")), _rgb(d.get("text", "#1F1E1D")), _rgb(d.get("accent", "#F2C200"))

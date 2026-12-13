@@ -13,7 +13,7 @@ Le créateur donne sa voix off **ou sa vidéo face caméra** et ses fichiers, et
 | « Qui je suis », mes objectifs, ma façon de parler | `references/a-propos.md` |
 | Mes couleurs, polices, sous-titres, mon style | `references/design-system.md` |
 | Écrire ou resserrer un script, couper la voix off | `references/script-et-audio.md` |
-| Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/direction-artistique.md` + `references/exemple-shots.py` + `references/types-de-plans.md` |
+| Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/direction-artistique.md` + `references/exemple-shots.py` + `references/exemple-fil-rouge.py` + `references/types-de-plans.md` |
 | Rythme, raccords, musique, face caméra | `references/rythme-et-montage.md` |
 | Un plan qui « fait cheap », robotique, trop lent ; écrire un nouveau type de plan | `references/principes-animation.md` |
 
@@ -90,13 +90,15 @@ Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie 
    - `python <skill>/scripts/edit_kit/final_check.py videos/<nom> videos/<nom>/renders/<nom>_v01.mp4` (retranscrit le rendu : aucun son ne doit masquer un mot ; affiche la loudness). Corriger, refaire le rendu, puis livrer en disant ce qui a changé.
 
 ### Styles, sous-titres, transitions (automatiques)
-- **Styles prêts à l'emploi** (`design.json` → `"style"`) : `nuit` (sombre premium, or ; défaut), `neon` (tech, grille néon cyan/violet), `editorial` (clair, magazine, rouge), `pop` (créateur coloré, formes), `afro` (chaud, motif géométrique, or/vert), `minimal` (clair, épuré, bleu). Chaque valeur écrite dans design.json (couleurs, polices, `fond`, `transition`, `sous_titres`) remplace celle du style.
+- **Styles prêts à l'emploi** (`design.json` → `"style"`) : `nuit` (sombre premium, or ; défaut), `creme` (clair chaleureux, orange, fleurs en relief, fenêtres arrondies à étiquette), `neon` (tech, grille néon cyan/violet), `editorial` (clair, magazine, rouge), `pop` (créateur coloré, formes), `afro` (chaud, motif géométrique, or/vert), `minimal` (clair, épuré, bleu). Chaque valeur écrite dans design.json (couleurs, polices, `fond`, `transition`, `sous_titres`) remplace celle du style.
 - **Fond animé** : `fond` = `blobs`, `aurore`, `particules`, `grille`, `papier`, `formes`, `motif` ou `aucun`.
 - **Transitions** : `transition` = `auto` (défaut : coupe franche entre graphiques, transition du style — `transition_forte` = zoom, flou ou glisse — quand on change de famille d'image, sur un chapitre ou au début d'une partie, comme en montage pro), ou `zoom`, `flou`, `glisse`, `coupe` partout. Un plan peut forcer `trans="..."`. Léger mouvement de caméra sur chaque plan graphique (`camera=False` pour l'enlever).
 - **Sous-titres animés incrustés**, mot à mot : `sous_titres` = `pop` (le mot grossit et prend l'accent), `boite` (le mot dans une boîte d'accent) ou `souligne`. Désactiver : `"sous_titres_actifs": false` dans design.json ou `SOUS_TITRES = False` dans shots.py. Réglages : `SOUS_TITRES_MAX` (caractères par ligne), `SOUS_TITRES_TAILLE` (px).
 - **Barre de progression** en haut en 16:9 (`"barre_progression": false` pour l'enlever) et **logo** en haut à droite si `brand/logo.png` (ou .svg, .webp) existe.
 - **Musique de fond** : `MUSIQUE = "fichier.mp3"` dans shots.py (ou `"musique"` dans design.json) : tempo détecté, coupes calées sur les temps, musique baissée automatiquement sous la voix. Voir `references/rythme-et-montage.md`. Uniquement une musique dont le créateur a les droits.
 - **Écran de fin YouTube** (16:9) : `ECRAN_FIN = 10` (5 à 20 s) ou `"ecran_fin": 10` dans design.json : logo animé, nom de la chaîne (`"chaine"`), slogan (`"slogan"`), deux zones pour les vidéos suggérées. Le dire au créateur : il place ensuite les éléments d'écran de fin dans YouTube Studio sur ces zones.
+- **Fil rouge, titres de scène, scènes sur mesure** : faire revenir les mêmes objets d'un plan à l'autre (`etapes`, `term` avec `progression`/`teinte`), mettre un `titre_scene`, et coder une `scene` unique quand aucun plan ne colle (voir `references/direction-artistique.md`, section « Raconter une histoire »).
+- **Rendu 4K** : `RENDU = "4k"` dans shots.py ou `"rendu": "4k"` dans design.json (plus long à rendre).
 - **Graphiques animés** : `compteur`, `donut`, `courbe`, `classement` (valeur finale posée sur le mot). **Face caméra** : `infos=[…]` affiche mot-clé, chiffre, liste ou logo à côté du visage.
 
 ### Règles par défaut (le créateur peut toutes les changer dans `brand/design.md`)

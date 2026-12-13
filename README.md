@@ -14,11 +14,13 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 | **5** | **Il apprend** | Chaque remarque (*« pas de texte sur le b-roll »*) devient une règle datée : le montage suivant l'applique déjà. |
 
 ## Un rendu motion design pro, automatiquement
-- **6 styles prêts à l'emploi** : nuit, neon, editorial, pop, afro, minimal, avec fonds animés (lumières, grille néon, papier, formes, motif africain), grain et vignette.
+- **7 styles prêts à l'emploi** : nuit, creme, neon, editorial, pop, afro, minimal, avec fonds animés (lumières, grille néon, papier, formes, motif africain), grain et vignette.
 - **Sous-titres animés incrustés** mot à mot, le mot prononcé s'allume (3 styles : pop, boîte, souligné).
 - **Transitions** entre chaque plan (zoom, flou, glissé), léger mouvement de caméra, barre de progression, ton logo en filigrane.
 - **Plus de 35 types de plans animés** : jauges, barres, tickets, comparatifs, cartes, feuilles de route, schémas, chats, terminaux, faux écrans…
 - **Direction artistique contrôlée** : chaque montage reçoit une note sur 100 (rythme, variété, synchro des animations, règles du face caméra) et l'agent corrige tout seul avant de te montrer le storyboard.
+- **Des vidéos qui racontent une histoire** : objets « fil rouge » qui reviennent et évoluent (terminal, cartes d'étapes), titres de scène, badges massifs, et scènes codées sur mesure quand aucun plan tout fait ne colle.
+- **Rendu 4K** en option.
 - **Graphiques animés** : compteurs, donuts, courbes, classements ; la valeur finale tombe pile sur le mot prononcé.
 - **Face caméra pro** : visage seul, infos à côté du visage (mot-clé, chiffre, liste, logo) ou plein écran graphique, avec les règles de rythme des monteurs.
 - **Musique** : tempo détecté, coupes calées sur le rythme, musique baissée automatiquement sous ta voix.

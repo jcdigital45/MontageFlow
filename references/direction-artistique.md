@@ -9,6 +9,15 @@ Lire `references/exemple-shots.py` : 55 s de voix, 18 plans, 16 types différent
 - **Ne jamais montrer le storyboard sous 90/100.** Corriger `shots.py` et reconstruire jusqu'à 90 ou plus.
 - **Zéro mot-repère introuvable.** Si `build.py` affiche « mot-repère introuvable », l'animation part au mauvais moment : choisir un mot réellement prononcé **pendant ce plan** (vérifier dans `audio/words_tight.json`).
 
+## Raconter une histoire (ce qui sépare un montage sur mesure d'un montage « template »)
+Avant d'écrire les plans, choisir **2 ou 3 objets fil rouge** qui vont revenir et changer d'état au fil de la vidéo :
+- un **terminal** ou une **fenêtre** qui travaille, se bloque (`teinte="rouge"`), puis repart (`progression=`) ;
+- des **cartes d'étapes** (`etapes`) présentées, puis une qui casse (« attention »), puis toutes cochées (« restez jusqu'à la fin ») ;
+- un **chiffre** qui revient (le prix barré, puis le « 0 € »).
+Mettre un **titre de scène** (`titre_scene`) à chaque nouveau moment de l'histoire (« En plein projet… », « Pour continuer… », « Attention ! »).
+Quand une phrase demande une image qui n'existe dans aucun plan, écrire une **scène sur mesure** (`kind="scene"`) plutôt que de forcer un plan qui ne colle pas.
+Exemple complet : `references/exemple-fil-rouge.py` (intro « Claude Code gratuit », style crème).
+
 ## Les 7 règles d'or
 1. **Densité :** 18 à 30 plans par minute en 16:9, 25 à 40 en reel. Un changement visible toutes les 2-3 s (un plan, ou une animation à l'intérieur du plan sur un mot-repère).
 2. **Variété :** au moins 4 types de plans graphiques sous 30 s, 6 sous 90 s, 9 au-delà. Aucun type au-delà de 30 % des plans. Jamais deux fois le même type de suite (sauf `face`, `screen`, `full`, `film`, `path`).

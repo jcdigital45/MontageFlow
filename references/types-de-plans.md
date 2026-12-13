@@ -21,6 +21,7 @@ SOUS_TITRES = True       # sous-titres animés incrustés (défaut : design.json
 SOUS_TITRES_MAX = 30     # caractères max par ligne de sous-titres (défaut 28 en 16:9, 20 en 9:16)
 MUSIQUE = "fond.mp3"     # musique de fond (dans musique/ ou assets/) : tempo, coupes calées, ducking sous la voix
 MUSIQUE_VOLUME = 0.28    # volume de la musique (0 à 1) ; MUSIQUE_SYNC = False pour ne pas caler les coupes
+RENDU = "4k"            # rendu 3840x2160 (défaut 1080p) ; aussi "rendu": "4k" dans design.json
 ECRAN_FIN = 10           # écran de fin YouTube de 10 s (5 à 20, 16:9 seulement) ; CHAINE = "JC DIGITAL" ; ECRAN_FIN_TEXTE = "..."
 ```
 En 9:16, les plans graphiques (écrans, schémas, cartes…) sont posés en 16:9 réduit ; `full` et `face` remplissent tout l'écran, `words` s'affiche en natif. Un plan précis peut prendre `pip=False` (pas de bulle) ou `seul=True` (reel : pas de visage en bas).
@@ -38,6 +39,32 @@ Trois traitements (voir `references/rythme-et-montage.md`) : visage seul, infos 
     `("mot", "GRATUIT", "gratuit")`, `("chiffre", 12500, " abonnés", "en 30 jours", "abonnés")` (valeur, suffixe, légende, mot où la valeur se pose),
     `("liste", [("ton style", "style"), ("ta voix", "voix")])`, `("logo", "logos/claude.png", "Claude")`.
   `dict(at="j'ai gagné", kind="face", infos=[("chiffre", 12500, "", "abonnés en 30 jours", "abonnés")])`
+
+## Titre de scène (sur n'importe quel plan sauf `face` et `full`)
+`titre_scene="Pour continuer…"` : un titre en haut de l'écran, le contenu du plan descend et se réduit un peu pour lui laisser la place. Deux plans de suite avec le même titre : le titre reste en place (continuité) et le contrôle de variété les accepte.
+
+## Fil rouge (des objets qui reviennent et évoluent : la vidéo raconte une histoire)
+- **etapes** : les mêmes cartes d'étapes reviennent d'un plan à l'autre avec leur état. Définir une fois dans shots.py :
+  `ETAPES = [("Installer", "installer"), ("Connecter", "connecter"), ("Configurer", "configurer"), ("Lancer", "lancer")]`
+  - présentation : `dict(at="dans cette vidéo", kind="etapes", titre_scene="La méthode complète")`
+  - une étape qui casse : `cassee=2, cassee_at="sautez", alerte="ça ne marchera pas", alerte_at="marchera"`
+  - cocher sur les mots : `coche=[("Alors", 0), ("restez", 1), ("bien", 2), ("fin", 3)]` ; `faites=2` (déjà cochées) ; `actuelle=1` (mise en avant)
+  - icônes : installer, connecter, configurer, lancer, reglage, cle, terminal, nuage, cadenas, eclair, code, dossier, lecture, etoile, argent, check, croix.
+- **term** qui évolue : refaire le même terminal (mêmes premières lignes) d'un plan à l'autre en changeant son état :
+  `progression=("Construction", 82, "projet")` (barre qui se remplit jusqu'au mot), `teinte="rouge"` (erreur) ou `"vert"` (succès).
+
+## Badge massif
+- **badge** : gros chiffre ou mot dans un bloc sombre avec poignées aux coins (façon logiciel de design), pastille au-dessus, sous-titre espacé.
+  `dict(at="Et pour continuer", kind="badge", etiquette="Plan Pro · Plan Max", texte="100 $", sous="par mois", at_word="100")` (option `taille` en px, défaut 220).
+
+## Scène sur mesure (quand aucun plan tout fait ne colle)
+- **scene** : l'agent écrit lui-même le HTML, le CSS et l'animation GSAP de ce plan, en gardant la synchro, les sous-titres, les sons et le contrôle qualité.
+  - `html=` et `css=` : en coordonnées 1920×1080 ; mettre `{id}` devant chaque id (`id="{id}boite"`) pour qu'ils restent uniques ;
+  - `js=` : instructions `tl.fromTo(...)` / `tl.to(...)` ; `@mot` = l'instant où ce mot est prononcé dans le plan, `@debut` / `@fin` = début et fin du plan (`@mot+.2` marche) ;
+  - `sons=[("whoosh", "mot"), ("ding", "mot")]` ;
+  - préférer les couleurs de la palette de référence (encre #1F1E1D, accent #F2C200, cartes #FFFFFF, filets #E3DFD4) pour suivre le style, et les durées/courbes de `references/principes-animation.md` ;
+  - aucune ressource en ligne : images et vidéos dans `assets/`.
+  Exemples complets (câble qui branche deux fenêtres, abonnement barré) : `references/exemple-fil-rouge.py`.
 
 ## Graphiques animés (la valeur finale se pose pile sur `at_word`)
 - **compteur** : gros chiffre qui compte. `dict(at="j'ai gagné", kind="compteur", valeur=12500, suffixe=" abonnés", label="en 30 jours", at_word="abonnés")` (options : `prefixe`, `decimales`, `depart`, `taille` en px pour un nombre long).

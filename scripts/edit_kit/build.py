@@ -20,7 +20,20 @@ FACECAM = getattr(S, "FACECAM", None)
 PIP = getattr(S, "PIP", False)          # bulle face caméra sur les plans graphiques (16:9)
 SPLIT = getattr(S, "SPLIT", True)       # reel avec face caméra : graphique en haut, visage en bas
 CADRAGE = getattr(S, "CADRAGE", "50% 35%")   # où se trouve le visage dans la vidéo (object-position)
-STAGE_K = CW / 1920                     # échelle des plans 16:9 posés dans un reel
+STAGE_K = CW / 1920
+# Rendu 4K : RENDU = "4k" dans shots.py (ou "rendu": "4k" dans design.json). Les compositions sont déclarées en
+# 3840x2160 et tout le contenu (mis en page en 1920x1080) est agrandi x2 : Chrome redessine textes et formes en vectoriel.
+try: _DJR = json.loads((ROOT / "brand" / "design.json").read_text(encoding="utf8"))
+except Exception: _DJR = {}
+UHD = str(getattr(S, "RENDU", _DJR.get("rendu", ""))).lower() in ("4k", "uhd", "2160p")
+KUHD = 2 if UHD else 1
+OW, OH = CW * KUHD, CH * KUHD
+def uhd(doc):
+    if not UHD: return doc
+    doc = doc.replace(f'data-width="{CW}" data-height="{CH}"', f'data-width="{OW}" data-height="{OH}"', 1)
+    i = doc.index("</style>") + len("</style>"); j = doc.index("<script>", i)
+    return (doc[:i] + f'\n<div class="uhd" style="position:absolute;left:0;top:0;width:{CW}px;height:{CH}px;transform:scale({KUHD});transform-origin:0 0;overflow:hidden">'
+            + doc[i:j] + "</div>\n" + doc[j:])                     # échelle des plans 16:9 posés dans un reel
 from theme import Theme
 TH = Theme(ROOT)
 if not TH.found:
@@ -73,7 +86,7 @@ def _direction():
     if SHOTS[0]["t"] > 3: pb.append(f"le premier visuel arrive à {SHOTS[0]['t']:.1f} s : l'accroche doit montrer quelque chose dès la 1re seconde")
     if kinds[0] == "chapter": pb.append("ne pas ouvrir sur un carton de chapitre : ouvrir sur le résultat ou le problème")
     for a, b in zip(SHOTS, SHOTS[1:]):
-        if a["kind"] == b["kind"] and a["kind"] not in ("face", "screen", "full", "film", "path"):
+        if a["kind"] == b["kind"] and a["kind"] not in ("face", "screen", "full", "film", "path", "etapes") and not (a.get("titre_scene") and a.get("titre_scene") == b.get("titre_scene")):
             pb.append(f"deux plans {a['kind']} de suite ({a['at']!r} puis {b['at']!r}) : varier")
     for s in SHOTS:
         d = s["e"] - s["t"]; lim = 6.5 if s["kind"] == "face" else (9.0 if s["kind"] in ("screen", "full", "film", "term", "chat") else mh)
@@ -363,9 +376,28 @@ CSS += r'''
 .cc .ub, .cc .cl { font-size: 40px; } .cc .tool, .cc .tout { font-size: 31px; } .cc .cin { font-size: 34px; } .cc .cmsgs { left: 150px; right: 150px; } .cc .ub { max-width: 1000px; } .cc .att { font-size: 28px; }
 .mstamp { position: absolute; padding: 14px 34px; border: 6px solid #E5484D; border-radius: 14px; color: #E5484D; font: 900 64px "Montserrat"; text-transform: uppercase; transform: rotate(-8deg); background: rgba(255,255,255,.92); }
 '''
+def _hx(c): return "#%02X%02X%02X" % tuple(int(round(x)) for x in c)
+def _rgba(c, a): return f"rgba({int(c[0])},{int(c[1])},{int(c[2])},{a})"
 CSS += KIT_CSS + PRO_CSS
+if TH.fenetres == "creme":   # fenêtres claires arrondies, étiquette en pastille (style creme)
+    _ink, _ac, _bg = _hx(TH.ink), _hx(TH.ac), _hx(TH.bg)
+    CSS += f"""
+.term, .card, .skwin, .win, .doc {{ background: #FFFBF4 !important; border-radius: 30px !important; box-shadow: 0 34px 80px {_rgba(TH.ac, .22)}, 0 0 0 3px {_rgba(TH.ac, .38)} !important; }}
+.bar {{ background: transparent !important; border-bottom: 2px solid {_rgba(TH.ac, .18)}; }}
+.bar .lb {{ left: 118px !important; transform: none !important; background: #FFFFFF; color: {_ink} !important; border: 2px solid {_rgba(TH.ac, .35)};
+  border-radius: 999px; padding: 3px 18px 3px 36px; font: 700 21px "{TH.family(TH.font_body)}" !important; }}
+.bar .lb::before {{ content: ""; position: absolute; left: 14px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 4px; background: {_ac}; }}
+.term .body {{ color: {_ink} !important; }} .term .tl.cmd {{ color: {_ink} !important; }} .term .tl.out {{ color: {_rgba(TH.ink, .62)} !important; }}
+.term .tl.ok {{ color: #2B8A3E !important; }} .term .tl.err {{ color: #D9480F !important; }} .term .tl.cmd::before {{ color: {_ac} !important; }}
+"""
 CSS += r'''
 .trw, .camw { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.tprog { position: absolute; left: 60px; right: 60px; bottom: 40px; display: flex; align-items: center; gap: 22px; font: 600 26px "JetBrains Mono", monospace; }
+.tprog i { flex: 1; height: 14px; border-radius: 7px; background: rgba(127,127,127,.25); overflow: hidden; }
+.tprog b { display: block; height: 100%; background: repeating-linear-gradient(-45deg, #F2C200 0 14px, #E8B000 14px 28px); transform-origin: 0 50%; }
+.tprog em { font-style: normal; color: #F2C200; min-width: 90px; text-align: right; }
+.tsc { position: absolute; left: 0; right: 0; text-align: center; font: 900 72px/1.1 "Montserrat"; letter-spacing: -.02em; color: #1F1E1D; z-index: 3; }
+.tscw { position: absolute; inset: 0; transform: translateY(70px) scale(.86); transform-origin: 50% 100%; }
 .stage { position: absolute; left: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
 .facesplit { position: absolute; left: 0; width: 100%; overflow: hidden; border-top: 6px solid #F2C200; background: #000; }
 .pip { position: absolute; right: 60px; bottom: 60px; width: 300px; height: 300px; border-radius: 50%; overflow: hidden; border: 6px solid #F2C200; box-shadow: 0 20px 60px rgba(0,0,0,.6); background: #000; }
@@ -425,8 +457,6 @@ def vid(i, src, t0, start, dur, mstart=0.0, extra=""):
 
 LIVE = getattr(S, "LIVE", None)   # optional live clip used by "screen live=True", "mocksite", "ref3d"
 
-def _hx(c): return "#%02X%02X%02X" % tuple(int(round(x)) for x in c)
-def _rgba(c, a): return f"rgba({int(c[0])},{int(c[1])},{int(c[2])},{a})"
 import base64 as _b64
 GRAIN = "url(data:image/svg+xml;base64," + _b64.b64encode(
     b"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' "
@@ -483,6 +513,26 @@ def bg_fx(dur):
               f'<g stroke="{_rgba(ac, .16)}" stroke-width="1.5">{lines}</g><g fill="{_rgba(ac, .55)}">{dots}</g></svg>')
         js.append(f'tl.to("#bgp",{{x:{-CW * .04:.0f},y:{-CH * .03:.0f},rotation:1.5,duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
         blob(9, ac, .14 * (.55 if light else 1), CW * .5 - big * .4, CH * .5 - big * .4, big * .8, big * .05, big * .03)
+    if f == "fleurs":   # fleurs en relief (ombrage par dégradé) + anneaux fins, qui flottent et tournent lentement
+        import math as _m
+        def flower(cx, cy, r, c1, c2, i):
+            # 10 pétales ovales en dégradé (clair au centre, soutenu au bord) + cœur plus foncé : fleur en relief, douce
+            pet = "".join(f'<ellipse cx="50" cy="25" rx="12.5" ry="23" fill="url(#fp{i})" transform="rotate({k * 36} 50 50)"/>' for k in range(10))
+            return (f'<svg id="bgfl{i}" viewBox="0 0 100 100" style="position:absolute;left:{cx - r:.0f}px;top:{cy - r:.0f}px;width:{2 * r:.0f}px;height:{2 * r:.0f}px;opacity:.92;'
+                    f'filter:drop-shadow(0 {r * .08:.0f}px {r * .12:.0f}px {_rgba(c2, .28)})"><defs>'
+                    f'<radialGradient id="fp{i}" cx="50" cy="50" r="50" gradientUnits="userSpaceOnUse">'
+                    f'<stop offset=".25" stop-color="{_hx(tuple(min(255, v + 60) for v in c1))}"/><stop offset=".7" stop-color="{_hx(c1)}"/>'
+                    f'<stop offset="1" stop-color="{_hx(c2)}"/></radialGradient>'
+                    f'<radialGradient id="fc{i}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="{_hx(c1)}"/><stop offset="1" stop-color="{_hx(c2)}"/></radialGradient>'
+                    f'</defs>{pet}<circle cx="50" cy="50" r="15" fill="url(#fc{i})"/></svg>')
+        spots = [(.05, .12, .055), (.95, .2, .07), (.12, .92, .08), (.88, .9, .065), (.03, .55, .045), (.98, .58, .045), (.6, .97, .04)]
+        for i, (x, y, rr) in enumerate(spots):
+            h += flower(CW * x, CH * y, big * rr, a2, ac, i)
+            js.append(f'tl.to("#bgfl{i}",{{rotation:{(-1) ** i * 25},y:{(-1) ** i * 18},duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
+        for i, (x, y, rr) in enumerate([(.25, .3, .12), (.72, .62, .16), (.5, .85, .09), (.88, .35, .07)]):
+            h += (f'<div id="bgri{i}" style="position:absolute;left:{CW * x - big * rr:.0f}px;top:{CH * y - big * rr:.0f}px;width:{2 * big * rr:.0f}px;'
+                  f'height:{2 * big * rr:.0f}px;border-radius:50%;border:3px solid {_rgba(ac, .16)}"></div>')
+            js.append(f'tl.to("#bgri{i}",{{scale:1.08,duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
     if f != "aucun":
         h += f'<div style="position:absolute;inset:0;background:{GRAIN};opacity:{.05 if light else .07};mix-blend-mode:{"multiply" if light else "screen"}"></div>'
         h += f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,{_rgba((0, 0, 0), .10 if light else .45)} 100%)"></div>'
@@ -670,7 +720,15 @@ def build(s, k, t0):
         # la fenêtre s'adapte au contenu : jamais de grand vide, toujours au-dessus de la zone des sous-titres
         nl = sum(5 if typ == "wall" else 1 for typ, _, _ in s["lines"])
         th_ = s.get("h", max(420, min(820, 56 + 100 + nl * 84))); ty_ = max(60, round((900 - th_) / 2))
-        h = f'<div class="term{" light" if s.get("light") else ""}" id="{I("c")}" style="top:{ty_}px;height:{th_}px"><div class="bar"><i></i><i></i><i></i><span class="lb">{H.escape(s["title"])}</span></div><div class="body">{body}</div></div>'
+        if s.get("progression"):   # ("Construction", 82, "mot") : barre qui se remplit jusqu'au mot
+            plab, ppc, pcue = (list(s["progression"]) + [None])[:3]; pat = W(pcue, t + 1.2) if pcue else t + 1.2
+            body += f'<div class="tprog"><span>{H.escape(plab)}</span><i><b id="{I("pb")}"></b></i><em id="{I("pp")}">0 %</em></div>'
+            js.append(f'gsap.set("#{I("pb")}",{{scaleX:0}});tl.to("#{I("pb")}",{{scaleX:{ppc / 100:.3f},duration:{max(.5, pat - t - .3):.2f},ease:"power1.inOut"}},{P(t + .3)});')
+            js.append(_count_js(lambda n, b=I("pp"): b, "n", 0, float(ppc), R(pat), max(.5, pat - t - .3), 0, "", " %"))
+            th_ = max(th_, 56 + 100 + nl * 84 + 90); ty_ = max(60, round((900 - th_) / 2))
+        tint = {"rouge": "#FFE3DE", "vert": "#E3F6E6"}.get(s.get("teinte"))
+        tstyle = f";background:{tint} !important" if tint else ""
+        h = f'<div class="term{" light" if s.get("light") else ""}" id="{I("c")}" style="top:{ty_}px;height:{th_}px{tstyle}"><div class="bar"><i></i><i></i><i></i><span class="lb">{H.escape(s["title"])}</span></div><div class="body">{body}</div></div>'
         js.append(f'tl.fromTo("#{I("c")}",{{y:50,opacity:0}},{{y:0,opacity:1,duration:.35,ease:"expo.out"}},{P(t)});')
     elif kind == "card":
         no, nm, sub = REPOS[s["n"]]
@@ -801,6 +859,13 @@ def build(s, k, t0):
         h, more = NEW[kind](s, t, e, d, I, W, P, R, fx, t0); js += more
     else:
         raise SystemExit("unknown kind " + kind)
+    if s.get("titre_scene") and kind not in ("face", "full"):
+        same = k > 0 and SHOTS[k - 1].get("titre_scene") == s["titre_scene"]   # même titre que le plan d'avant : il reste en place
+        ty0 = 150 if VERT else 46
+        h = (f'<div class="tsc" id="{I("ts")}" style="top:{ty0}px">{H.escape(s["titre_scene"])}</div>'
+             f'<div class="tscw">{h}</div>')
+        if not same:
+            js.append(f'tl.fromTo("#{I("ts")}",{{opacity:0,y:-24}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{R(t + .02):.3f});')
     graph = kind not in ("face", "full") and not (VERT and kind == "words")   # en reel, les gros mots sont posés en natif
     if VERT and graph:
         # plan 16:9 posé dans le reel ; avec face caméra, le visage occupe le bas
@@ -869,7 +934,7 @@ for si, (ph, name) in enumerate(SECTIONS):
 </div>
 </template>
 '''
-    (P / "compositions" / f"{name}.html").write_text(TH.apply(doc), encoding="utf8")
+    (P / "compositions" / f"{name}.html").write_text(TH.apply(uhd(doc)), encoding="utf8")
     hosts.append((name, round(t0, 3), round(t1 - t0, 3)))
 
 VOL = {"whoosh": ("whoosh", .14, .4), "pop": ("pop", .1, .3), "typing_short": ("typing", .07, .8), "ding_sparkle": ("ding", .1, .7),
@@ -995,7 +1060,7 @@ def overlay(off, end):
 </div>
 </template>
 """
-    (P / "compositions" / "overlay.html").write_text(TH.apply(doc), encoding="utf8")
+    (P / "compositions" / "overlay.html").write_text(TH.apply(uhd(doc)), encoding="utf8")
     return bool(hh)
 HAS_OVERLAY = overlay(a_ if ONLY else 0, END)
 END_MAIN = END   # le calque sous-titres / progression / logo s'arrête avant l'écran de fin
@@ -1055,7 +1120,7 @@ if FIN and not ONLY:
 </div>
 </template>
 '''
-    (P / "compositions" / "fin.html").write_text(TH.apply(docf), encoding="utf8")
+    (P / "compositions" / "fin.html").write_text(TH.apply(uhd(docf)), encoding="utf8")
     hosts.append(("fin", round(T0F, 3), round(FIN, 3)))
     for at_, key_ in ((T0F + .12, "whoosh"), (T0F + .7, "ding_sparkle")):
         if key_ in HAVE: _, v_, d_ = VOL[key_]; sfx.append((round(at_, 3), HAVE[key_], v_, d_))
@@ -1076,16 +1141,16 @@ root = f'''<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width={CW}, height={CH}" />
+    <meta name="viewport" content="width={OW}, height={OH}" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     {TH.font_css(P)}
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ margin: 0; width: {CW}px; height: {CH}px; overflow: hidden; background: #F5F4EE; }}
+      html, body {{ margin: 0; width: {OW}px; height: {OH}px; overflow: hidden; background: #F5F4EE; }}
     </style>
   </head>
   <body>
-    <div id="main" data-composition-id="main" data-start="0" data-duration="{END:.3f}" data-width="{CW}" data-height="{CH}">
+    <div id="main" data-composition-id="main" data-start="0" data-duration="{END:.3f}" data-width="{OW}" data-height="{OH}">
 ''' + "\n".join(f'      <div id="{n}-host" class="clip" data-composition-src="compositions/{n}.html" data-composition-id="{n}" data-start="{a}" data-duration="{d}" data-track-index="1" data-track-kind="graphics"></div>' for n, a, d in hosts) + (f'''
       <div id="overlay-host" class="clip" data-composition-src="compositions/overlay.html" data-composition-id="overlay" data-start="0" data-duration="{END_MAIN:.3f}" data-track-index="5" data-track-kind="graphics"></div>''' if HAS_OVERLAY else "") + f'''
       <audio id="vo" class="clip" src="assets/{VOICE}" data-start="0" data-duration="{(END if ONLY else VOICE_END + .3):.3f}" data-media-start="{(a_ if ONLY else 0):.3f}" data-track-index="20" data-volume="1"></audio>{MUSIC_TAG}
