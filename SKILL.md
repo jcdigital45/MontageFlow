@@ -15,6 +15,7 @@ Le créateur donne sa voix off **ou sa vidéo face caméra** et ses fichiers, et
 | Écrire ou resserrer un script, couper la voix off | `references/script-et-audio.md` |
 | Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/direction-artistique.md` + `references/exemple-shots.py` + `references/exemple-fil-rouge.py` + `references/types-de-plans.md` |
 | Rythme, raccords, musique, face caméra | `references/rythme-et-montage.md` |
+| Long enregistrement brut (tutoriel d'écran, voix enregistrée à part, erreurs et silences à couper) | `references/tutoriel-long.md` |
 | Un plan qui « fait cheap », robotique, trop lent ; écrire un nouveau type de plan | `references/principes-animation.md` |
 
 ## Dossier de travail
@@ -58,7 +59,9 @@ Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur
 2. Lire le script et demander ce qui n'est pas clair (quel écran une phrase désigne, quel fichier, quel texte). Toujours avec des options.
 3. **GIF et b-roll :** demander explicitement si le créateur veut des GIF ou du b-roll sur les chutes et les ambiances. Soit il dépose ses fichiers dans `assets/`, soit tu proposes de chercher des clips libres de droits (seulement avec son accord). Rassembler le reste : captures, enregistrements d'écran, logos.
 
-### Trois types de vidéos
+### Quatre types de vidéos
+Un **enregistrement d'écran brut et long** (tutoriel) passe d'abord par le dérushage (`references/tutoriel-long.md`) : synchro de la bonne voix, coupe des silences, hésitations et prises ratées, accélération des temps morts ; puis montage avec `BASE = "ecran_derushe.mp4"` et `MODE = "tutoriel"`.
+
 | Le créateur a… | Base du montage | Format |
 |---|---|---|
 | une **voix off** seule | les visuels se suivent sur sa voix | `FORMAT = "16:9"` ou `"9:16"` |

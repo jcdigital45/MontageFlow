@@ -16,7 +16,10 @@ FORMAT = getattr(S, "FORMAT", "16:9").replace(" ", "")
 VERT = FORMAT == "9:16"
 CW, CH = (1080, 1920) if VERT else (1920, 1080)
 # Face caméra : vidéo de base déjà coupée comme la voix (scripts/facecam.py), chemin dans assets/
-FACECAM = getattr(S, "FACECAM", None)
+FACECAM = getattr(S, "FACECAM", None) or getattr(S, "BASE", None)   # BASE : enregistrement d'écran dérushé (tutoriel)
+MODE = getattr(S, "MODE", "")   # "tutoriel" : vidéo longue sur base d'écran, règles de rythme adaptées
+for _s in S.SHOTS:   # plan « base » = l'écran (ou la vidéo de base) plein cadre ; même moteur que « face »
+    if _s.get("kind") == "base": _s["kind"] = "face"; _s["_base"] = True
 PIP = getattr(S, "PIP", False)          # bulle face caméra sur les plans graphiques (16:9)
 SPLIT = getattr(S, "SPLIT", True)       # reel avec face caméra : graphique en haut, visage en bas
 CADRAGE = getattr(S, "CADRAGE", "50% 35%")   # où se trouve le visage dans la vidéo (object-position)
@@ -97,6 +100,25 @@ def _direction():
         if len(graph) >= 8 and c / len(graph) > .3: pb.append(f"{k} représente {c}/{len(graph)} plans graphiques : max 30 %")
     if cnt.get("words", 0) > max(2, round(dur / 40)): pb.append(f"{cnt['words']} écrans de gros mots : c'est trop, les garder pour 3-4 moments forts")
     if cnt.get("chips", 0) > max(2, round(dur / 45)): pb.append(f"{cnt['chips']} plans chips : remplacer une partie par cards, flow, compare, receipt…")
+    if MODE == "tutoriel":   # vidéo longue sur base d'écran : pas la densité d'une vidéo motion design
+        pb = [x for x in pb if not x.startswith(("seulement", "deux plans", "le premier visuel"))]
+        pb = [x for x in pb if " plans graphiques : max 30 %" not in x and "écrans de gros mots" not in x and "plans chips" not in x]
+        pb = [x for x in pb if not (x.startswith("plan face") and "tient" in x)]
+        run, ra = 0.0, None
+        for s in SHOTS:
+            plain_ = s["kind"] == "face" and not (s.get("zone") or s.get("cadre") or s.get("infos") or s.get("texte") or s.get("zoom_at") or s.get("titre"))
+            if plain_:
+                run += s["e"] - s["t"]; ra = ra or s["at"]
+                if run > 45: pb.append(f"{run:.0f} s d'écran sans rien de nouveau à partir de {ra!r} : un zoom (zone=), un cadre (cadre=) ou une info"); run = -1e9
+            else: run, ra = 0.0, None
+        n_ch = sum(1 for s in SHOTS if s["kind"] == "chapter")
+        if dur > 300 and n_ch < dur / 600: pb.append(f"seulement {n_ch} chapitre(s) pour {dur / 60:.0f} min : un carton chapter à chaque grande étape")
+        rate = n / max(dur, 1) * 60
+        score = max(0, 100 - 9 * len(pb))
+        print(f"Direction artistique (tutoriel) : {score}/100 ({n} plans, {rate:.1f} changements/min)")
+        for x in pb[:14]: print("  ✗ " + x)
+        if score < 75: print("  → À CORRIGER dans shots.py avant de montrer le storyboard.")
+        return
     if FACECAM:   # rythme face caméra (talking-head-b-roll) : on rencontre la personne, on la quitte, jamais de diaporama
         if kinds[0] != "face": pb.append("en face caméra, ouvrir sur le visage (le spectateur doit rencontrer la personne)")
         if kinds[-1] not in ("face", "subscribe"): pb.append("en face caméra, finir sur le visage ou l'appel à l'action")
@@ -405,6 +427,7 @@ CSS += r'''
 .lth i { width: 10px; border-radius: 5px; background: #F2C200; display: block; }
 .lth b { display: block; font: 900 58px/1.05 "Montserrat"; color: #F4F4F2; text-transform: uppercase; letter-spacing: -.02em; }
 .lth span { display: block; margin-top: 8px; font: 600 34px "Montserrat"; color: #F2C200; }
+.tcad { position: absolute; border-radius: 18px; box-shadow: 0 0 0 9999px rgba(0,0,0,.45), 0 0 0 6px #F2C200, 0 0 30px 6px rgba(242,194,0,.45); }
 .finf { position: absolute; padding: 34px 40px; border-radius: 28px; background: rgba(14,15,20,.82); border: 2px solid rgba(255,255,255,.08); box-shadow: 0 30px 80px rgba(0,0,0,.45); color: #FEFEFE; }
 .finf .fk { display: block; font: 900 68px/1.05 "Montserrat"; text-transform: uppercase; letter-spacing: -.02em; color: #F2C200; }
 .finf .fn { display: block; font: 900 120px/1 "Montserrat"; letter-spacing: -.03em; color: #F2C200; }
@@ -813,6 +836,22 @@ def build(s, k, t0):
         cad = s.get("cadrage", CADRAGE); z = float(s.get("zoom", 1.0))
         h = (f'<div class="facev" id="{I("c")}" style="position:absolute;inset:0;overflow:hidden;background:#000">'
              + vid(I("v"), FACECAM, t0, t, d, t, f' style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{cad};transform-origin:{cad}"') + '</div>')
+        if s.get("zone"):   # tutoriel : zoom sur une zone précise de l'écran (x, y, l, h en 1920x1080) sur un mot, retour sur un autre
+            zx, zy, zw, zh = s["zone"]; sc = min(.9 * CW / zw, .9 * CH / zh, s.get("zoom_max", 2.6)); sc = max(sc, 1.05)
+            cx, cy = zx + zw / 2, zy + zh / 2
+            tx = min(0, max(CW - CW * sc, CW / 2 - sc * cx)); ty = min(0, max(CH - CH * sc, CH / 2 - sc * cy))
+            za = W(s.get("zone_at"), t + .3)
+            js.append(f'gsap.set("#{I("v")}",{{transformOrigin:"0 0"}});tl.to("#{I("v")}",{{scale:{sc:.3f},x:{tx:.0f},y:{ty:.0f},duration:.7,ease:"power3.inOut"}},{R(za):.3f});')
+            fx(za, "whoosh")
+            if s.get("dezoom_at"):
+                da = W(s["dezoom_at"], e - .8)
+                js.append(f'tl.to("#{I("v")}",{{scale:1,x:0,y:0,duration:.6,ease:"power3.inOut"}},{R(da):.3f});')
+        if s.get("cadre"):   # tutoriel : cadre lumineux autour d'un bouton / d'une zone, le reste s'assombrit
+            fxx, fyy, fww, fhh = s["cadre"]; ca = W(s.get("cadre_at"), t + .4)
+            h += (f'<div class="tcad" id="{I("cd")}" style="left:{fxx - 10}px;top:{fyy - 10}px;width:{fww + 20}px;height:{fhh + 20}px"></div>')
+            js.append(f'gsap.set("#{I("cd")}",{{opacity:0}});tl.fromTo("#{I("cd")}",{{opacity:0,scale:1.25}},{{opacity:1,scale:1,duration:.35,ease:"back.out(2)"}},{R(ca):.3f});'
+                      f'tl.to("#{I("cd")}",{{boxShadow:"0 0 0 9999px rgba(0,0,0,.45), 0 0 0 6px #F2C200, 0 0 40px 10px rgba(242,194,0,.6)",duration:.3,yoyo:true,repeat:1}},{R(ca + .35):.3f});')
+            fx(ca, "click")
         if s.get("zoom_at"):   # punch-in sur le mot
             za = W(s["zoom_at"], t + .5)
             js.append(f'gsap.set("#{I("v")}",{{scale:1}});tl.to("#{I("v")}",{{scale:{max(z, 1.15):.3f},duration:.35,ease:"expo.out"}},{P(za)});')

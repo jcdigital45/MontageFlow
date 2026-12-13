@@ -21,6 +21,7 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 - **Direction artistique contrôlée** : chaque montage reçoit une note sur 100 (rythme, variété, synchro des animations, règles du face caméra) et l'agent corrige tout seul avant de te montrer le storyboard.
 - **Des vidéos qui racontent une histoire** : objets « fil rouge » qui reviennent et évoluent (terminal, cartes d'étapes), titres de scène, badges massifs, et scènes codées sur mesure quand aucun plan tout fait ne colle.
 - **Rendu 4K** en option.
+- **Dérushage des longs tutoriels** : ta voix du téléphone calée sur l'enregistrement d'écran (au centième, glissement d'horloge corrigé), silences, « euh », bégaiements et prises ratées coupés (la dernière prise est gardée), temps morts accélérés, avec un rapport à relire avant d'appliquer. Puis zooms sur une zone, cadres lumineux et chapitres sur ton écran.
 - **Graphiques animés** : compteurs, donuts, courbes, classements ; la valeur finale tombe pile sur le mot prononcé.
 - **Face caméra pro** : visage seul, infos à côté du visage (mot-clé, chiffre, liste, logo) ou plein écran graphique, avec les règles de rythme des monteurs.
 - **Musique** : tempo détecté, coupes calées sur le rythme, musique baissée automatiquement sous ta voix.
