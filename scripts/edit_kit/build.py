@@ -40,8 +40,8 @@ def uhd(doc):
 from theme import Theme
 TH = Theme(ROOT)
 if not TH.found:
-    print("Pas encore de brand/design.json : montage avec le style pro « nuit » de MontageFlow.\n"
-          "Pour ton propre look, dis : crée mon design system (ou choisis un style : nuit, neon, editorial, pop, afro, minimal).", file=sys.stderr)
+    print("Pas encore de brand/design.json : montage avec le style studio « halo » de MontageFlow.\n"
+          "Pour ton propre look, dis : crée mon design system (ou choisis un style : halo, studio, ciel, nuit, creme, neon, editorial, pop, afro, minimal).", file=sys.stderr)
 REPOS = getattr(S, "REPOS", [])            # map items: [(no, name, sub), ...] for the blurred map ("hub") and topic cards ("card")
 SKILLS = getattr(S, "SKILLS", []); KEEP = getattr(S, "KEEP", []); LOADS = getattr(S, "LOADS", [])
 HUBLABEL = getattr(S, "HUBLABEL", "")
@@ -50,6 +50,8 @@ HUBXY = getattr(S, "HUBXY", None) or [(round(960 + 560 * math.sin(2 * math.pi * 
 from kinds import KIT_CSS, NEW
 from kinds_pro import PRO, PRO_CSS, _count_js
 NEW.update(PRO)
+import kinds_studio as KS
+NEW.update(KS.STUDIO); KS.TH = TH; KS.FW, KS.FH = CW, CH
 import unicodedata
 def _plain(x): return "".join(c for c in unicodedata.normalize("NFD", x.lower()) if unicodedata.category(c) != "Mn")
 NUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "ten": "10", "twenty": "20", "thirty": "30",
@@ -88,15 +90,28 @@ def _direction():
     graph = [k for k in kinds if k != "face"]; gc = collections.Counter(graph)
     if SHOTS[0]["t"] > 3: pb.append(f"le premier visuel arrive à {SHOTS[0]['t']:.1f} s : l'accroche doit montrer quelque chose dès la 1re seconde")
     if kinds[0] == "chapter": pb.append("ne pas ouvrir sur un carton de chapitre : ouvrir sur le résultat ou le problème")
-    for a, b in zip(SHOTS, SHOTS[1:]):
+    STUDIO_ = TH.trans == "continu"   # styles studio : la phrase mot à mot EST le style, les scènes à étapes durent plus longtemps
+    MULTI = ("cubes", "blocs", "cartes", "calendrier", "arc", "capture3d", "chiffre", "horloge")
+    for a, b, c in zip(SHOTS, SHOTS[1:], SHOTS[2:] + [None]):
+        if STUDIO_ and a["kind"] == b["kind"] == "phrase":
+            if c and c["kind"] == "phrase": pb.append(f"trois plans phrase de suite à partir de {a['at']!r} : glisser une scène (chiffre, cartes, capture…)")
+            continue
         if a["kind"] == b["kind"] and a["kind"] not in ("face", "screen", "full", "film", "path", "etapes") and not (a.get("titre_scene") and a.get("titre_scene") == b.get("titre_scene")):
             pb.append(f"deux plans {a['kind']} de suite ({a['at']!r} puis {b['at']!r}) : varier")
     for s in SHOTS:
-        d = s["e"] - s["t"]; lim = 6.5 if s["kind"] == "face" else (9.0 if s["kind"] in ("screen", "full", "film", "term", "chat") else mh)
+        d = s["e"] - s["t"]; lim = 7.5 if (STUDIO_ and s["kind"] in MULTI) else 6.5 if s["kind"] == "face" else (9.0 if s["kind"] in ("screen", "full", "film", "term", "chat") else mh)
         if d > lim + .3 and s is not SHOTS[-1]: pb.append(f"plan {s['kind']} {s['at']!r} tient {d:.1f} s (max {lim:.1f} s) : le couper en deux ou ajouter un changement")
     need = 4 if dur < 30 else (6 if dur < 90 else 9)
     if len(gc) < need: pb.append(f"seulement {len(gc)} types de plans graphiques ({', '.join(sorted(gc))}) pour {dur:.0f} s : viser au moins {need} (voir references/direction-artistique.md)")
+    if STUDIO_:
+        ph = [s for s in SHOTS if s["kind"] == "phrase"]
+        for s in ph:
+            tx = s.get("texte") or " ".join(w["w"] for w in s.get("w", []))
+            if len(tx.split()) > 10: pb.append(f"phrase {s['at']!r} : {len(tx.split())} mots à l'écran, une idée à la fois (10 max, le reste en sous= ou au plan suivant)")
+        if ph and sum(1 for s in ph if "*" in (s.get("texte") or "") or s.get("cle")) < len(ph) / 2:
+            pb.append("moins d'une phrase sur deux a un mot-clé (*mot*) : c'est lui qui donne le style")
     for k, c in gc.items():
+        if STUDIO_ and k == "phrase" and c / max(1, len(graph)) <= .5: continue
         if len(graph) >= 8 and c / len(graph) > .3: pb.append(f"{k} représente {c}/{len(graph)} plans graphiques : max 30 %")
     if cnt.get("words", 0) > max(2, round(dur / 40)): pb.append(f"{cnt['words']} écrans de gros mots : c'est trop, les garder pour 3-4 moments forts")
     if cnt.get("chips", 0) > max(2, round(dur / 45)): pb.append(f"{cnt['chips']} plans chips : remplacer une partie par cards, flow, compare, receipt…")
@@ -400,7 +415,7 @@ CSS += r'''
 '''
 def _hx(c): return "#%02X%02X%02X" % tuple(int(round(x)) for x in c)
 def _rgba(c, a): return f"rgba({int(c[0])},{int(c[1])},{int(c[2])},{a})"
-CSS += KIT_CSS + PRO_CSS
+CSS += KIT_CSS + PRO_CSS + KS.STUDIO_CSS
 if TH.fenetres == "creme":   # fenêtres claires arrondies, étiquette en pastille (style creme)
     _ink, _ac, _bg = _hx(TH.ink), _hx(TH.ac), _hx(TH.bg)
     CSS += f"""
@@ -556,6 +571,23 @@ def bg_fx(dur):
             h += (f'<div id="bgri{i}" style="position:absolute;left:{CW * x - big * rr:.0f}px;top:{CH * y - big * rr:.0f}px;width:{2 * big * rr:.0f}px;'
                   f'height:{2 * big * rr:.0f}px;border-radius:50%;border:3px solid {_rgba(ac, .16)}"></div>')
             js.append(f'tl.to("#bgri{i}",{{scale:1.08,duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
+    if f == "studio":   # papier crème uni, lumière douce venant du haut, coins à peine assombris
+        h += (f'<div id="bgst" style="position:absolute;left:-20%;right:-20%;top:-45%;height:110%;'
+              f'background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)"></div>')
+        js.append(f'tl.to("#bgst",{{x:{CW * .06:.0f},duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
+    if f == "halo":     # nuit profonde + grand halo lumineux qui monte du bas de l'écran (lueur d'horizon)
+        w_ = CW * 1.5
+        h += (f'<div id="bgha" style="position:absolute;left:{(CW - w_) / 2:.0f}px;top:{CH * .5:.0f}px;width:{w_:.0f}px;height:{w_ * .62:.0f}px;border-radius:50%;'
+              f'background:radial-gradient(ellipse 50% 50% at 50% 50%,{_rgba(ac, .0)} 52%,{_rgba(ac, .95)} 60%,{_rgba(ac, .45)} 66%,{_rgba(ac, .12)} 76%,{_rgba(ac, 0)} 88%);'
+              f'filter:blur({round(big * .025)}px)"></div>'
+              f'<div id="bghb" style="position:absolute;left:{(CW - w_ * 1.2) / 2:.0f}px;top:{CH * .35:.0f}px;width:{w_ * 1.2:.0f}px;height:{CH * 1.3:.0f}px;'
+              f'background:radial-gradient(ellipse 50% 45% at 50% 75%,{_rgba(ac, .35)},{_rgba(ac, 0)} 70%)"></div>')
+        js.append(f'tl.fromTo("#bgha",{{scale:1,opacity:.9}},{{scale:1.06,opacity:1,duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
+        js.append(f'tl.fromTo("#bghb",{{opacity:.7}},{{opacity:1,duration:{max(dur / 2, 1):.2f},yoyo:true,repeat:1,ease:"sine.inOut"}},0);')
+    if f == "ciel":     # blanc lumineux, voile bleu doux qui remonte du coin bas droit
+        h += (f'<div id="bgci" style="position:absolute;left:{CW * .1:.0f}px;top:{CH * .35:.0f}px;width:{CW * 1.3:.0f}px;height:{CH * 1.2:.0f}px;border-radius:50%;'
+              f'background:radial-gradient(ellipse 50% 50% at 60% 60%,{_rgba(ac, .30)},{_rgba(ac, .12)} 45%,{_rgba(ac, 0)} 72%);filter:blur({round(big * .03)}px)"></div>')
+        js.append(f'tl.to("#bgci",{{x:{-CW * .08:.0f},y:{-CH * .04:.0f},duration:{max(dur, 1):.2f},ease:"sine.inOut"}},0);')
     if f != "aucun":
         h += f'<div style="position:absolute;inset:0;background:{GRAIN};opacity:{.05 if light else .07};mix-blend-mode:{"multiply" if light else "screen"}"></div>'
         h += f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,{_rgba((0, 0, 0), .10 if light else .45)} 100%)"></div>'
@@ -918,7 +950,7 @@ def build(s, k, t0):
              f'<div class="tscw">{h}</div>')
         if not same:
             js.append(f'tl.fromTo("#{I("ts")}",{{opacity:0,y:-24}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{R(t + .02):.3f});')
-    graph = kind not in ("face", "full") and not (VERT and kind == "words")   # en reel, les gros mots sont posés en natif
+    graph = kind not in ("face", "full") and not (VERT and kind in ("words", "phrase", "chiffre", "fin"))   # en reel, les gros mots sont posés en natif
     if VERT and graph:
         # plan 16:9 posé dans le reel ; avec face caméra, le visage occupe le bas
         sh = round(1080 * STAGE_K)
@@ -936,12 +968,21 @@ def build(s, k, t0):
     OUT_D = .16
     hold = e + (OUT_D + .02 if nxt_tr != "coupe" else 0)   # le plan sortant s'efface vite (flou + fondu) pendant que le suivant entre
     js.insert(0, f'gsap.set("#{I("")}",{{opacity:0}});tl.set("#{I("")}",{{opacity:1}},{R(t):.3f});tl.set("#{I("")}",{{opacity:0}},{R(hold):.3f});')
+    nxt = SHOTS[k + 1] if k + 1 < len(SHOTS) else None
+    if nxt is not None and nxt.get("suite"):   # le plan suivant se pose PAR-DESSUS celui-ci, qui reste et se range (scène continue)
+        hold = nxt["e"]; sv = nxt["suite"] if isinstance(nxt["suite"], dict) else {"scale": .55, "y": 300, "opacity": .35}
+        js[0] = f'gsap.set("#{I("")}",{{opacity:0}});tl.set("#{I("")}",{{opacity:1}},{R(t):.3f});tl.set("#{I("")}",{{opacity:0}},{R(hold):.3f});'
+        js.append(f'tl.to("#{I("tr")}",{{{",".join(f"{a_}:{v_}" for a_, v_ in sv.items())},duration:.55,ease:"power3.inOut"}},{R(nxt["t"]):.3f});')
+        nxt_tr = "coupe"
+    if s.get("suite"): tr = "continu"
     FROM = {"zoom": "{scale:1.1,opacity:0,filter:'blur(10px)'}", "flou": "{opacity:0,filter:'blur(22px)'}",
-            "glisse": f"{{x:{round(CW * .07)},opacity:0}}"}.get(tr)
+            "glisse": f"{{x:{round(CW * .07)},opacity:0}}", "continu": "{y:26,opacity:0,filter:'blur(6px)'}"}.get(tr)
     if FROM:
-        TO = "{scale:1,x:0,opacity:1,filter:'blur(0px)',duration:%.2f,ease:'power3.out'}" % TRANS_D
+        TO = "{scale:1,x:0,y:0,opacity:1,filter:'blur(0px)',duration:%.2f,ease:'power3.out'}" % TRANS_D
         js.append(f'tl.fromTo("#{I("tr")}",{FROM},{TO},{R(t + .05):.3f});')
-    if nxt_tr != "coupe" and hold > e:
+    if nxt_tr == "continu" and hold > e:   # enchaînement continu : l'ancien plan monte et s'efface pendant que le suivant arrive
+        js.append(f'tl.to("#{I("tr")}",{{opacity:0,y:-26,filter:"blur(6px)",duration:{OUT_D + .06:.2f},ease:"power2.in"}},{R(e):.3f});')
+    elif nxt_tr != "coupe" and hold > e:
         js.append(f'tl.to("#{I("tr")}",{{opacity:0,scale:.97,filter:"blur(8px)",duration:{OUT_D},ease:"power2.in"}},{R(e):.3f});')
     if kind != "face" and s.get("camera", True):   # léger mouvement de caméra : rien n'est jamais figé
         js.append(f'tl.fromTo("#{I("cam")}",{{scale:1}},{{scale:1.035,duration:{max(hold - t, .2):.2f},ease:"none"}},{R(t):.3f});')
@@ -1041,7 +1082,7 @@ if ONLY:
 # ---------- calque du dessus : sous-titres animés mot à mot, barre de progression, logo
 def overlay(off, end):
     hh, jj = [], []
-    SUBS = getattr(S, "SOUS_TITRES", TH.subs)
+    SUBS = getattr(S, "SOUS_TITRES", TH.subs if (TH.subs or not FACECAM or "sous_titres_actifs" in TH.user) else True)   # face caméra : sous-titres même en style studio
     if SUBS:
         mx = getattr(S, "SOUS_TITRES_MAX", 20 if VERT else 28)
         quiet = [(s["t"], s["e"]) for s in SHOTS if s["kind"] in ("words", "strike2", "chapter", "subscribe", "filmstrip", "webvideo") or s.get("texte")]

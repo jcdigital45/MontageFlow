@@ -14,7 +14,8 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 | **5** | **Il apprend** | Chaque remarque (*« pas de texte sur le b-roll »*) devient une règle datée : le montage suivant l'applique déjà. |
 
 ## Un rendu motion design pro, automatiquement
-- **7 styles prêts à l'emploi** : nuit, creme, neon, editorial, pop, afro, minimal, avec fonds animés (lumières, grille néon, papier, formes, motif africain), grain et vignette.
+- **Styles studio (nouveau)** : `halo` (nuit + halo lumineux, par défaut), `studio` (crème + serif italique), `ciel` (blanc + bleu). Une idée à la fois en très grand, le texte qui s'écrit **mot par mot au rythme de ta voix** avec son mot-clé dans une autre police, des captures posées en 3D, des miniatures en arc, des blocs et des cubes 3D, des chiffres à rouleaux, des enchaînements continus sans coupe franche et ta signature de fin « On commence ».
+- **10 styles prêts à l'emploi** : halo, studio, ciel, nuit, creme, neon, editorial, pop, afro, minimal, avec fonds animés (lumières, grille néon, papier, formes, motif africain), grain et vignette.
 - **Sous-titres animés incrustés** mot à mot, le mot prononcé s'allume (3 styles : pop, boîte, souligné).
 - **Transitions** entre chaque plan (zoom, flou, glissé), léger mouvement de caméra, barre de progression, ton logo en filigrane.
 - **Plus de 35 types de plans animés** : jauges, barres, tickets, comparatifs, cartes, feuilles de route, schémas, chats, terminaux, faux écrans…
@@ -26,7 +27,7 @@ MontageFlow est un skill pour agents IA (Google Antigravity, Claude, Claude Code
 - **Face caméra pro** : visage seul, infos à côté du visage (mot-clé, chiffre, liste, logo) ou plein écran graphique, avec les règles de rythme des monteurs.
 - **Musique** : tempo détecté, coupes calées sur le rythme, musique baissée automatiquement sous ta voix.
 - **Écran de fin YouTube** : ton logo animé, le nom de ta chaîne et les zones pour les vidéos suggérées.
-- **Polices pro intégrées** (Montserrat, Inter, Space Grotesk, Archivo, Poppins, JetBrains Mono) : rendu identique chez tout le monde, même hors connexion.
+- **Polices pro intégrées** (Montserrat, Inter, Space Grotesk, Archivo, Poppins, Bricolage Grotesque, Instrument Serif, Figtree, JetBrains Mono) : rendu identique chez tout le monde, même hors connexion.
 - **Marche même sans Whisper** : ton script peut être calé directement sur ta voix off.
 - **Le savoir-faire d'un animateur** intégré : durées, courbes, chorégraphie, raccords, contrôle qualité (inspiré de LottieFiles et iart-ai).
 

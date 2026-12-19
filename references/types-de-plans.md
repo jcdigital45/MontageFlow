@@ -165,3 +165,6 @@ Uniquement de vrais chiffres, dits dans la voix ou donnés par le créateur.
 
 ## Vertical (reels)
 Avec `FORMAT = "9:16"`, le kit construit en 1080×1920 (voir « Réglages » en haut). Toujours vérifier le storyboard : un plan graphique très chargé peut être trop petit en vertical ; dans ce cas, le découper en deux plans plus simples.
+
+## Scènes studio
+`phrase`, `chiffre`, `capture3d`, `arc`, `blocs`, `horloge`, `cartes`, `cubes`, `calendrier`, `comparatif`, `fin`, et l'option `suite=` (le plan se pose par-dessus le précédent, qui reste) : voir `references/scenes-studio.md`. Elles marchent dans tous les styles, mais elles sont faites pour `halo`, `studio` et `ciel`.

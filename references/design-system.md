@@ -18,7 +18,7 @@ Beaucoup de créateurs ont déjà une charte (autre skill, guide de style, kit d
 3. Demander 2 à 5 références qu'il aime (vidéos, chaînes, miniatures, sites). S'il donne des liens, les regarder et dire ce que fait chacune. Les références sont des idées, jamais un modèle à cloner.
 
 ## Raccourci : partir d'un style prêt à l'emploi
-Proposer d'abord : *« On part d'un style MontageFlow (nuit, neon, editorial, pop, afro, minimal) et on l'ajuste, ou on construit le tien de zéro ? »*. Avec un style, écrire `"style": "<nom>"` dans `design.json` et ne poser que les questions qui changent quelque chose (accent, polices, sous-titres, logo). Ses valeurs : `scripts/edit_kit/theme.py` → `STYLES`.
+Proposer d'abord : *« On part d'un style MontageFlow (halo, studio, ciel — les styles studio, rendu haut de gamme — ou nuit, creme, neon, editorial, pop, afro, minimal) et on l'ajuste, ou on construit le tien de zéro ? »*. Avec un style, écrire `"style": "<nom>"` dans `design.json` et ne poser que les questions qui changent quelque chose (accent, polices, sous-titres, logo). Ses valeurs : `scripts/edit_kit/theme.py` → `STYLES`.
 
 ## L'interrogatoire, une question à la fois
 Une question à choix à la fois, 2 à 4 options concrètes, ta recommandation en premier. **Montrer plutôt que décrire** dès que c'est visuel : afficher un petit aperçu de chaque option sur un cadre 16:9 et un cadre format miniature.
@@ -74,7 +74,8 @@ Réponse floue → reposer la question avec des options plus nettes. Deux répon
   "musique_volume": 0.28
 }
 ```
-Les valeurs ci-dessus sont des exemples : écrire celles du créateur. `style` est optionnel ; s'il est là, les autres clés le personnalisent. Logo : `brand/logo.png` (fond transparent).
+Les valeurs ci-dessus sont des exemples : écrire celles du créateur. `style` est optionnel ; s'il est là, les autres clés le personnalisent.
+Styles studio (`halo`, `studio`, `ciel`) : deux clés en plus, `"font_accent"` (police du mot-clé, par exemple `"Instrument Serif"`) et `"mot_cle"` (`serif`, `couleur` ou `surligne`). Voir `references/scenes-studio.md`. Logo : `brand/logo.png` (fond transparent).
 3. Dire d'où viendra chaque son de `design.json` → `sfx` : fichier du créateur dans `sfx/`, ambiance sonore ou kit par défaut.
 4. Montrer un guide de style d'une page (page HTML) : nuanciers, polices, une miniature exemple, une image de sous-titre exemple et la liste « Jamais ».
 

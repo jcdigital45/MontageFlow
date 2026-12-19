@@ -64,3 +64,6 @@ Pour la finesse du mouvement (durées, courbes, cascades, dépannage) : `referen
 - [ ] Chaque chiffre cité est à l'écran, avec la vraie valeur.
 - [ ] Pas deux plans du même type de suite, pas de plan au-delà de la tenue maximale.
 - [ ] Le texte à l'écran reprend les mots exacts du script.
+
+## En style studio (halo, studio, ciel)
+Les règles ci-dessus restent vraies. Le style studio ajoute les siennes : une idée à la fois, le texte suit la voix mot par mot, un mot-clé par phrase, jamais trois phrases de suite, de la profondeur 3D, les vraies preuves encadrées, toujours la même signature de fin. Le détail et tous les types de plans sont dans `references/scenes-studio.md`.

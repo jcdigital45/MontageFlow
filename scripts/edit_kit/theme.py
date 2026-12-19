@@ -46,6 +46,20 @@ STYLES = {
     "creme":     {"background": "#FFF4E4", "text": "#3A2314", "accent": "#F28A1A", "accent_2": "#FBBF3C",
                   "font_title": "Bricolage Grotesque ExtraBold", "font_body": "Bricolage Grotesque Bold", "font_mono": "JetBrains Mono",
                   "fond": "fleurs", "transition": "auto", "transition_forte": "zoom", "sous_titres": "pop", "fenetres": "creme"},
+    # styles « studio » : une idée à la fois en très grand, texte qui s'écrit mot à mot au rythme de la voix,
+    # mot-clé dans une 2e police (font_accent), scènes 3D, enchaînements continus, pas de sous-titres (le texte À L'ÉCRAN est la voix)
+    "studio":    {"background": "#F3F1EC", "text": "#151515", "accent": "#F04A23", "accent_2": "#F7A33B",
+                  "font_title": "Inter Black", "font_body": "Inter Bold", "font_mono": "JetBrains Mono", "font_accent": "Instrument Serif",
+                  "mot_cle": "serif", "fond": "studio", "transition": "continu", "transition_forte": "continu", "sous_titres": "pop",
+                  "sous_titres_actifs": False, "barre_progression": False, "fenetres": "creme"},
+    "halo":      {"background": "#08090C", "text": "#F7F5F0", "accent": "#F7A21B", "accent_2": "#2BB3B1",
+                  "font_title": "Poppins Black", "font_body": "Poppins Bold", "font_mono": "JetBrains Mono", "font_accent": "Poppins",
+                  "mot_cle": "couleur", "fond": "halo", "transition": "continu", "transition_forte": "continu", "sous_titres": "pop",
+                  "sous_titres_actifs": False, "barre_progression": False},
+    "ciel":      {"background": "#FCFDFF", "text": "#16181D", "accent": "#2F6BFF", "accent_2": "#7AA7FF",
+                  "font_title": "Figtree Bold", "font_body": "Figtree SemiBold", "font_mono": "JetBrains Mono", "font_accent": "Figtree",
+                  "mot_cle": "couleur", "fond": "ciel", "transition": "continu", "transition_forte": "continu", "sous_titres": "pop",
+                  "sous_titres_actifs": False, "barre_progression": False},
     "minimal":   {"background": "#F6F6F4", "text": "#141414", "accent": "#2563EB", "accent_2": "#0EA5E9",
                   "font_title": "Inter Black", "font_body": "Inter Bold", "font_mono": "JetBrains Mono",
                   "fond": "blobs", "transition": "auto", "transition_forte": "glisse", "sous_titres": "souligne"},
@@ -55,8 +69,10 @@ BUNDLED = {"Montserrat": [("montserrat-latin-wght-normal.woff2", "100 900")], "I
            "Space Grotesk": [("space-grotesk-latin-wght-normal.woff2", "300 700")], "Archivo": [("archivo-latin-wght-normal.woff2", "100 900")],
            "JetBrains Mono": [("jetbrains-mono-latin-wght-normal.woff2", "100 800")],
            "Bricolage Grotesque": [("bricolage-grotesque-latin-wght-normal.woff2", "200 800")],
+           "Instrument Serif": [("instrument-serif-latin-400-normal.woff2", "400"), ("instrument-serif-latin-400-italic.woff2", "400", "italic")],
+           "Figtree": [("figtree-latin-wght-normal.woff2", "300 900")],
            "Poppins": [("poppins-latin-600-normal.woff2", "600"), ("poppins-latin-700-normal.woff2", "700"), ("poppins-latin-900-normal.woff2", "900")]}
-DEFAULT_STYLE = "nuit"   # sans design.json : un look pro sombre plutôt qu'un look neutre
+DEFAULT_STYLE = "halo"   # sans design.json : le look studio le plus spectaculaire (nuit + halo, texte mot à mot)
 NEUTRAL = STYLES["minimal"]
 
 class Theme:
@@ -66,8 +82,9 @@ class Theme:
         self.found = bool(d)
         self.style = d.get("style") or (None if d else DEFAULT_STYLE)
         if self.style and self.style not in STYLES:
-            print(f"  ! style inconnu {self.style!r} (choix : {', '.join(STYLES)}) : style nuit utilisé"); self.style = DEFAULT_STYLE
+            print(f"  ! style inconnu {self.style!r} (choix : {', '.join(STYLES)}) : style {DEFAULT_STYLE} utilisé"); self.style = DEFAULT_STYLE
         base = dict(STYLES[self.style]) if self.style else {"fond": "blobs", "transition": "auto", "transition_forte": "zoom", "sous_titres": "pop"}
+        self.user = dict(d)   # ce que le créateur a écrit lui-même dans design.json
         base.update({k: v for k, v in d.items() if v is not None}); d = base
         self.fond, self.trans, self.cap_style = d.get("fond", "blobs"), d.get("transition", "auto"), d.get("sous_titres", "pop")
         self.trans_forte = d.get("transition_forte", "zoom") if d.get("transition", "auto") == "auto" else d.get("transition", "zoom")
@@ -80,6 +97,9 @@ class Theme:
         self.font_title = d.get("font_title", "Montserrat Black")
         self.font_body = d.get("font_body", "Montserrat Bold")
         self.font_mono = d.get("font_mono", "JetBrains Mono")
+        self.font_accent = d.get("font_accent") or self.font_title   # 2e police, pour le mot-clé d'une phrase
+        self.mot_cle = d.get("mot_cle", "couleur")                   # serif (italique accent) | couleur | surligne
+        self.d = d
         self.map = {}
         span = sum((a - b) ** 2 for a, b in zip(REF_INK, REF_BG)) ** .5
         for h in PAGE:   # where the colour sits between the reference page (0) and ink (1)
@@ -105,7 +125,8 @@ class Theme:
             return f"rgba({new[0]},{new[1]},{new[2]},{m.group(2)})" if new else m.group(0)
         text = re.sub(r"rgba\(\s*(\d+\s*,\s*\d+\s*,\s*\d+)\s*,\s*([\d.]+)\s*\)", lambda m: rg(m) if m else m, text)
         title, mono = self.family(self.font_title), self.family(self.font_mono)
-        return text.replace('"Montserrat"', f'"{title}"').replace('"JetBrains Mono"', f'"{mono}"')
+        return (text.replace('"Montserrat"', f'"{title}"').replace('"JetBrains Mono"', f'"{mono}"')
+                .replace('"MFBody"', f'"{self.family(self.font_body)}"').replace('"MFAccent"', f'"{self.family(self.font_accent)}"'))
 
     def font_link(self):
         fams = dict.fromkeys([self.family(self.font_title), self.family(self.font_body), self.family(self.font_mono)])
@@ -115,17 +136,17 @@ class Theme:
         """Polices : d'abord celles livrées avec MontageFlow (polices/, OFL, rendu identique partout, même hors ligne),
         sinon téléchargement Google Fonts en local pour un rendu déterministe."""
         import urllib.request, shutil
-        fams = list(dict.fromkeys([self.family(self.font_title), self.family(self.font_body), self.family(self.font_mono)]))
+        fams = list(dict.fromkeys([self.family(self.font_title), self.family(self.font_body), self.family(self.font_mono), self.family(self.font_accent)]))
         fdir = pathlib.Path(project_dir) / "assets" / "fonts"
         fdir.mkdir(parents=True, exist_ok=True)
         pol = pathlib.Path(__file__).resolve().parent.parent.parent / "polices"
         local_blocks, rest = [], []
         for fam in fams:
             files = BUNDLED.get(fam)
-            if files and all((pol / f).exists() for f, _ in files):
-                for f, w in files:
+            if files and all((pol / x[0]).exists() for x in files):
+                for f, w, *st in files:
                     shutil.copy2(pol / f, fdir / f)
-                    local_blocks.append(f"@font-face {{ font-family: '{fam}'; font-style: normal; font-weight: {w}; font-display: block; "
+                    local_blocks.append(f"@font-face {{ font-family: '{fam}'; font-style: {st[0] if st else 'normal'}; font-weight: {w}; font-display: block; "
                                         f"src: url('assets/fonts/{f}') format('woff2'); }}")
             else: rest.append(fam)
         fams = rest

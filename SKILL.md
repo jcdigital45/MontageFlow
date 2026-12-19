@@ -13,7 +13,7 @@ Le créateur donne sa voix off **ou sa vidéo face caméra** et ses fichiers, et
 | « Qui je suis », mes objectifs, ma façon de parler | `references/a-propos.md` |
 | Mes couleurs, polices, sous-titres, mon style | `references/design-system.md` |
 | Écrire ou resserrer un script, couper la voix off | `references/script-et-audio.md` |
-| Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/direction-artistique.md` + `references/exemple-shots.py` + `references/exemple-fil-rouge.py` + `references/types-de-plans.md` |
+| Monter une vidéo | ce fichier (section « Monter une vidéo ») + `references/direction-artistique.md` + `references/types-de-plans.md` ; en style studio (`halo`, `studio`, `ciel`, le défaut) : **`references/scenes-studio.md` + `references/exemple-studio.py`** ; sinon `references/exemple-shots.py` + `references/exemple-fil-rouge.py` |
 | Rythme, raccords, musique, face caméra | `references/rythme-et-montage.md` |
 | Long enregistrement brut (tutoriel d'écran, voix enregistrée à part, erreurs et silences à couper) | `references/tutoriel-long.md` |
 | Un plan qui « fait cheap », robotique, trop lent ; écrire un nouveau type de plan | `references/principes-animation.md` |
@@ -31,7 +31,7 @@ Dans les commandes ci-dessous, `<skill>` est le dossier de ce skill (celui qui c
 - **Python 3.10+** et **FFmpeg** ; puis `pip install -r <skill>/requirements.txt` (faster-whisper, numpy, Pillow).
 - **Node.js** et **HyperFrames**, le moteur de rendu gratuit : [github.com/heygen-com/hyperframes](https://github.com/heygen-com/hyperframes). Ce skill ne l'installe jamais : si `npx hyperframes` manque, arrête-toi et envoie le créateur vers ce lien.
 - Sous Windows, lancer les scripts avec `python` (pas `python3`).
-- **Polices** : les polices des 6 styles sont livrées dans `polices/` (licence OFL) : rendu identique chez tout le monde, même hors ligne. Une autre police est téléchargée depuis Google Fonts.
+- **Polices** : les polices de tous les styles sont livrées dans `polices/` (licence OFL) : rendu identique chez tout le monde, même hors ligne. Une autre police est téléchargée depuis Google Fonts.
 - **Sans Whisper** : si `transcribe.py` échoue (modèle introuvable, PC trop faible), utiliser `scripts/aligner.py voice.mp3 ../script.txt` avec le texte exact du script.
 - **Langue** : la transcription est en français par défaut (modèle Whisper multilingue `small`). Pour une voix off dans une autre langue : `MF_LANG=en` (ou `es`, `de`…). Pour plus de précision sur un PC puissant : `MF_WHISPER=medium`.
 
@@ -51,10 +51,10 @@ Si `brand/design.md` n'existe pas : chercher d'abord une charte que le créateur
 
 ### Avant tout
 1. **Design system.** Si `brand/design.json` n'existe pas, chercher une charte existante dans le dossier (étapes « Trouver une charte existante » de `references/design-system.md`) et l'importer sans refaire l'interrogatoire. Sinon proposer :
-   *« Tu n'as pas encore de design system. Je peux partir d'un style prêt à l'emploi (nuit, neon, editorial, pop, afro, minimal) ou construire le tien en 10 minutes. »* (question à choix, « nuit » en premier)
+   *« Tu n'as pas encore de design system. Je peux partir d'un style prêt à l'emploi (halo, studio, ciel, nuit, creme, neon, editorial, pop, afro, minimal) ou construire le tien en 10 minutes. »* (question à choix : « halo » en premier, puis « studio » et « ciel » ; ce sont les styles studio, le rendu le plus pro)
    - **Un style** → écrire `brand/design.json` avec `{"style": "<nom>"}` (plus le logo s'il en a un : `brand/logo.png`), puis monter.
    - **Le sien** → suivre `references/design-system.md`, puis revenir au montage.
-   - **Pas de réponse** → style « nuit » (`build.py` le fait tout seul).
+   - **Pas de réponse** → style « halo » (`build.py` le fait tout seul).
    Sons : la bibliothèque CC0 intégrée sert par défaut (`references/sfx.md`) ; les fichiers du créateur dans `sfx/` passent avant.
 2. Lire le script et demander ce qui n'est pas clair (quel écran une phrase désigne, quel fichier, quel texte). Toujours avec des options.
 3. **GIF et b-roll :** demander explicitement si le créateur veut des GIF ou du b-roll sur les chutes et les ambiances. Soit il dépose ses fichiers dans `assets/`, soit tu proposes de chercher des clips libres de droits (seulement avec son accord). Rassembler le reste : captures, enregistrements d'écran, logos.
@@ -93,9 +93,10 @@ Demander lequel avant de commencer si ce n'est pas évident (une vidéo fournie 
    - `python <skill>/scripts/edit_kit/final_check.py videos/<nom> videos/<nom>/renders/<nom>_v01.mp4` (retranscrit le rendu : aucun son ne doit masquer un mot ; affiche la loudness). Corriger, refaire le rendu, puis livrer en disant ce qui a changé.
 
 ### Styles, sous-titres, transitions (automatiques)
-- **Styles prêts à l'emploi** (`design.json` → `"style"`) : `nuit` (sombre premium, or ; défaut), `creme` (clair chaleureux, orange, fleurs en relief, fenêtres arrondies à étiquette), `neon` (tech, grille néon cyan/violet), `editorial` (clair, magazine, rouge), `pop` (créateur coloré, formes), `afro` (chaud, motif géométrique, or/vert), `minimal` (clair, épuré, bleu). Chaque valeur écrite dans design.json (couleurs, polices, `fond`, `transition`, `sous_titres`) remplace celle du style.
-- **Fond animé** : `fond` = `blobs`, `aurore`, `particules`, `grille`, `papier`, `formes`, `motif` ou `aucun`.
-- **Transitions** : `transition` = `auto` (défaut : coupe franche entre graphiques, transition du style — `transition_forte` = zoom, flou ou glisse — quand on change de famille d'image, sur un chapitre ou au début d'une partie, comme en montage pro), ou `zoom`, `flou`, `glisse`, `coupe` partout. Un plan peut forcer `trans="..."`. Léger mouvement de caméra sur chaque plan graphique (`camera=False` pour l'enlever).
+- **Styles studio** (`halo` par défaut, `studio`, `ciel`) : le rendu haut de gamme. Une idée à la fois, en très grand ; le texte s'écrit **mot par mot au rythme de la voix** et son mot-clé (`*mot*`) change de police ou de couleur ; scènes en vraie 3D (`capture3d`, `arc`, `blocs`, `cubes`) ; chiffres à rouleaux ; enchaînements continus sans coupe franche ; signature de fin `fin`. Tout est dans `references/scenes-studio.md` : **le lire avant d'écrire shots.py** dans ces styles.
+- **Styles prêts à l'emploi** (`design.json` → `"style"`) : `halo`, `studio`, `ciel` (styles studio, voir ci-dessus ; `halo` = défaut), `nuit` (sombre premium, or), `creme` (clair chaleureux, orange, fleurs en relief, fenêtres arrondies à étiquette), `neon` (tech, grille néon cyan/violet), `editorial` (clair, magazine, rouge), `pop` (créateur coloré, formes), `afro` (chaud, motif géométrique, or/vert), `minimal` (clair, épuré, bleu). Chaque valeur écrite dans design.json (couleurs, polices, `fond`, `transition`, `sous_titres`) remplace celle du style.
+- **Fond animé** : `fond` = `halo`, `studio`, `ciel`, `blobs`, `aurore`, `particules`, `grille`, `papier`, `formes`, `motif` ou `aucun`.
+- **Transitions** : `transition` = `continu` (styles studio : le plan sortant monte et s'efface pendant que le suivant arrive), `auto` (défaut : coupe franche entre graphiques, transition du style — `transition_forte` = zoom, flou ou glisse — quand on change de famille d'image, sur un chapitre ou au début d'une partie, comme en montage pro), ou `zoom`, `flou`, `glisse`, `coupe` partout. Un plan peut forcer `trans="..."`. Léger mouvement de caméra sur chaque plan graphique (`camera=False` pour l'enlever).
 - **Sous-titres animés incrustés**, mot à mot : `sous_titres` = `pop` (le mot grossit et prend l'accent), `boite` (le mot dans une boîte d'accent) ou `souligne`. Désactiver : `"sous_titres_actifs": false` dans design.json ou `SOUS_TITRES = False` dans shots.py. Réglages : `SOUS_TITRES_MAX` (caractères par ligne), `SOUS_TITRES_TAILLE` (px).
 - **Barre de progression** en haut en 16:9 (`"barre_progression": false` pour l'enlever) et **logo** en haut à droite si `brand/logo.png` (ou .svg, .webp) existe.
 - **Musique de fond** : `MUSIQUE = "fichier.mp3"` dans shots.py (ou `"musique"` dans design.json) : tempo détecté, coupes calées sur les temps, musique baissée automatiquement sous la voix. Voir `references/rythme-et-montage.md`. Uniquement une musique dont le créateur a les droits.
